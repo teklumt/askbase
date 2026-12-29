@@ -51,6 +51,7 @@ await page.waitForTimeout(1800);
 recording = false;
 await record;
 
+await page.setViewportSize({ width: 1360, height: 960 });
 await page.goto(`${base}/usage`);
 await page.getByText("Token budget this month").waitFor();
 await page.waitForTimeout(500);
