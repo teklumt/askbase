@@ -40,8 +40,8 @@ web:
 test:
 	$(API) pytest -q
 
-test-web:
-	cd apps/web && npx playwright test
+test-web:         ## browser tests against the running Docker stack
+	cd apps/web && STACK_IS_RUNNING=1 npm run test:e2e
 
 lint:
 	$(API) ruff check . ../../evals ../../data
