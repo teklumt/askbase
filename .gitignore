@@ -1,0 +1,29 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# node
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# local model weights (fetched by `make models`)
+apps/api/models/
+
+# local state
+.DS_Store
+*.log
+evals/runs/

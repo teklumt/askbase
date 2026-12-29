@@ -1,0 +1,3 @@
+# Thin wrapper so `docker compose up` works from the repo root.
+include:
+  - path: infra/docker-compose.yml
