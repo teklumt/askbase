@@ -49,9 +49,9 @@ export function LoginForm({ demoEmail, demoPassword, allowSignup }: Props) {
   return (
     <section
       aria-label={signup ? "Create an organization" : "Sign in"}
-      className="w-full rounded-2xl bg-ground p-5 text-ink sm:p-7 lg:p-0"
+      className="flex w-full flex-col justify-center rounded-[2rem] bg-paper p-6 text-ink sm:p-9 lg:h-full lg:px-12"
     >
-      <h2 className="wide text-2xl">Try the demo company</h2>
+      <h2 className="text-3xl">Try the demo company</h2>
       <p className="mt-2 text-muted">
         You&apos;ll be a member of Trailhead Supply, an outdoor shop that doesn&apos;t exist. All of
         its data is made up. Questions are saved, so leave out personal details.
@@ -88,7 +88,7 @@ export function LoginForm({ demoEmail, demoPassword, allowSignup }: Props) {
         </button>
       </form>
       {allowSignup && (
-        <button className="link mt-5" onClick={() => setMode(signup ? "signin" : "signup")}>
+        <button className="link mt-5 self-start" onClick={() => setMode(signup ? "signin" : "signup")}>
           {signup ? "Sign in instead" : "Create an organization"}
         </button>
       )}

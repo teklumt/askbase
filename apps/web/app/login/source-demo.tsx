@@ -42,14 +42,14 @@ export function SourceDemo() {
       aria-label="Try it on a real document"
       className="on-lamp grid content-start gap-7 bg-lamp px-5 pb-12 text-lamp-ink sm:px-10 lg:px-14 lg:pt-12 xl:grid-cols-[16.5rem_minmax(0,36rem)] xl:gap-16"
     >
-      <ul className="space-y-2 xl:pt-6">
+      <ul className="space-y-2.5 xl:pt-6">
         {QUESTIONS.map((question, index) => (
           <li key={question.ask}>
             <button
               aria-pressed={picked === index}
               data-picked={picked === index || undefined}
               onClick={() => setPicked(index)}
-              className="w-full rounded-lg px-4 py-3 text-left font-semibold text-lamp-muted transition-colors hover:text-lamp-ink aria-pressed:bg-lamp-raised aria-pressed:text-lamp-ink"
+              className="w-full rounded-3xl bg-lamp-raised px-5 py-3.5 text-left font-semibold leading-snug text-white transition-colors hover:bg-white/30 aria-pressed:bg-white aria-pressed:text-[#1d1fb8]"
             >
               {question.ask}
             </button>
