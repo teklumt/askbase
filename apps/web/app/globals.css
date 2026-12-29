@@ -1,83 +1,179 @@
 @import "tailwindcss";
 
-/* Ballpoint and highlighter: blue is for things you can act on, yellow only ever marks
-   text that was quoted from a source. */
-@theme {
-  --color-ground: #edf1f7;
-  --color-paper: #ffffff;
-  --color-ink: #17223b;
-  --color-muted: #525e77;
-  --color-line: #ccd5e3;
-  --color-pen: #2447c5;
-  --color-pen-dark: #1a3599;
-  --color-marker: #ffe45c;
-  --color-good: #17693f;
-  --color-bad: #a8231b;
+/*
+ * A reading lamp, a sheet of paper and a highlighter.
+ * Lamp green carries the app and its actions. Yellow has one job: it marks words that were
+ * quoted from a source, and the line that connects them to the answer.
+ */
+:root {
+  color-scheme: light;
+  --ground: #e9f0ec;
+  --raised: #f5f9f7;
+  --paper: #ffffff;
+  --ink: #10241d;
+  --muted: #4c6057;
+  --line: #ccd8d1;
+  --field: #7d9489;
+  --lamp: #0d3a2e;
+  --lamp-raised: #164d3e;
+  --lamp-ink: #eaf5ef;
+  --lamp-muted: #a5c6b8;
+  --action: #0f6b4c;
+  --action-strong: #0a5038;
+  --on-action: #ffffff;
+  --soft: #d6e9df;
+  --marker: #ffe14d;
+  --good: #0f6b4c;
+  --bad: #ad2c1b;
+  --bad-soft: #fbe3de;
+  --wait-soft: #fdf0c4;
+  --series-1: #0b8f61;
+  --series-2: #3a6fe0;
+  --series-3: #d07a00;
+  --sheet-shadow: 0 1px 2px rgb(13 58 46 / 0.1), 0 14px 34px -14px rgb(13 58 46 / 0.28);
+}
 
-  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0f1915;
+  --raised: #1d2b26;
+  --paper: #17231f;
+  --ink: #e8f1ec;
+  --muted: #a3b8ae;
+  --line: #2d3f38;
+  --field: #6d857a;
+  --lamp: #0a2a21;
+  --lamp-raised: #133d31;
+  --action: #5cc79d;
+  --action-strong: #7ad8b3;
+  --on-action: #06241a;
+  --soft: #1c3b30;
+  --good: #6fd3aa;
+  --bad: #ff9583;
+  --bad-soft: #44231d;
+  --wait-soft: #3d3414;
+  --series-1: #2f9e78;
+  --series-2: #5b8bea;
+  --series-3: #c98500;
+  --sheet-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 36px -14px rgb(0 0 0 / 0.65);
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-raised: var(--raised);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-lamp: var(--lamp);
+  --color-lamp-raised: var(--lamp-raised);
+  --color-lamp-ink: var(--lamp-ink);
+  --color-lamp-muted: var(--lamp-muted);
+  --color-action: var(--action);
+  --color-action-strong: var(--action-strong);
+  --color-on-action: var(--on-action);
+  --color-soft: var(--soft);
+  --color-marker: var(--marker);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-wait-soft: var(--wait-soft);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --shadow-sheet: var(--sheet-shadow);
+
+  --font-sans: "Mona Sans Variable", system-ui, sans-serif;
   /* Documents speak in a different voice from the app. */
   --font-source: "Literata Variable", Georgia, serif;
 }
 
 @layer base {
-  html {
-    color-scheme: light;
-  }
   body {
     @apply bg-ground font-sans text-ink antialiased;
   }
+  h1,
+  .wide {
+    font-stretch: 116%;
+    @apply font-bold tracking-tight text-balance;
+  }
   h1 {
-    @apply text-3xl font-bold tracking-tight;
+    @apply text-3xl leading-tight sm:text-4xl;
   }
   h2 {
-    @apply text-lg font-bold;
+    font-stretch: 108%;
+    @apply text-xl font-bold tracking-tight;
   }
   button:not(:disabled),
-  summary {
+  summary,
+  select {
     cursor: pointer;
   }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
   :focus-visible {
-    outline: 3px solid var(--color-pen);
+    outline: 3px solid var(--action);
     outline-offset: 2px;
+  }
+  .on-lamp :focus-visible {
+    outline-color: var(--marker);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--action) 28%, transparent);
   }
 }
 
 @layer components {
   .button {
-    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-pen px-4 font-semibold text-white;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-action px-4 font-semibold text-on-action transition-colors;
   }
-  .button:hover {
-    @apply bg-pen-dark;
-  }
-  .button:disabled {
-    @apply cursor-not-allowed opacity-50;
+  .button:hover:not(:disabled) {
+    @apply bg-action-strong;
   }
   .button-quiet {
-    @apply inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-paper px-4 font-semibold;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-paper px-4 font-semibold transition-colors;
   }
-  .button-quiet:hover {
-    @apply border-pen text-pen;
+  .button-quiet:hover:not(:disabled) {
+    @apply border-action text-action;
+  }
+  .button:disabled,
+  .button-quiet:disabled {
+    @apply cursor-not-allowed opacity-45;
+  }
+  .icon-button {
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors;
+  }
+  .icon-button:hover {
+    @apply bg-soft text-ink;
   }
   .field {
-    @apply min-h-11 w-full rounded-md border border-[#8290aa] bg-paper px-3;
+    @apply min-h-11 w-full rounded-lg border border-field bg-paper px-3 placeholder:text-muted;
   }
   .link {
-    @apply font-semibold text-pen underline decoration-1 underline-offset-4;
+    @apply font-semibold text-action underline decoration-1 underline-offset-4;
   }
   .sheet {
-    @apply rounded-sm border border-line bg-paper;
+    @apply rounded-[3px] bg-paper shadow-sheet;
   }
   .table th {
-    @apply border-b border-ink py-2 pr-4 text-left text-sm font-semibold;
+    @apply border-b border-line py-2.5 pr-4 text-left text-sm font-semibold text-muted;
   }
   .table td {
-    @apply border-b border-line py-2.5 pr-4 align-top;
+    @apply border-b border-line py-3 pr-4 align-top;
+  }
+  .table tbody tr:last-child td {
+    @apply border-b-0;
   }
 
   mark {
-    color: inherit;
-    background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0 60% / 100% 88%;
-    padding: 0 0.1em;
+    color: #10241d;
+    background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 60% / 100% 90%;
+    padding: 0.05em 0.12em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
@@ -85,11 +181,42 @@
 
 @media (prefers-reduced-motion: no-preference) {
   mark {
-    animation: highlight 0.6s ease-out 0.15s backwards;
+    animation: highlight 0.55s cubic-bezier(0.3, 0.7, 0.2, 1) 0.45s backwards;
+  }
+  .connector path {
+    stroke-dasharray: 1;
+    animation: connect 0.5s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+  }
+  .grow-x {
+    animation: grow-x 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    transform-origin: left;
+  }
+  .sheet-in {
+    animation: sheet-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   @keyframes highlight {
     from {
-      background-size: 0 88%;
+      background-size: 0 90%;
+      color: inherit;
+    }
+  }
+  @keyframes connect {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(2rem);
+      opacity: 0;
     }
   }
 }
