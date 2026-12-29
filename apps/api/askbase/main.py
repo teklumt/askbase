@@ -4,26 +4,31 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from askbase import cache, db
+from askbase.agent.loop import drain
 from askbase.config import get_settings
 from askbase.guardrails import configure_logging
 from askbase.ingestion.worker import close_queue
-from askbase.routes import auth, documents
+from askbase.llm.router import LlmRouter
+from askbase.routes import auth, chat, documents, tools, usage
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     configure_logging()
     get_settings().check_production()
+    app.state.llm = LlmRouter.from_settings()
     await db.open_pool()
     yield
+    await drain()
+    await app.state.llm.close()
     await close_queue()
     await cache.close_redis()
     await db.close_pool()
 
 
 app = FastAPI(title="Askbase API", version="0.1.0", lifespan=lifespan)
-app.include_router(auth.router)
-app.include_router(documents.router)
+for module in (auth, chat, documents, tools, usage):
+    app.include_router(module.router)
 
 
 @app.get("/health", tags=["health"])

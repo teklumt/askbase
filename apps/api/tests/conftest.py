@@ -15,6 +15,7 @@ import pytest
 from askbase import cache, db
 from askbase.auth import issue_token
 from askbase.db import Identity
+from askbase.llm.router import LlmRouter
 from askbase.main import app
 
 
@@ -35,6 +36,7 @@ async def pool() -> AsyncIterator[None]:
 
 @pytest.fixture(scope="session")
 async def client() -> AsyncIterator[httpx.AsyncClient]:
+    app.state.llm = LlmRouter.from_settings()
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as http:
         yield http
