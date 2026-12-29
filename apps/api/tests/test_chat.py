@@ -108,7 +108,16 @@ async def test_usage_report(client, headers):
     report = (await client.get("/usage?days=7", headers=headers)).json()
     assert report["totals"]["questions"] > 0 and report["totals"]["p95_ms"] >= 0
     assert len(report["daily"]) == 7
-    assert "a.b@example.com" not in json.dumps(report)
+    assert report["top_questions"] and "a.b@example.com" not in json.dumps(report)
+
+    member = {"email": "usage-member@example.com", "name": "M", "password": "long-enough-1"}
+    await client.post("/members", json=member, headers=headers)
+    login = await client.post(
+        "/auth/login", json={"email": member["email"], "password": member["password"]}
+    )
+    as_member = {"Authorization": f"Bearer {login.json()['token']}"}
+    report = (await client.get("/usage?days=7", headers=as_member)).json()
+    assert report["totals"]["questions"] > 0 and report["top_questions"] is None
 
 
 async def test_tools_with_an_api_key(client, headers):

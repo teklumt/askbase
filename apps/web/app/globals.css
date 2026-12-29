@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+/* Ballpoint and highlighter: blue is for things you can act on, yellow only ever marks
+   text that was quoted from a source. */
+@theme {
+  --color-ground: #edf1f7;
+  --color-paper: #ffffff;
+  --color-ink: #17223b;
+  --color-muted: #525e77;
+  --color-line: #ccd5e3;
+  --color-pen: #2447c5;
+  --color-pen-dark: #1a3599;
+  --color-marker: #ffe45c;
+  --color-good: #17693f;
+  --color-bad: #a8231b;
+
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  /* Documents speak in a different voice from the app. */
+  --font-source: "Literata Variable", Georgia, serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-ground font-sans text-ink antialiased;
+  }
+  h1 {
+    @apply text-3xl font-bold tracking-tight;
+  }
+  h2 {
+    @apply text-lg font-bold;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-pen);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-pen px-4 font-semibold text-white;
+  }
+  .button:hover {
+    @apply bg-pen-dark;
+  }
+  .button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+  .button-quiet {
+    @apply inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-paper px-4 font-semibold;
+  }
+  .button-quiet:hover {
+    @apply border-pen text-pen;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-md border border-[#8290aa] bg-paper px-3;
+  }
+  .link {
+    @apply font-semibold text-pen underline decoration-1 underline-offset-4;
+  }
+  .sheet {
+    @apply rounded-sm border border-line bg-paper;
+  }
+  .table th {
+    @apply border-b border-ink py-2 pr-4 text-left text-sm font-semibold;
+  }
+  .table td {
+    @apply border-b border-line py-2.5 pr-4 align-top;
+  }
+
+  mark {
+    color: inherit;
+    background: linear-gradient(var(--color-marker), var(--color-marker)) no-repeat 0 60% / 100% 88%;
+    padding: 0 0.1em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  mark {
+    animation: highlight 0.6s ease-out 0.15s backwards;
+  }
+  @keyframes highlight {
+    from {
+      background-size: 0 88%;
+    }
+  }
+}

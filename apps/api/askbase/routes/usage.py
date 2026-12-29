@@ -2,15 +2,15 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Query
 
-from askbase.auth import Owner
+from askbase.auth import Owner, User
 from askbase.db import fetch_all, fetch_one, tenant_tx
 
 router = APIRouter(tags=["usage"])
 
 
 @router.get("/usage")
-async def usage(owner: Owner, days: Annotated[int, Query(ge=1, le=90)] = 30) -> dict[str, Any]:
-    async with tenant_tx(owner) as conn:
+async def usage(user: User, days: Annotated[int, Query(ge=1, le=90)] = 30) -> dict[str, Any]:
+    async with tenant_tx(user) as conn:
         totals = await fetch_one(
             conn,
             """
@@ -79,7 +79,8 @@ async def usage(owner: Owner, days: Annotated[int, Query(ge=1, le=90)] = 30) -> 
         "totals": totals,
         "daily": daily,
         "models": models,
-        "top_questions": questions,
+        # Members see the numbers. What colleagues typed is for owners only.
+        "top_questions": questions if user.role == "owner" else None,
         "budget": budget,
     }
 
