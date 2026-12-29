@@ -113,7 +113,7 @@ export function Documents({ isOwner }: { isOwner: boolean }) {
             }
           />
           <form
-            className="flex flex-col justify-center rounded-xl bg-raised p-5"
+            className="tile pen-lilac flex flex-col justify-center p-6"
             onSubmit={(event) => {
               event.preventDefault();
               const form = event.currentTarget;
@@ -134,7 +134,7 @@ export function Documents({ isOwner }: { isOwner: boolean }) {
                 name="url"
                 type="url"
                 required
-                className="field"
+                className="field border-transparent"
                 placeholder="https://"
               />
               <button className="button-quiet shrink-0" disabled={busy}>
@@ -176,7 +176,7 @@ export function Documents({ isOwner }: { isOwner: boolean }) {
                 data-document={row.title}
                 className="flex items-start gap-2 px-5 py-3.5 sm:gap-4 transition-colors hover:bg-raised sm:items-center sm:px-6"
               >
-                <span className="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-soft sm:flex">
+                <span className="hidden size-11 shrink-0 items-center justify-center rounded-full bg-(--sky) text-(--pen-ink) sm:flex">
                   {row.source_type === "url" ? (
                     <Globe size={19} aria-hidden />
                   ) : (
@@ -228,7 +228,7 @@ export function Documents({ isOwner }: { isOwner: boolean }) {
 
       {(catalog.length > 0 || isOwner) && (
         <section className="mt-16">
-          <h2 className="wide text-2xl">Product catalog</h2>
+          <h2 className="text-3xl">Product catalog</h2>
           {isOwner && (
             <div className="mt-4">
               <DropZone
@@ -245,9 +245,9 @@ export function Documents({ isOwner }: { isOwner: boolean }) {
               />
             </div>
           )}
-          <ul className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {catalog.map((row) => (
-              <li key={row.category}>
+              <li key={row.category} className="sheet p-5">
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="font-semibold first-letter:uppercase">
                     {row.category.replaceAll("_", " ")}
@@ -256,9 +256,9 @@ export function Documents({ isOwner }: { isOwner: boolean }) {
                     ${Math.round(row.min_price)} to ${Math.round(row.max_price)}
                   </span>
                 </div>
-                <div className="mt-2 h-2 overflow-hidden rounded-sm bg-line" aria-hidden>
+                <div className="mt-3 h-3 overflow-hidden rounded-full bg-soft" aria-hidden>
                   <div
-                    className="h-full rounded-r-sm bg-action"
+                    className="h-full rounded-full bg-series-1"
                     style={{ width: `${(row.in_stock / Math.max(1, row.products)) * 100}%` }}
                   />
                 </div>
@@ -275,7 +275,7 @@ export function Documents({ isOwner }: { isOwner: boolean }) {
 }
 
 function Status({ status }: { status: DocumentRow["status"] }) {
-  const look = "flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-sm font-semibold";
+  const look = "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold";
   if (status === "ready") {
     return (
       <span className={`${look} text-good`}>
@@ -323,9 +323,9 @@ function DropZone({ label, note, accept, disabled, onFile }: DropZoneProps) {
         const file = event.dataTransfer.files[0];
         if (file && !disabled) onFile(file);
       }}
-      className={`flex cursor-pointer items-center gap-4 rounded-xl border-2 border-dashed p-5 transition-colors focus-within:border-action hover:border-action ${over ? "border-action bg-soft" : "border-field/60"}`}
+      className={`flex cursor-pointer items-center gap-4 rounded-3xl border-2 border-dashed p-6 transition-colors focus-within:border-action hover:border-action ${over ? "border-action bg-soft" : "border-action/45 bg-paper"}`}
     >
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-action text-on-action">
+      <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-action text-on-action">
         <Upload size={21} aria-hidden />
       </span>
       <span>
@@ -354,7 +354,7 @@ function DeleteButton(props: { name: string; disabled: boolean; onDelete: () => 
   return asking ? (
     <button
       autoFocus
-      className="min-h-11 shrink-0 rounded-lg bg-bad-soft px-3 font-semibold"
+      className="min-h-11 shrink-0 rounded-full bg-bad-soft px-4 font-semibold"
       disabled={props.disabled}
       onBlur={() => setAsking(false)}
       onClick={props.onDelete}

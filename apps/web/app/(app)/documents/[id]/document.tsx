@@ -52,7 +52,7 @@ export function DocumentView({ id, quote }: { id: string; quote?: string }) {
             <section key={chunk.id} id={chunk.id} className="mt-9 scroll-mt-8">
               {chunk.heading && <h2 className="mb-2.5">{chunk.heading}</h2>}
               {chunk.flagged && (
-                <p className="mb-3 flex items-start gap-2 rounded-lg bg-bad-soft p-3">
+                <p className="mb-3 flex items-start gap-2 rounded-2xl bg-bad-soft p-3">
                   <ShieldAlert size={19} className="mt-0.5 shrink-0" aria-hidden />
                   Part of this section tries to give the assistant instructions, so that part is
                   left out of answers.

@@ -96,7 +96,7 @@ export function Admin({ apiUrl }: { apiUrl: string }) {
   return (
     <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8 lg:py-11">
       <h1>Admin</h1>
-      <div role="tablist" aria-label="Admin" className="mt-6 flex gap-1 border-b border-line">
+      <div role="tablist" aria-label="Admin" className="mt-6 inline-flex max-w-full gap-1 rounded-full bg-line/70 p-1">
         {TABS.map(([id, label, Icon]) => (
           <button
             key={id}
@@ -105,11 +105,11 @@ export function Admin({ apiUrl }: { apiUrl: string }) {
             aria-selected={tab === id}
             aria-controls="panel"
             onClick={() => setTab(id)}
-            className="-mb-px flex min-h-12 items-center gap-2 whitespace-nowrap border-b-3 border-transparent px-2 font-semibold sm:px-3 text-muted transition-colors hover:text-ink aria-selected:border-action aria-selected:text-ink"
+            className="flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full px-3 font-semibold text-muted transition-colors hover:text-ink aria-selected:bg-chosen aria-selected:text-ink aria-selected:shadow-sheet sm:px-4"
           >
             <Icon size={18} className="max-sm:hidden" aria-hidden />
             {label}
-            <span className="rounded-md bg-soft px-1.5 text-sm text-ink">
+            <span className="rounded-full bg-soft px-2 text-sm text-ink max-sm:hidden">
               {amounts[id]}
             </span>
           </button>
@@ -145,7 +145,7 @@ export function Admin({ apiUrl }: { apiUrl: string }) {
                 <button className="button shrink-0">Create key</button>
               </form>
               {newKey && (
-                <div role="status" className="mt-5 rounded-xl bg-wait-soft p-4">
+                <div role="status" className="mt-5 rounded-3xl bg-wait-soft p-5">
                   <p className="font-semibold">Copy this key now. It won&apos;t be shown again.</p>
                   <div className="mt-2 flex items-center gap-2">
                     <code className="min-w-0 flex-1 break-all">{newKey}</code>
@@ -165,7 +165,7 @@ export function Admin({ apiUrl }: { apiUrl: string }) {
                         </p>
                       </div>
                       <button
-                        className="min-h-11 rounded-lg px-3 font-semibold text-bad hover:bg-bad-soft"
+                        className="min-h-11 rounded-full px-4 font-semibold text-bad hover:bg-bad-soft"
                         aria-label={`Revoke ${key.name}`}
                         onClick={() =>
                           void run(() => api(`/api-keys/${key.id}`, { method: "DELETE" }))
@@ -178,7 +178,7 @@ export function Admin({ apiUrl }: { apiUrl: string }) {
                 </ul>
               )}
             </section>
-            <section className="on-lamp self-start rounded-xl bg-lamp p-5 text-lamp-ink sm:p-6">
+            <section className="on-lamp self-start rounded-3xl bg-lamp p-6 text-lamp-ink sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <h2>Connect Claude Desktop or Cursor</h2>
                 <CopyButton text={mcpConfig(apiUrl, newKey || "ask_...")} label="Copy settings" />
@@ -201,7 +201,7 @@ export function Admin({ apiUrl }: { apiUrl: string }) {
                 <li key={member.id} className="flex items-center gap-4 px-5 py-3.5">
                   <span
                     aria-hidden
-                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-soft font-bold"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-full bg-(--peach) font-display text-lg font-bold text-(--pen-ink)"
                   >
                     {member.name.slice(0, 1).toUpperCase()}
                   </span>
@@ -214,7 +214,7 @@ export function Admin({ apiUrl }: { apiUrl: string }) {
               ))}
             </ul>
             <form
-              className="space-y-4 rounded-xl bg-raised p-5 sm:p-6"
+              className="sheet space-y-4 p-6 sm:p-7"
               onSubmit={submit(async (values) => {
                 await postJson("/members", values);
               })}
@@ -266,16 +266,16 @@ function Tickets({ tickets }: { tickets: TicketRow[] }) {
   return (
     <ul className="sheet divide-y divide-line">
       {tickets.map((ticket) => (
-        <li key={ticket.number} className="flex gap-5 px-5 py-4 sm:px-6">
-          <span className="wide min-w-8 text-xl text-action">{ticket.number}</span>
-          <div className="min-w-0 flex-1">
+        <li key={ticket.number} className="flex flex-wrap gap-x-4 gap-y-2 px-5 py-4 sm:flex-nowrap sm:px-6">
+          <span className="wide flex size-11 shrink-0 items-center justify-center rounded-full bg-(--pink) text-lg text-(--pen-ink)">{ticket.number}</span>
+          <div className="min-w-0 flex-1 max-sm:basis-[calc(100%-4rem)]">
             <p className="font-semibold [overflow-wrap:anywhere]">{ticket.summary}</p>
             <p className="mt-0.5 text-sm text-muted">
               {ticket.created_by}, {day(ticket.created_at)}
             </p>
           </div>
           <span
-            className={`self-start rounded-md px-2 py-1 text-sm font-semibold ${ticket.priority === "high" ? "bg-bad-soft" : "bg-soft"}`}
+            className={`self-start rounded-full px-3 max-sm:ml-15 py-1 text-sm font-semibold ${ticket.priority === "high" ? "bg-bad-soft" : "bg-soft"}`}
           >
             {ticket.priority === "high" ? "High" : ticket.priority === "low" ? "Low" : "Normal"}{" "}
             priority
@@ -293,7 +293,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
     <button
       aria-label={label}
       title={label}
-      className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg opacity-80 hover:opacity-100"
+      className="inline-flex size-11 shrink-0 items-center justify-center rounded-full opacity-80 hover:opacity-100"
       onClick={() =>
         void navigator.clipboard.writeText(text).then(() => {
           setCopied(true);
