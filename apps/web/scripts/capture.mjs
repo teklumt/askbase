@@ -10,7 +10,7 @@ const out = new URL("../../../docs/", import.meta.url).pathname;
 const frames = mkdtempSync(join(tmpdir(), "askbase-"));
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
-const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+const page = await browser.newPage({ viewport: { width: 1360, height: 850 }, colorScheme: "light" });
 
 let frame = 0;
 let recording = true;
@@ -31,14 +31,19 @@ async function ask(question) {
 }
 
 await page.goto(`${base}/login`);
-await page.waitForTimeout(1500);
+await page.waitForTimeout(1800);
+await page.screenshot({ path: join(out, "home.png") });
+await page.getByRole("button", { name: /I live in Hawaii/ }).click();
+await page.waitForTimeout(1800);
 await page.getByRole("button", { name: "Open the demo" }).click();
 await page.waitForURL("**/chat");
 await page.waitForTimeout(800);
 await ask("Who pays for return shipping if I live in Hawaii?");
 await page.screenshot({ path: join(out, "chat.png") });
 await page.getByText("How this was answered").click();
-await page.waitForTimeout(1800);
+await page.waitForTimeout(1500);
+await page.getByTestId("trace").evaluate((trace) => trace.scrollIntoView({ block: "center" }));
+await page.waitForTimeout(1200);
 await page.screenshot({ path: join(out, "trace.png") });
 await page.getByRole("link", { name: "Read the whole document" }).click();
 await page.locator("mark").waitFor();
@@ -49,12 +54,12 @@ await record;
 await page.goto(`${base}/usage`);
 await page.getByText("Token budget this month").waitFor();
 await page.waitForTimeout(500);
-await page.screenshot({ path: join(out, "usage.png"), fullPage: true });
+await page.screenshot({ path: join(out, "usage.png") });
 await browser.close();
 
 execFileSync("ffmpeg", [
   ...["-y", "-loglevel", "error", "-framerate", "6", "-i", join(frames, "%04d.png")],
   "-vf",
-  "scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=none",
+  "scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=none",
   join(out, "demo.gif"),
 ]);
