@@ -1,0 +1,501 @@
+sku,name,category,brand,description,specs,price,stock
+CP-TNT-1001,"Cinder Peak Meridian Tent, Moss",tents,Cinder Peak,Tent from the Cinder Peak Meridian series.,"{""capacity_people"": 1, ""seasons"": 3, ""weight_lb"": 9.9}",544.95,0
+QS-PCK-1002,"Quill & Stone Ridgeline Pack, Ochre",backpacks,Quill & Stone,Pack from the Quill & Stone Ridgeline series.,"{""volume_l"": 24, ""torso"": ""M"", ""weight_lb"": 2.9}",79.95,71
+LK-BAG-1003,"Larkspur Ridgeline Sleeping Bag, Slate",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Ridgeline series.,"{""comfort_f"": 40, ""fill"": ""synthetic"", ""length"": ""regular""}",219.95,51
+TH-FTW-1004,"Trailhead Cirrus Hiking Boot, Pine",footwear,Trailhead,Hiking Boot from the Trailhead Cirrus series.,"{""size_us"": 8.5, ""width"": ""regular"", ""waterproof"": true}",264.95,74
+CP-JKT-1005,"Cinder Peak Willow Rain Jacket, Rust",jackets,Cinder Peak,Rain Jacket from the Cinder Peak Willow series.,"{""size"": ""XL"", ""waterproof_mm"": 28000, ""weight_oz"": 14.5}",144.95,71
+TH-BSL-1006,"Trailhead Summit Merino Top, Pine",base layers,Trailhead,Merino Top from the Trailhead Summit series.,"{""size"": ""L"", ""weight_gsm"": 250}",69.95,41
+LK-STV-1007,"Larkspur Summit Camp Stove, Clay",stoves,Larkspur,Camp Stove from the Larkspur Summit series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 32.3}",150.95,32
+TH-WTR-1008,"Trailhead Summit Water Filter, Dusk Blue",water treatment,Trailhead,Water Filter from the Trailhead Summit series.,"{""type"": ""pump filter"", ""weight_oz"": 14.3}",99.95,37
+QS-LGT-1009,"Quill & Stone Hollow Headlamp, Slate",lighting,Quill & Stone,Headlamp from the Quill & Stone Hollow series.,"{""lumens"": 600, ""rechargeable"": true}",98.95,63
+LK-CLM-1010,"Larkspur Ridgeline Climbing Rope, Slate",climbing,Larkspur,Climbing Rope from the Larkspur Ridgeline series.,"{""length_m"": 70, ""diameter_mm"": 9.5, ""dry_treated"": false}",274.95,75
+LK-TNT-1011,"Larkspur Hollow Tent, Slate",tents,Larkspur,Tent from the Larkspur Hollow series.,"{""capacity_people"": 4, ""seasons"": 3, ""weight_lb"": 3.0}",299.95,74
+LK-PCK-1012,"Larkspur Sawtooth Pack, Moss",backpacks,Larkspur,Pack from the Larkspur Sawtooth series.,"{""volume_l"": 18, ""torso"": ""M"", ""weight_lb"": 2.6}",279.95,64
+TH-BAG-1013,"Trailhead Talus Sleeping Bag, Dusk Blue",sleeping bags,Trailhead,Sleeping Bag from the Trailhead Talus series.,"{""comfort_f"": 40, ""fill"": ""650 down"", ""length"": ""long""}",159.95,64
+TH-FTW-1014,"Trailhead Switchback Hiking Boot, Clay",footwear,Trailhead,Hiking Boot from the Trailhead Switchback series.,"{""size_us"": 12, ""width"": ""regular"", ""waterproof"": false}",214.95,71
+CP-JKT-1015,"Cinder Peak Outpost Rain Jacket, Charcoal",jackets,Cinder Peak,Rain Jacket from the Cinder Peak Outpost series.,"{""size"": ""S"", ""waterproof_mm"": 10000, ""weight_oz"": 7.5}",319.95,30
+TH-BSL-1016,"Trailhead Marmot Merino Top, Rust",base layers,Trailhead,Merino Top from the Trailhead Marmot series.,"{""size"": ""M"", ""weight_gsm"": 150}",79.95,69
+CP-STV-1017,"Cinder Peak Borah Camp Stove, Charcoal",stoves,Cinder Peak,Camp Stove from the Cinder Peak Borah series.,"{""fuel"": ""propane"", ""burners"": 2, ""weight_oz"": 38.1}",75.95,7
+LK-WTR-1018,"Larkspur Willow Water Filter, Moss",water treatment,Larkspur,Water Filter from the Larkspur Willow series.,"{""type"": ""pump filter"", ""weight_oz"": 7.5}",79.95,52
+TH-LGT-1019,"Trailhead Talus Headlamp, Slate",lighting,Trailhead,Headlamp from the Trailhead Talus series.,"{""lumens"": 600, ""rechargeable"": true}",48.95,7
+TH-CLM-1020,"Trailhead Basecamp Climbing Rope, Rust",climbing,Trailhead,Climbing Rope from the Trailhead Basecamp series.,"{""length_m"": 40, ""diameter_mm"": 9.5, ""dry_treated"": false}",269.95,0
+NB-TNT-1021,"Northbank Borah Tent, Moss",tents,Northbank,Tent from the Northbank Borah series.,"{""capacity_people"": 3, ""seasons"": 3, ""weight_lb"": 7.9}",224.95,15
+LK-PCK-1022,"Larkspur Kestrel Pack, Clay",backpacks,Larkspur,Pack from the Larkspur Kestrel series.,"{""volume_l"": 45, ""torso"": ""S"", ""weight_lb"": 1.7}",364.95,34
+LK-BAG-1023,"Larkspur Switchback Sleeping Bag, Pine",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Switchback series.,"{""comfort_f"": 30, ""fill"": ""800 down"", ""length"": ""regular""}",209.95,4
+QS-FTW-1024,"Quill & Stone Sawtooth Hiking Boot, Slate",footwear,Quill & Stone,Hiking Boot from the Quill & Stone Sawtooth series.,"{""size_us"": 9.5, ""width"": ""wide"", ""waterproof"": true}",309.95,29
+QS-JKT-1025,"Quill & Stone Willow Rain Jacket, Charcoal",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Willow series.,"{""size"": ""XL"", ""waterproof_mm"": 10000, ""weight_oz"": 16.6}",219.95,30
+NB-BSL-1026,"Northbank Granite Merino Top, Clay",base layers,Northbank,Merino Top from the Northbank Granite series.,"{""size"": ""XS"", ""weight_gsm"": 150}",94.95,61
+CP-STV-1027,"Cinder Peak Talus Camp Stove, Charcoal",stoves,Cinder Peak,Camp Stove from the Cinder Peak Talus series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 38.3}",175.95,29
+TH-WTR-1028,"Trailhead Cirrus Water Filter, Clay",water treatment,Trailhead,Water Filter from the Trailhead Cirrus series.,"{""type"": ""pump filter"", ""weight_oz"": 4.9}",49.95,79
+TH-LGT-1029,"Trailhead Marmot Headlamp, Charcoal",lighting,Trailhead,Headlamp from the Trailhead Marmot series.,"{""lumens"": 200, ""rechargeable"": false}",118.95,0
+LK-CLM-1030,"Larkspur Talus Climbing Rope, Clay",climbing,Larkspur,Climbing Rope from the Larkspur Talus series.,"{""length_m"": 80, ""diameter_mm"": 9.5, ""dry_treated"": true}",154.95,51
+LK-TNT-1031,"Larkspur Fathom Tent, Slate",tents,Larkspur,Tent from the Larkspur Fathom series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 11.4}",589.95,0
+QS-PCK-1032,"Quill & Stone Kestrel Pack, Rust",backpacks,Quill & Stone,Pack from the Quill & Stone Kestrel series.,"{""volume_l"": 55, ""torso"": ""S"", ""weight_lb"": 3.5}",359.95,2
+TH-BAG-1033,"Trailhead Granite Sleeping Bag, Rust",sleeping bags,Trailhead,Sleeping Bag from the Trailhead Granite series.,"{""comfort_f"": 50, ""fill"": ""650 down"", ""length"": ""regular""}",354.95,0
+NB-FTW-1034,"Northbank Sawtooth Hiking Boot, Ochre",footwear,Northbank,Hiking Boot from the Northbank Sawtooth series.,"{""size_us"": 10, ""width"": ""regular"", ""waterproof"": true}",274.95,8
+CP-JKT-1035,"Cinder Peak Kestrel Rain Jacket, Moss",jackets,Cinder Peak,Rain Jacket from the Cinder Peak Kestrel series.,"{""size"": ""S"", ""waterproof_mm"": 28000, ""weight_oz"": 8.4}",399.95,57
+NB-BSL-1036,"Northbank Borah Merino Top, Pine",base layers,Northbank,Merino Top from the Northbank Borah series.,"{""size"": ""S"", ""weight_gsm"": 150}",59.95,16
+QS-STV-1037,"Quill & Stone Ridgeline Camp Stove, Charcoal",stoves,Quill & Stone,Camp Stove from the Quill & Stone Ridgeline series.,"{""fuel"": ""propane"", ""burners"": 2, ""weight_oz"": 20.6}",200.95,72
+TH-WTR-1038,"Trailhead Cirrus Water Filter, Ochre",water treatment,Trailhead,Water Filter from the Trailhead Cirrus series.,"{""type"": ""squeeze filter"", ""weight_oz"": 12.8}",59.95,72
+TH-LGT-1039,"Trailhead Hollow Headlamp, Clay",lighting,Trailhead,Headlamp from the Trailhead Hollow series.,"{""lumens"": 900, ""rechargeable"": false}",68.95,26
+CP-CLM-1040,"Cinder Peak Kestrel Climbing Rope, Clay",climbing,Cinder Peak,Climbing Rope from the Cinder Peak Kestrel series.,"{""length_m"": 60, ""diameter_mm"": 10.2, ""dry_treated"": false}",259.95,34
+QS-TNT-1041,"Quill & Stone Talus Tent, Clay",tents,Quill & Stone,Tent from the Quill & Stone Talus series.,"{""capacity_people"": 4, ""seasons"": 3, ""weight_lb"": 6.0}",214.95,31
+LK-PCK-1042,"Larkspur Hollow Pack, Ochre",backpacks,Larkspur,Pack from the Larkspur Hollow series.,"{""volume_l"": 24, ""torso"": ""S"", ""weight_lb"": 5.1}",249.95,47
+NB-BAG-1043,"Northbank Drift Sleeping Bag, Rust",sleeping bags,Northbank,Sleeping Bag from the Northbank Drift series.,"{""comfort_f"": 10, ""fill"": ""synthetic"", ""length"": ""regular""}",374.95,63
+NB-FTW-1044,"Northbank Cirrus Hiking Boot, Rust",footwear,Northbank,Hiking Boot from the Northbank Cirrus series.,"{""size_us"": 10.5, ""width"": ""wide"", ""waterproof"": true}",314.95,46
+CP-JKT-1045,"Cinder Peak Hollow Rain Jacket, Charcoal",jackets,Cinder Peak,Rain Jacket from the Cinder Peak Hollow series.,"{""size"": ""M"", ""waterproof_mm"": 28000, ""weight_oz"": 12.2}",89.95,50
+CP-BSL-1046,"Cinder Peak Granite Merino Top, Dusk Blue",base layers,Cinder Peak,Merino Top from the Cinder Peak Granite series.,"{""size"": ""XS"", ""weight_gsm"": 150}",119.95,30
+TH-STV-1047,"Trailhead Hollow Camp Stove, Dusk Blue",stoves,Trailhead,Camp Stove from the Trailhead Hollow series.,"{""fuel"": ""isobutane"", ""burners"": 1, ""weight_oz"": 12.7}",120.95,55
+CP-WTR-1048,"Cinder Peak Fathom Water Filter, Rust",water treatment,Cinder Peak,Water Filter from the Cinder Peak Fathom series.,"{""type"": ""purifier"", ""weight_oz"": 10.0}",104.95,12
+CP-LGT-1049,"Cinder Peak Ridgeline Headlamp, Rust",lighting,Cinder Peak,Headlamp from the Cinder Peak Ridgeline series.,"{""lumens"": 200, ""rechargeable"": true}",83.95,0
+TH-CLM-1050,"Trailhead Drift Climbing Rope, Slate",climbing,Trailhead,Climbing Rope from the Trailhead Drift series.,"{""length_m"": 40, ""diameter_mm"": 9.5, ""dry_treated"": false}",169.95,44
+QS-TNT-1051,"Quill & Stone Outpost Tent, Dusk Blue",tents,Quill & Stone,Tent from the Quill & Stone Outpost series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 7.2}",524.95,15
+NB-PCK-1052,"Northbank Drift Pack, Pine",backpacks,Northbank,Pack from the Northbank Drift series.,"{""volume_l"": 38, ""torso"": ""M"", ""weight_lb"": 3.8}",174.95,27
+CP-BAG-1053,"Cinder Peak Kestrel Sleeping Bag, Rust",sleeping bags,Cinder Peak,Sleeping Bag from the Cinder Peak Kestrel series.,"{""comfort_f"": 15, ""fill"": ""650 down"", ""length"": ""long""}",249.95,0
+TH-FTW-1054,"Trailhead Granite Hiking Boot, Ochre",footwear,Trailhead,Hiking Boot from the Trailhead Granite series.,"{""size_us"": 11, ""width"": ""regular"", ""waterproof"": false}",249.95,0
+LK-JKT-1055,"Larkspur Marmot Rain Jacket, Moss",jackets,Larkspur,Rain Jacket from the Larkspur Marmot series.,"{""size"": ""M"", ""waterproof_mm"": 28000, ""weight_oz"": 9.2}",399.95,26
+NB-BSL-1056,"Northbank Fathom Merino Top, Charcoal",base layers,Northbank,Merino Top from the Northbank Fathom series.,"{""size"": ""S"", ""weight_gsm"": 150}",44.95,0
+CP-STV-1057,"Cinder Peak Outpost Camp Stove, Rust",stoves,Cinder Peak,Camp Stove from the Cinder Peak Outpost series.,"{""fuel"": ""isobutane"", ""burners"": 2, ""weight_oz"": 34.1}",50.95,37
+QS-WTR-1058,"Quill & Stone Cirrus Water Filter, Dusk Blue",water treatment,Quill & Stone,Water Filter from the Quill & Stone Cirrus series.,"{""type"": ""pump filter"", ""weight_oz"": 4.6}",24.95,1
+CP-LGT-1059,"Cinder Peak Lantern Headlamp, Charcoal",lighting,Cinder Peak,Headlamp from the Cinder Peak Lantern series.,"{""lumens"": 400, ""rechargeable"": true}",103.95,40
+NB-CLM-1060,"Northbank Lantern Climbing Rope, Rust",climbing,Northbank,Climbing Rope from the Northbank Lantern series.,"{""length_m"": 70, ""diameter_mm"": 9.8, ""dry_treated"": true}",99.95,26
+NB-TNT-1061,"Northbank Granite Tent, Pine",tents,Northbank,Tent from the Northbank Granite series.,"{""capacity_people"": 3, ""seasons"": 3, ""weight_lb"": 3.7}",184.95,51
+TH-PCK-1062,"Trailhead Sawtooth Pack, Dusk Blue",backpacks,Trailhead,Pack from the Trailhead Sawtooth series.,"{""volume_l"": 24, ""torso"": ""L"", ""weight_lb"": 5.2}",204.95,20
+QS-BAG-1063,"Quill & Stone Fathom Sleeping Bag, Charcoal",sleeping bags,Quill & Stone,Sleeping Bag from the Quill & Stone Fathom series.,"{""comfort_f"": 20, ""fill"": ""650 down"", ""length"": ""long""}",539.95,19
+TH-FTW-1064,"Trailhead Granite Hiking Boot, Moss",footwear,Trailhead,Hiking Boot from the Trailhead Granite series.,"{""size_us"": 12, ""width"": ""regular"", ""waterproof"": false}",309.95,73
+TH-JKT-1065,"Trailhead Summit Rain Jacket, Ochre",jackets,Trailhead,Rain Jacket from the Trailhead Summit series.,"{""size"": ""XS"", ""waterproof_mm"": 10000, ""weight_oz"": 8.2}",129.95,14
+LK-BSL-1066,"Larkspur Kestrel Merino Top, Pine",base layers,Larkspur,Merino Top from the Larkspur Kestrel series.,"{""size"": ""XL"", ""weight_gsm"": 250}",39.95,34
+TH-STV-1067,"Trailhead Kestrel Camp Stove, Slate",stoves,Trailhead,Camp Stove from the Trailhead Kestrel series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 27.3}",195.95,0
+LK-WTR-1068,"Larkspur Drift Water Filter, Slate",water treatment,Larkspur,Water Filter from the Larkspur Drift series.,"{""type"": ""squeeze filter"", ""weight_oz"": 12.2}",59.95,59
+LK-LGT-1069,"Larkspur Fathom Headlamp, Slate",lighting,Larkspur,Headlamp from the Larkspur Fathom series.,"{""lumens"": 400, ""rechargeable"": false}",93.95,26
+TH-CLM-1070,"Trailhead Borah Climbing Rope, Rust",climbing,Trailhead,Climbing Rope from the Trailhead Borah series.,"{""length_m"": 70, ""diameter_mm"": 9.5, ""dry_treated"": false}",204.95,62
+TH-TNT-1071,"Trailhead Marmot Tent, Dusk Blue",tents,Trailhead,Tent from the Trailhead Marmot series.,"{""capacity_people"": 1, ""seasons"": 3, ""weight_lb"": 8.5}",559.95,67
+CP-PCK-1072,"Cinder Peak Kestrel Pack, Clay",backpacks,Cinder Peak,Pack from the Cinder Peak Kestrel series.,"{""volume_l"": 24, ""torso"": ""L"", ""weight_lb"": 2.0}",354.95,61
+TH-BAG-1073,"Trailhead Sawtooth Sleeping Bag, Clay",sleeping bags,Trailhead,Sleeping Bag from the Trailhead Sawtooth series.,"{""comfort_f"": 50, ""fill"": ""synthetic"", ""length"": ""long""}",124.95,50
+NB-FTW-1074,"Northbank Talus Hiking Boot, Slate",footwear,Northbank,Hiking Boot from the Northbank Talus series.,"{""size_us"": 8, ""width"": ""regular"", ""waterproof"": false}",274.95,47
+NB-JKT-1075,"Northbank Borah Rain Jacket, Dusk Blue",jackets,Northbank,Rain Jacket from the Northbank Borah series.,"{""size"": ""XXL"", ""waterproof_mm"": 20000, ""weight_oz"": 9.4}",149.95,63
+LK-BSL-1076,"Larkspur Basecamp Merino Top, Rust",base layers,Larkspur,Merino Top from the Larkspur Basecamp series.,"{""size"": ""L"", ""weight_gsm"": 250}",39.95,39
+NB-STV-1077,"Northbank Outpost Camp Stove, Charcoal",stoves,Northbank,Camp Stove from the Northbank Outpost series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 34.0}",155.95,0
+CP-WTR-1078,"Cinder Peak Fathom Water Filter, Slate",water treatment,Cinder Peak,Water Filter from the Cinder Peak Fathom series.,"{""type"": ""purifier"", ""weight_oz"": 2.2}",49.95,33
+CP-LGT-1079,"Cinder Peak Hollow Headlamp, Moss",lighting,Cinder Peak,Headlamp from the Cinder Peak Hollow series.,"{""lumens"": 900, ""rechargeable"": true}",78.95,36
+TH-CLM-1080,"Trailhead Sawtooth Climbing Rope, Rust",climbing,Trailhead,Climbing Rope from the Trailhead Sawtooth series.,"{""length_m"": 70, ""diameter_mm"": 9.8, ""dry_treated"": false}",174.95,48
+LK-TNT-1081,"Larkspur Basecamp Tent, Moss",tents,Larkspur,Tent from the Larkspur Basecamp series.,"{""capacity_people"": 6, ""seasons"": 3, ""weight_lb"": 8.9}",479.95,0
+LK-PCK-1082,"Larkspur Kestrel Pack, Rust",backpacks,Larkspur,Pack from the Larkspur Kestrel series.,"{""volume_l"": 75, ""torso"": ""S"", ""weight_lb"": 5.0}",239.95,22
+LK-BAG-1083,"Larkspur Outpost Sleeping Bag, Charcoal",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Outpost series.,"{""comfort_f"": 15, ""fill"": ""800 down"", ""length"": ""long""}",259.95,31
+CP-FTW-1084,"Cinder Peak Marmot Hiking Boot, Moss",footwear,Cinder Peak,Hiking Boot from the Cinder Peak Marmot series.,"{""size_us"": 8.5, ""width"": ""wide"", ""waterproof"": true}",124.95,64
+QS-JKT-1085,"Quill & Stone Cirrus Rain Jacket, Clay",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Cirrus series.,"{""size"": ""L"", ""waterproof_mm"": 20000, ""weight_oz"": 8.2}",289.95,12
+NB-BSL-1086,"Northbank Alder Merino Top, Slate",base layers,Northbank,Merino Top from the Northbank Alder series.,"{""size"": ""S"", ""weight_gsm"": 200}",89.95,73
+NB-STV-1087,"Northbank Basecamp Camp Stove, Moss",stoves,Northbank,Camp Stove from the Northbank Basecamp series.,"{""fuel"": ""liquid fuel"", ""burners"": 2, ""weight_oz"": 22.2}",155.95,44
+TH-WTR-1088,"Trailhead Marmot Water Filter, Dusk Blue",water treatment,Trailhead,Water Filter from the Trailhead Marmot series.,"{""type"": ""pump filter"", ""weight_oz"": 3.8}",109.95,28
+TH-LGT-1089,"Trailhead Drift Headlamp, Ochre",lighting,Trailhead,Headlamp from the Trailhead Drift series.,"{""lumens"": 600, ""rechargeable"": false}",78.95,40
+TH-CLM-1090,"Trailhead Meridian Climbing Rope, Pine",climbing,Trailhead,Climbing Rope from the Trailhead Meridian series.,"{""length_m"": 80, ""diameter_mm"": 10.2, ""dry_treated"": true}",234.95,0
+QS-TNT-1091,"Quill & Stone Kestrel Tent, Clay",tents,Quill & Stone,Tent from the Quill & Stone Kestrel series.,"{""capacity_people"": 1, ""seasons"": 3, ""weight_lb"": 3.8}",284.95,14
+LK-PCK-1092,"Larkspur Hollow Pack, Pine",backpacks,Larkspur,Pack from the Larkspur Hollow series.,"{""volume_l"": 30, ""torso"": ""S"", ""weight_lb"": 3.5}",59.95,0
+CP-BAG-1093,"Cinder Peak Meridian Sleeping Bag, Dusk Blue",sleeping bags,Cinder Peak,Sleeping Bag from the Cinder Peak Meridian series.,"{""comfort_f"": 40, ""fill"": ""800 down"", ""length"": ""regular""}",414.95,0
+CP-FTW-1094,"Cinder Peak Granite Hiking Boot, Ochre",footwear,Cinder Peak,Hiking Boot from the Cinder Peak Granite series.,"{""size_us"": 9.5, ""width"": ""regular"", ""waterproof"": false}",209.95,0
+QS-JKT-1095,"Quill & Stone Sawtooth Rain Jacket, Clay",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Sawtooth series.,"{""size"": ""M"", ""waterproof_mm"": 28000, ""weight_oz"": 17.0}",254.95,68
+NB-BSL-1096,"Northbank Willow Merino Top, Ochre",base layers,Northbank,Merino Top from the Northbank Willow series.,"{""size"": ""L"", ""weight_gsm"": 250}",39.95,8
+TH-STV-1097,"Trailhead Talus Camp Stove, Clay",stoves,Trailhead,Camp Stove from the Trailhead Talus series.,"{""fuel"": ""isobutane"", ""burners"": 1, ""weight_oz"": 11.1}",165.95,48
+NB-WTR-1098,"Northbank Marmot Water Filter, Pine",water treatment,Northbank,Water Filter from the Northbank Marmot series.,"{""type"": ""pump filter"", ""weight_oz"": 12.1}",129.95,51
+NB-LGT-1099,"Northbank Basecamp Headlamp, Dusk Blue",lighting,Northbank,Headlamp from the Northbank Basecamp series.,"{""lumens"": 200, ""rechargeable"": true}",98.95,40
+NB-CLM-1100,"Northbank Cirrus Climbing Rope, Clay",climbing,Northbank,Climbing Rope from the Northbank Cirrus series.,"{""length_m"": 70, ""diameter_mm"": 9.5, ""dry_treated"": true}",169.95,79
+NB-TNT-1101,"Northbank Cirrus Tent, Clay",tents,Northbank,Tent from the Northbank Cirrus series.,"{""capacity_people"": 1, ""seasons"": 3, ""weight_lb"": 10.8}",394.95,0
+TH-PCK-1102,"Trailhead Borah Pack, Rust",backpacks,Trailhead,Pack from the Trailhead Borah series.,"{""volume_l"": 18, ""torso"": ""L"", ""weight_lb"": 1.4}",324.95,41
+TH-BAG-1103,"Trailhead Hollow Sleeping Bag, Rust",sleeping bags,Trailhead,Sleeping Bag from the Trailhead Hollow series.,"{""comfort_f"": 10, ""fill"": ""650 down"", ""length"": ""long""}",289.95,0
+LK-FTW-1104,"Larkspur Lantern Hiking Boot, Charcoal",footwear,Larkspur,Hiking Boot from the Larkspur Lantern series.,"{""size_us"": 8.5, ""width"": ""regular"", ""waterproof"": true}",229.95,45
+LK-JKT-1105,"Larkspur Juniper Rain Jacket, Ochre",jackets,Larkspur,Rain Jacket from the Larkspur Juniper series.,"{""size"": ""M"", ""waterproof_mm"": 20000, ""weight_oz"": 16.8}",319.95,7
+LK-BSL-1106,"Larkspur Talus Merino Top, Charcoal",base layers,Larkspur,Merino Top from the Larkspur Talus series.,"{""size"": ""L"", ""weight_gsm"": 150}",124.95,61
+TH-STV-1107,"Trailhead Outpost Camp Stove, Ochre",stoves,Trailhead,Camp Stove from the Trailhead Outpost series.,"{""fuel"": ""isobutane"", ""burners"": 1, ""weight_oz"": 3.9}",160.95,0
+TH-WTR-1108,"Trailhead Drift Water Filter, Ochre",water treatment,Trailhead,Water Filter from the Trailhead Drift series.,"{""type"": ""squeeze filter"", ""weight_oz"": 14.6}",134.95,35
+CP-LGT-1109,"Cinder Peak Borah Headlamp, Pine",lighting,Cinder Peak,Headlamp from the Cinder Peak Borah series.,"{""lumens"": 400, ""rechargeable"": false}",58.95,77
+TH-CLM-1110,"Trailhead Basecamp Climbing Rope, Ochre",climbing,Trailhead,Climbing Rope from the Trailhead Basecamp series.,"{""length_m"": 80, ""diameter_mm"": 9.8, ""dry_treated"": false}",129.95,33
+LK-TNT-1111,"Larkspur Marmot Tent, Rust",tents,Larkspur,Tent from the Larkspur Marmot series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 9.7}",444.95,20
+QS-PCK-1112,"Quill & Stone Cirrus Pack, Charcoal",backpacks,Quill & Stone,Pack from the Quill & Stone Cirrus series.,"{""volume_l"": 75, ""torso"": ""M"", ""weight_lb"": 4.5}",259.95,66
+NB-BAG-1113,"Northbank Fathom Sleeping Bag, Rust",sleeping bags,Northbank,Sleeping Bag from the Northbank Fathom series.,"{""comfort_f"": 20, ""fill"": ""650 down"", ""length"": ""regular""}",234.95,70
+CP-FTW-1114,"Cinder Peak Switchback Hiking Boot, Moss",footwear,Cinder Peak,Hiking Boot from the Cinder Peak Switchback series.,"{""size_us"": 8, ""width"": ""regular"", ""waterproof"": true}",119.95,54
+LK-JKT-1115,"Larkspur Kestrel Rain Jacket, Rust",jackets,Larkspur,Rain Jacket from the Larkspur Kestrel series.,"{""size"": ""S"", ""waterproof_mm"": 20000, ""weight_oz"": 12.3}",224.95,31
+QS-BSL-1116,"Quill & Stone Juniper Merino Top, Dusk Blue",base layers,Quill & Stone,Merino Top from the Quill & Stone Juniper series.,"{""size"": ""M"", ""weight_gsm"": 250}",84.95,33
+CP-STV-1117,"Cinder Peak Talus Camp Stove, Clay",stoves,Cinder Peak,Camp Stove from the Cinder Peak Talus series.,"{""fuel"": ""isobutane"", ""burners"": 1, ""weight_oz"": 11.4}",110.95,75
+NB-WTR-1118,"Northbank Alder Water Filter, Slate",water treatment,Northbank,Water Filter from the Northbank Alder series.,"{""type"": ""pump filter"", ""weight_oz"": 15.9}",79.95,30
+TH-LGT-1119,"Trailhead Kestrel Headlamp, Pine",lighting,Trailhead,Headlamp from the Trailhead Kestrel series.,"{""lumens"": 200, ""rechargeable"": true}",33.95,58
+CP-CLM-1120,"Cinder Peak Ridgeline Climbing Rope, Dusk Blue",climbing,Cinder Peak,Climbing Rope from the Cinder Peak Ridgeline series.,"{""length_m"": 40, ""diameter_mm"": 8.9, ""dry_treated"": true}",169.95,75
+NB-TNT-1121,"Northbank Hollow Tent, Charcoal",tents,Northbank,Tent from the Northbank Hollow series.,"{""capacity_people"": 2, ""seasons"": 4, ""weight_lb"": 7.9}",454.95,1
+TH-PCK-1122,"Trailhead Borah Pack, Charcoal",backpacks,Trailhead,Pack from the Trailhead Borah series.,"{""volume_l"": 18, ""torso"": ""M"", ""weight_lb"": 2.6}",194.95,0
+CP-BAG-1123,"Cinder Peak Ridgeline Sleeping Bag, Ochre",sleeping bags,Cinder Peak,Sleeping Bag from the Cinder Peak Ridgeline series.,"{""comfort_f"": 50, ""fill"": ""800 down"", ""length"": ""long""}",84.95,24
+NB-FTW-1124,"Northbank Ridgeline Hiking Boot, Clay",footwear,Northbank,Hiking Boot from the Northbank Ridgeline series.,"{""size_us"": 11, ""width"": ""regular"", ""waterproof"": true}",264.95,71
+NB-JKT-1125,"Northbank Willow Rain Jacket, Slate",jackets,Northbank,Rain Jacket from the Northbank Willow series.,"{""size"": ""L"", ""waterproof_mm"": 28000, ""weight_oz"": 9.9}",179.95,40
+LK-BSL-1126,"Larkspur Ridgeline Merino Top, Dusk Blue",base layers,Larkspur,Merino Top from the Larkspur Ridgeline series.,"{""size"": ""L"", ""weight_gsm"": 200}",94.95,0
+CP-STV-1127,"Cinder Peak Talus Camp Stove, Moss",stoves,Cinder Peak,Camp Stove from the Cinder Peak Talus series.,"{""fuel"": ""isobutane"", ""burners"": 1, ""weight_oz"": 18.8}",160.95,15
+TH-WTR-1128,"Trailhead Fathom Water Filter, Charcoal",water treatment,Trailhead,Water Filter from the Trailhead Fathom series.,"{""type"": ""squeeze filter"", ""weight_oz"": 3.8}",89.95,0
+NB-LGT-1129,"Northbank Fathom Headlamp, Slate",lighting,Northbank,Headlamp from the Northbank Fathom series.,"{""lumens"": 900, ""rechargeable"": false}",108.95,22
+NB-CLM-1130,"Northbank Lantern Climbing Rope, Dusk Blue",climbing,Northbank,Climbing Rope from the Northbank Lantern series.,"{""length_m"": 60, ""diameter_mm"": 8.9, ""dry_treated"": true}",149.95,26
+CP-TNT-1131,"Cinder Peak Meridian Tent, Pine",tents,Cinder Peak,Tent from the Cinder Peak Meridian series.,"{""capacity_people"": 3, ""seasons"": 3, ""weight_lb"": 7.9}",434.95,12
+QS-PCK-1132,"Quill & Stone Switchback Pack, Ochre",backpacks,Quill & Stone,Pack from the Quill & Stone Switchback series.,"{""volume_l"": 38, ""torso"": ""M"", ""weight_lb"": 1.9}",314.95,52
+QS-BAG-1133,"Quill & Stone Switchback Sleeping Bag, Moss",sleeping bags,Quill & Stone,Sleeping Bag from the Quill & Stone Switchback series.,"{""comfort_f"": 0, ""fill"": ""650 down"", ""length"": ""regular""}",304.95,25
+TH-FTW-1134,"Trailhead Willow Hiking Boot, Pine",footwear,Trailhead,Hiking Boot from the Trailhead Willow series.,"{""size_us"": 10, ""width"": ""regular"", ""waterproof"": true}",299.95,40
+LK-JKT-1135,"Larkspur Sawtooth Rain Jacket, Ochre",jackets,Larkspur,Rain Jacket from the Larkspur Sawtooth series.,"{""size"": ""L"", ""waterproof_mm"": 28000, ""weight_oz"": 11.1}",349.95,23
+TH-BSL-1136,"Trailhead Basecamp Merino Top, Clay",base layers,Trailhead,Merino Top from the Trailhead Basecamp series.,"{""size"": ""S"", ""weight_gsm"": 200}",109.95,59
+NB-STV-1137,"Northbank Marmot Camp Stove, Moss",stoves,Northbank,Camp Stove from the Northbank Marmot series.,"{""fuel"": ""isobutane"", ""burners"": 1, ""weight_oz"": 16.0}",65.95,57
+QS-WTR-1138,"Quill & Stone Granite Water Filter, Pine",water treatment,Quill & Stone,Water Filter from the Quill & Stone Granite series.,"{""type"": ""purifier"", ""weight_oz"": 3.8}",24.95,41
+QS-LGT-1139,"Quill & Stone Hollow Headlamp, Pine",lighting,Quill & Stone,Headlamp from the Quill & Stone Hollow series.,"{""lumens"": 600, ""rechargeable"": false}",98.95,4
+TH-CLM-1140,"Trailhead Borah Climbing Rope, Slate",climbing,Trailhead,Climbing Rope from the Trailhead Borah series.,"{""length_m"": 60, ""diameter_mm"": 9.8, ""dry_treated"": true}",159.95,22
+QS-TNT-1141,"Quill & Stone Drift Tent, Rust",tents,Quill & Stone,Tent from the Quill & Stone Drift series.,"{""capacity_people"": 6, ""seasons"": 3, ""weight_lb"": 10.6}",334.95,33
+QS-PCK-1142,"Quill & Stone Marmot Pack, Ochre",backpacks,Quill & Stone,Pack from the Quill & Stone Marmot series.,"{""volume_l"": 38, ""torso"": ""M"", ""weight_lb"": 2.7}",224.95,52
+NB-BAG-1143,"Northbank Drift Sleeping Bag, Charcoal",sleeping bags,Northbank,Sleeping Bag from the Northbank Drift series.,"{""comfort_f"": 10, ""fill"": ""800 down"", ""length"": ""regular""}",319.95,7
+CP-FTW-1144,"Cinder Peak Kestrel Hiking Boot, Slate",footwear,Cinder Peak,Hiking Boot from the Cinder Peak Kestrel series.,"{""size_us"": 12, ""width"": ""wide"", ""waterproof"": false}",169.95,48
+CP-JKT-1145,"Cinder Peak Fathom Rain Jacket, Charcoal",jackets,Cinder Peak,Rain Jacket from the Cinder Peak Fathom series.,"{""size"": ""M"", ""waterproof_mm"": 20000, ""weight_oz"": 16.1}",169.95,23
+QS-BSL-1146,"Quill & Stone Ridgeline Merino Top, Dusk Blue",base layers,Quill & Stone,Merino Top from the Quill & Stone Ridgeline series.,"{""size"": ""M"", ""weight_gsm"": 200}",119.95,75
+CP-STV-1147,"Cinder Peak Basecamp Camp Stove, Pine",stoves,Cinder Peak,Camp Stove from the Cinder Peak Basecamp series.,"{""fuel"": ""isobutane"", ""burners"": 1, ""weight_oz"": 25.6}",105.95,66
+CP-WTR-1148,"Cinder Peak Ridgeline Water Filter, Rust",water treatment,Cinder Peak,Water Filter from the Cinder Peak Ridgeline series.,"{""type"": ""squeeze filter"", ""weight_oz"": 10.6}",94.95,0
+TH-LGT-1149,"Trailhead Basecamp Headlamp, Charcoal",lighting,Trailhead,Headlamp from the Trailhead Basecamp series.,"{""lumens"": 200, ""rechargeable"": true}",63.95,53
+QS-CLM-1150,"Quill & Stone Sawtooth Climbing Rope, Rust",climbing,Quill & Stone,Climbing Rope from the Quill & Stone Sawtooth series.,"{""length_m"": 70, ""diameter_mm"": 10.2, ""dry_treated"": false}",164.95,2
+NB-TNT-1151,"Northbank Meridian Tent, Clay",tents,Northbank,Tent from the Northbank Meridian series.,"{""capacity_people"": 1, ""seasons"": 3, ""weight_lb"": 10.3}",189.95,52
+CP-PCK-1152,"Cinder Peak Basecamp Pack, Pine",backpacks,Cinder Peak,Pack from the Cinder Peak Basecamp series.,"{""volume_l"": 75, ""torso"": ""L"", ""weight_lb"": 5.1}",279.95,32
+NB-BAG-1153,"Northbank Basecamp Sleeping Bag, Pine",sleeping bags,Northbank,Sleeping Bag from the Northbank Basecamp series.,"{""comfort_f"": 30, ""fill"": ""650 down"", ""length"": ""long""}",114.95,21
+TH-FTW-1154,"Trailhead Juniper Hiking Boot, Pine",footwear,Trailhead,Hiking Boot from the Trailhead Juniper series.,"{""size_us"": 12, ""width"": ""wide"", ""waterproof"": false}",284.95,26
+QS-JKT-1155,"Quill & Stone Borah Rain Jacket, Moss",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Borah series.,"{""size"": ""XL"", ""waterproof_mm"": 20000, ""weight_oz"": 7.3}",189.95,62
+QS-BSL-1156,"Quill & Stone Basecamp Merino Top, Moss",base layers,Quill & Stone,Merino Top from the Quill & Stone Basecamp series.,"{""size"": ""L"", ""weight_gsm"": 150}",104.95,58
+NB-STV-1157,"Northbank Cirrus Camp Stove, Slate",stoves,Northbank,Camp Stove from the Northbank Cirrus series.,"{""fuel"": ""isobutane"", ""burners"": 2, ""weight_oz"": 4.1}",115.95,34
+TH-WTR-1158,"Trailhead Drift Water Filter, Moss",water treatment,Trailhead,Water Filter from the Trailhead Drift series.,"{""type"": ""purifier"", ""weight_oz"": 15.6}",124.95,28
+TH-LGT-1159,"Trailhead Granite Headlamp, Pine",lighting,Trailhead,Headlamp from the Trailhead Granite series.,"{""lumens"": 400, ""rechargeable"": false}",43.95,26
+NB-CLM-1160,"Northbank Alder Climbing Rope, Ochre",climbing,Northbank,Climbing Rope from the Northbank Alder series.,"{""length_m"": 70, ""diameter_mm"": 10.2, ""dry_treated"": true}",219.95,69
+LK-TNT-1161,"Larkspur Marmot Tent, Pine",tents,Larkspur,Tent from the Larkspur Marmot series.,"{""capacity_people"": 4, ""seasons"": 3, ""weight_lb"": 7.6}",144.95,28
+LK-PCK-1162,"Larkspur Borah Pack, Slate",backpacks,Larkspur,Pack from the Larkspur Borah series.,"{""volume_l"": 30, ""torso"": ""S"", ""weight_lb"": 1.2}",164.95,0
+NB-BAG-1163,"Northbank Lantern Sleeping Bag, Rust",sleeping bags,Northbank,Sleeping Bag from the Northbank Lantern series.,"{""comfort_f"": 0, ""fill"": ""650 down"", ""length"": ""regular""}",524.95,6
+TH-FTW-1164,"Trailhead Ridgeline Hiking Boot, Slate",footwear,Trailhead,Hiking Boot from the Trailhead Ridgeline series.,"{""size_us"": 10, ""width"": ""regular"", ""waterproof"": false}",274.95,9
+NB-JKT-1165,"Northbank Talus Rain Jacket, Slate",jackets,Northbank,Rain Jacket from the Northbank Talus series.,"{""size"": ""XS"", ""waterproof_mm"": 28000, ""weight_oz"": 7.6}",99.95,37
+LK-BSL-1166,"Larkspur Juniper Merino Top, Rust",base layers,Larkspur,Merino Top from the Larkspur Juniper series.,"{""size"": ""S"", ""weight_gsm"": 200}",54.95,55
+CP-STV-1167,"Cinder Peak Basecamp Camp Stove, Charcoal",stoves,Cinder Peak,Camp Stove from the Cinder Peak Basecamp series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 29.4}",115.95,42
+QS-WTR-1168,"Quill & Stone Granite Water Filter, Clay",water treatment,Quill & Stone,Water Filter from the Quill & Stone Granite series.,"{""type"": ""purifier"", ""weight_oz"": 12.4}",64.95,4
+LK-LGT-1169,"Larkspur Granite Headlamp, Slate",lighting,Larkspur,Headlamp from the Larkspur Granite series.,"{""lumens"": 600, ""rechargeable"": false}",73.95,28
+TH-CLM-1170,"Trailhead Summit Climbing Rope, Dusk Blue",climbing,Trailhead,Climbing Rope from the Trailhead Summit series.,"{""length_m"": 80, ""diameter_mm"": 8.9, ""dry_treated"": false}",149.95,7
+TH-TNT-1171,"Trailhead Lantern Tent, Clay",tents,Trailhead,Tent from the Trailhead Lantern series.,"{""capacity_people"": 4, ""seasons"": 3, ""weight_lb"": 11.2}",189.95,66
+CP-PCK-1172,"Cinder Peak Summit Pack, Rust",backpacks,Cinder Peak,Pack from the Cinder Peak Summit series.,"{""volume_l"": 38, ""torso"": ""L"", ""weight_lb"": 2.1}",239.95,11
+LK-BAG-1173,"Larkspur Willow Sleeping Bag, Slate",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Willow series.,"{""comfort_f"": 15, ""fill"": ""800 down"", ""length"": ""regular""}",479.95,51
+TH-FTW-1174,"Trailhead Outpost Hiking Boot, Pine",footwear,Trailhead,Hiking Boot from the Trailhead Outpost series.,"{""size_us"": 9, ""width"": ""regular"", ""waterproof"": true}",204.95,65
+NB-JKT-1175,"Northbank Fathom Rain Jacket, Ochre",jackets,Northbank,Rain Jacket from the Northbank Fathom series.,"{""size"": ""S"", ""waterproof_mm"": 28000, ""weight_oz"": 13.9}",369.95,78
+TH-BSL-1176,"Trailhead Lantern Merino Top, Charcoal",base layers,Trailhead,Merino Top from the Trailhead Lantern series.,"{""size"": ""S"", ""weight_gsm"": 200}",119.95,42
+NB-STV-1177,"Northbank Kestrel Camp Stove, Clay",stoves,Northbank,Camp Stove from the Northbank Kestrel series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 7.3}",115.95,31
+QS-WTR-1178,"Quill & Stone Talus Water Filter, Dusk Blue",water treatment,Quill & Stone,Water Filter from the Quill & Stone Talus series.,"{""type"": ""purifier"", ""weight_oz"": 13.6}",64.95,20
+NB-LGT-1179,"Northbank Alder Headlamp, Charcoal",lighting,Northbank,Headlamp from the Northbank Alder series.,"{""lumens"": 300, ""rechargeable"": true}",43.95,14
+NB-CLM-1180,"Northbank Juniper Climbing Rope, Ochre",climbing,Northbank,Climbing Rope from the Northbank Juniper series.,"{""length_m"": 60, ""diameter_mm"": 9.2, ""dry_treated"": false}",219.95,56
+CP-TNT-1181,"Cinder Peak Talus Tent, Slate",tents,Cinder Peak,Tent from the Cinder Peak Talus series.,"{""capacity_people"": 1, ""seasons"": 3, ""weight_lb"": 4.3}",534.95,5
+TH-PCK-1182,"Trailhead Fathom Pack, Moss",backpacks,Trailhead,Pack from the Trailhead Fathom series.,"{""volume_l"": 45, ""torso"": ""M"", ""weight_lb"": 1.2}",199.95,52
+TH-BAG-1183,"Trailhead Cirrus Sleeping Bag, Moss",sleeping bags,Trailhead,Sleeping Bag from the Trailhead Cirrus series.,"{""comfort_f"": 30, ""fill"": ""synthetic"", ""length"": ""long""}",524.95,75
+NB-FTW-1184,"Northbank Switchback Hiking Boot, Slate",footwear,Northbank,Hiking Boot from the Northbank Switchback series.,"{""size_us"": 10.5, ""width"": ""regular"", ""waterproof"": true}",234.95,54
+NB-JKT-1185,"Northbank Fathom Rain Jacket, Rust",jackets,Northbank,Rain Jacket from the Northbank Fathom series.,"{""size"": ""L"", ""waterproof_mm"": 20000, ""weight_oz"": 12.2}",239.95,53
+QS-BSL-1186,"Quill & Stone Switchback Merino Top, Charcoal",base layers,Quill & Stone,Merino Top from the Quill & Stone Switchback series.,"{""size"": ""L"", ""weight_gsm"": 200}",39.95,14
+TH-STV-1187,"Trailhead Drift Camp Stove, Ochre",stoves,Trailhead,Camp Stove from the Trailhead Drift series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 22.0}",85.95,0
+QS-WTR-1188,"Quill & Stone Kestrel Water Filter, Ochre",water treatment,Quill & Stone,Water Filter from the Quill & Stone Kestrel series.,"{""type"": ""pump filter"", ""weight_oz"": 9.2}",129.95,48
+QS-LGT-1189,"Quill & Stone Alder Headlamp, Moss",lighting,Quill & Stone,Headlamp from the Quill & Stone Alder series.,"{""lumens"": 300, ""rechargeable"": false}",88.95,66
+TH-CLM-1190,"Trailhead Borah Climbing Rope, Charcoal",climbing,Trailhead,Climbing Rope from the Trailhead Borah series.,"{""length_m"": 70, ""diameter_mm"": 9.5, ""dry_treated"": true}",114.95,0
+TH-TNT-1191,"Trailhead Outpost Tent, Moss",tents,Trailhead,Tent from the Trailhead Outpost series.,"{""capacity_people"": 3, ""seasons"": 3, ""weight_lb"": 3.4}",529.95,52
+QS-PCK-1192,"Quill & Stone Cirrus Pack, Moss",backpacks,Quill & Stone,Pack from the Quill & Stone Cirrus series.,"{""volume_l"": 38, ""torso"": ""S"", ""weight_lb"": 1.7}",354.95,25
+LK-BAG-1193,"Larkspur Willow Sleeping Bag, Ochre",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Willow series.,"{""comfort_f"": 15, ""fill"": ""synthetic"", ""length"": ""long""}",169.95,38
+QS-FTW-1194,"Quill & Stone Meridian Hiking Boot, Clay",footwear,Quill & Stone,Hiking Boot from the Quill & Stone Meridian series.,"{""size_us"": 9, ""width"": ""regular"", ""waterproof"": false}",199.95,55
+NB-JKT-1195,"Northbank Marmot Rain Jacket, Pine",jackets,Northbank,Rain Jacket from the Northbank Marmot series.,"{""size"": ""M"", ""waterproof_mm"": 10000, ""weight_oz"": 14.7}",254.95,63
+LK-BSL-1196,"Larkspur Borah Merino Top, Slate",base layers,Larkspur,Merino Top from the Larkspur Borah series.,"{""size"": ""S"", ""weight_gsm"": 200}",94.95,8
+TH-STV-1197,"Trailhead Summit Camp Stove, Charcoal",stoves,Trailhead,Camp Stove from the Trailhead Summit series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 26.3}",75.95,0
+TH-WTR-1198,"Trailhead Talus Water Filter, Slate",water treatment,Trailhead,Water Filter from the Trailhead Talus series.,"{""type"": ""pump filter"", ""weight_oz"": 5.5}",119.95,0
+NB-LGT-1199,"Northbank Cirrus Headlamp, Rust",lighting,Northbank,Headlamp from the Northbank Cirrus series.,"{""lumens"": 400, ""rechargeable"": false}",88.95,52
+QS-CLM-1200,"Quill & Stone Switchback Climbing Rope, Slate",climbing,Quill & Stone,Climbing Rope from the Quill & Stone Switchback series.,"{""length_m"": 70, ""diameter_mm"": 9.2, ""dry_treated"": true}",274.95,11
+LK-TNT-1201,"Larkspur Juniper Tent, Slate",tents,Larkspur,Tent from the Larkspur Juniper series.,"{""capacity_people"": 4, ""seasons"": 3, ""weight_lb"": 9.9}",294.95,72
+TH-PCK-1202,"Trailhead Marmot Pack, Clay",backpacks,Trailhead,Pack from the Trailhead Marmot series.,"{""volume_l"": 75, ""torso"": ""S"", ""weight_lb"": 3.2}",149.95,1
+NB-BAG-1203,"Northbank Alder Sleeping Bag, Clay",sleeping bags,Northbank,Sleeping Bag from the Northbank Alder series.,"{""comfort_f"": 30, ""fill"": ""800 down"", ""length"": ""long""}",524.95,48
+LK-FTW-1204,"Larkspur Outpost Hiking Boot, Slate",footwear,Larkspur,Hiking Boot from the Larkspur Outpost series.,"{""size_us"": 10, ""width"": ""wide"", ""waterproof"": true}",144.95,0
+TH-JKT-1205,"Trailhead Alder Rain Jacket, Slate",jackets,Trailhead,Rain Jacket from the Trailhead Alder series.,"{""size"": ""L"", ""waterproof_mm"": 20000, ""weight_oz"": 16.0}",404.95,28
+LK-BSL-1206,"Larkspur Meridian Merino Top, Charcoal",base layers,Larkspur,Merino Top from the Larkspur Meridian series.,"{""size"": ""M"", ""weight_gsm"": 200}",54.95,68
+QS-STV-1207,"Quill & Stone Talus Camp Stove, Dusk Blue",stoves,Quill & Stone,Camp Stove from the Quill & Stone Talus series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 12.0}",170.95,0
+CP-WTR-1208,"Cinder Peak Sawtooth Water Filter, Charcoal",water treatment,Cinder Peak,Water Filter from the Cinder Peak Sawtooth series.,"{""type"": ""pump filter"", ""weight_oz"": 6.7}",94.95,65
+CP-LGT-1209,"Cinder Peak Talus Headlamp, Clay",lighting,Cinder Peak,Headlamp from the Cinder Peak Talus series.,"{""lumens"": 400, ""rechargeable"": true}",33.95,17
+QS-CLM-1210,"Quill & Stone Hollow Climbing Rope, Pine",climbing,Quill & Stone,Climbing Rope from the Quill & Stone Hollow series.,"{""length_m"": 80, ""diameter_mm"": 10.2, ""dry_treated"": false}",224.95,14
+TH-TNT-1211,"Trailhead Ridgeline Tent, Ochre",tents,Trailhead,Tent from the Trailhead Ridgeline series.,"{""capacity_people"": 6, ""seasons"": 3, ""weight_lb"": 9.6}",429.95,79
+LK-PCK-1212,"Larkspur Borah Pack, Rust",backpacks,Larkspur,Pack from the Larkspur Borah series.,"{""volume_l"": 38, ""torso"": ""S"", ""weight_lb"": 4.0}",109.95,23
+TH-BAG-1213,"Trailhead Switchback Sleeping Bag, Pine",sleeping bags,Trailhead,Sleeping Bag from the Trailhead Switchback series.,"{""comfort_f"": 50, ""fill"": ""650 down"", ""length"": ""regular""}",344.95,18
+CP-FTW-1214,"Cinder Peak Willow Hiking Boot, Dusk Blue",footwear,Cinder Peak,Hiking Boot from the Cinder Peak Willow series.,"{""size_us"": 8.5, ""width"": ""regular"", ""waterproof"": true}",184.95,0
+QS-JKT-1215,"Quill & Stone Summit Rain Jacket, Pine",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Summit series.,"{""size"": ""XL"", ""waterproof_mm"": 28000, ""weight_oz"": 7.0}",394.95,0
+LK-BSL-1216,"Larkspur Summit Merino Top, Moss",base layers,Larkspur,Merino Top from the Larkspur Summit series.,"{""size"": ""XS"", ""weight_gsm"": 150}",109.95,77
+QS-STV-1217,"Quill & Stone Meridian Camp Stove, Clay",stoves,Quill & Stone,Camp Stove from the Quill & Stone Meridian series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 5.7}",165.95,20
+TH-WTR-1218,"Trailhead Outpost Water Filter, Pine",water treatment,Trailhead,Water Filter from the Trailhead Outpost series.,"{""type"": ""purifier"", ""weight_oz"": 11.4}",19.95,12
+NB-LGT-1219,"Northbank Juniper Headlamp, Rust",lighting,Northbank,Headlamp from the Northbank Juniper series.,"{""lumens"": 200, ""rechargeable"": true}",93.95,58
+NB-CLM-1220,"Northbank Ridgeline Climbing Rope, Charcoal",climbing,Northbank,Climbing Rope from the Northbank Ridgeline series.,"{""length_m"": 40, ""diameter_mm"": 9.5, ""dry_treated"": false}",144.95,59
+CP-TNT-1221,"Cinder Peak Ridgeline Tent, Pine",tents,Cinder Peak,Tent from the Cinder Peak Ridgeline series.,"{""capacity_people"": 1, ""seasons"": 3, ""weight_lb"": 10.4}",134.95,80
+TH-PCK-1222,"Trailhead Fathom Pack, Dusk Blue",backpacks,Trailhead,Pack from the Trailhead Fathom series.,"{""volume_l"": 30, ""torso"": ""M"", ""weight_lb"": 3.7}",254.95,74
+LK-BAG-1223,"Larkspur Marmot Sleeping Bag, Rust",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Marmot series.,"{""comfort_f"": 50, ""fill"": ""650 down"", ""length"": ""long""}",169.95,21
+LK-FTW-1224,"Larkspur Marmot Hiking Boot, Moss",footwear,Larkspur,Hiking Boot from the Larkspur Marmot series.,"{""size_us"": 9.5, ""width"": ""wide"", ""waterproof"": true}",229.95,80
+QS-JKT-1225,"Quill & Stone Alder Rain Jacket, Pine",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Alder series.,"{""size"": ""XL"", ""waterproof_mm"": 20000, ""weight_oz"": 13.8}",174.95,32
+LK-BSL-1226,"Larkspur Fathom Merino Top, Moss",base layers,Larkspur,Merino Top from the Larkspur Fathom series.,"{""size"": ""L"", ""weight_gsm"": 200}",74.95,42
+CP-STV-1227,"Cinder Peak Drift Camp Stove, Moss",stoves,Cinder Peak,Camp Stove from the Cinder Peak Drift series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 13.4}",85.95,74
+NB-WTR-1228,"Northbank Drift Water Filter, Clay",water treatment,Northbank,Water Filter from the Northbank Drift series.,"{""type"": ""purifier"", ""weight_oz"": 3.2}",74.95,49
+NB-LGT-1229,"Northbank Cirrus Headlamp, Dusk Blue",lighting,Northbank,Headlamp from the Northbank Cirrus series.,"{""lumens"": 200, ""rechargeable"": false}",113.95,27
+CP-CLM-1230,"Cinder Peak Summit Climbing Rope, Pine",climbing,Cinder Peak,Climbing Rope from the Cinder Peak Summit series.,"{""length_m"": 80, ""diameter_mm"": 10.2, ""dry_treated"": true}",219.95,9
+NB-TNT-1231,"Northbank Fathom Tent, Dusk Blue",tents,Northbank,Tent from the Northbank Fathom series.,"{""capacity_people"": 3, ""seasons"": 4, ""weight_lb"": 7.0}",459.95,28
+NB-PCK-1232,"Northbank Hollow Pack, Rust",backpacks,Northbank,Pack from the Northbank Hollow series.,"{""volume_l"": 55, ""torso"": ""L"", ""weight_lb"": 3.5}",244.95,67
+NB-BAG-1233,"Northbank Cirrus Sleeping Bag, Pine",sleeping bags,Northbank,Sleeping Bag from the Northbank Cirrus series.,"{""comfort_f"": 15, ""fill"": ""650 down"", ""length"": ""long""}",394.95,11
+NB-FTW-1234,"Northbank Alder Hiking Boot, Pine",footwear,Northbank,Hiking Boot from the Northbank Alder series.,"{""size_us"": 9.5, ""width"": ""wide"", ""waterproof"": true}",199.95,0
+NB-JKT-1235,"Northbank Summit Rain Jacket, Clay",jackets,Northbank,Rain Jacket from the Northbank Summit series.,"{""size"": ""M"", ""waterproof_mm"": 20000, ""weight_oz"": 11.8}",214.95,76
+QS-BSL-1236,"Quill & Stone Meridian Merino Top, Dusk Blue",base layers,Quill & Stone,Merino Top from the Quill & Stone Meridian series.,"{""size"": ""M"", ""weight_gsm"": 150}",44.95,49
+TH-STV-1237,"Trailhead Basecamp Camp Stove, Pine",stoves,Trailhead,Camp Stove from the Trailhead Basecamp series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 35.2}",45.95,9
+QS-WTR-1238,"Quill & Stone Fathom Water Filter, Slate",water treatment,Quill & Stone,Water Filter from the Quill & Stone Fathom series.,"{""type"": ""squeeze filter"", ""weight_oz"": 5.6}",129.95,12
+QS-LGT-1239,"Quill & Stone Fathom Headlamp, Rust",lighting,Quill & Stone,Headlamp from the Quill & Stone Fathom series.,"{""lumens"": 300, ""rechargeable"": true}",88.95,29
+NB-CLM-1240,"Northbank Ridgeline Climbing Rope, Dusk Blue",climbing,Northbank,Climbing Rope from the Northbank Ridgeline series.,"{""length_m"": 40, ""diameter_mm"": 10.2, ""dry_treated"": false}",209.95,7
+CP-TNT-1241,"Cinder Peak Granite Tent, Clay",tents,Cinder Peak,Tent from the Cinder Peak Granite series.,"{""capacity_people"": 1, ""seasons"": 3, ""weight_lb"": 5.3}",164.95,0
+NB-PCK-1242,"Northbank Sawtooth Pack, Clay",backpacks,Northbank,Pack from the Northbank Sawtooth series.,"{""volume_l"": 75, ""torso"": ""M"", ""weight_lb"": 2.7}",124.95,48
+LK-BAG-1243,"Larkspur Fathom Sleeping Bag, Rust",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Fathom series.,"{""comfort_f"": 10, ""fill"": ""650 down"", ""length"": ""regular""}",359.95,25
+TH-FTW-1244,"Trailhead Switchback Hiking Boot, Ochre",footwear,Trailhead,Hiking Boot from the Trailhead Switchback series.,"{""size_us"": 10, ""width"": ""wide"", ""waterproof"": true}",109.95,13
+LK-JKT-1245,"Larkspur Basecamp Rain Jacket, Slate",jackets,Larkspur,Rain Jacket from the Larkspur Basecamp series.,"{""size"": ""M"", ""waterproof_mm"": 20000, ""weight_oz"": 16.8}",364.95,47
+NB-BSL-1246,"Northbank Alder Merino Top, Ochre",base layers,Northbank,Merino Top from the Northbank Alder series.,"{""size"": ""S"", ""weight_gsm"": 250}",44.95,19
+LK-STV-1247,"Larkspur Meridian Camp Stove, Dusk Blue",stoves,Larkspur,Camp Stove from the Larkspur Meridian series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 8.4}",165.95,38
+CP-WTR-1248,"Cinder Peak Switchback Water Filter, Dusk Blue",water treatment,Cinder Peak,Water Filter from the Cinder Peak Switchback series.,"{""type"": ""squeeze filter"", ""weight_oz"": 6.5}",94.95,15
+NB-LGT-1249,"Northbank Granite Headlamp, Pine",lighting,Northbank,Headlamp from the Northbank Granite series.,"{""lumens"": 300, ""rechargeable"": true}",118.95,16
+CP-CLM-1250,"Cinder Peak Talus Climbing Rope, Charcoal",climbing,Cinder Peak,Climbing Rope from the Cinder Peak Talus series.,"{""length_m"": 70, ""diameter_mm"": 9.2, ""dry_treated"": false}",234.95,0
+CP-TNT-1251,"Cinder Peak Outpost Tent, Rust",tents,Cinder Peak,Tent from the Cinder Peak Outpost series.,"{""capacity_people"": 3, ""seasons"": 3, ""weight_lb"": 11.3}",164.95,0
+QS-PCK-1252,"Quill & Stone Alder Pack, Rust",backpacks,Quill & Stone,Pack from the Quill & Stone Alder series.,"{""volume_l"": 18, ""torso"": ""L"", ""weight_lb"": 2.3}",339.95,6
+LK-BAG-1253,"Larkspur Talus Sleeping Bag, Dusk Blue",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Talus series.,"{""comfort_f"": 10, ""fill"": ""650 down"", ""length"": ""regular""}",444.95,30
+TH-FTW-1254,"Trailhead Borah Hiking Boot, Clay",footwear,Trailhead,Hiking Boot from the Trailhead Borah series.,"{""size_us"": 8.5, ""width"": ""regular"", ""waterproof"": true}",174.95,25
+QS-JKT-1255,"Quill & Stone Sawtooth Rain Jacket, Ochre",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Sawtooth series.,"{""size"": ""XS"", ""waterproof_mm"": 28000, ""weight_oz"": 15.7}",84.95,8
+QS-BSL-1256,"Quill & Stone Lantern Merino Top, Charcoal",base layers,Quill & Stone,Merino Top from the Quill & Stone Lantern series.,"{""size"": ""L"", ""weight_gsm"": 150}",84.95,0
+NB-STV-1257,"Northbank Switchback Camp Stove, Charcoal",stoves,Northbank,Camp Stove from the Northbank Switchback series.,"{""fuel"": ""isobutane"", ""burners"": 2, ""weight_oz"": 16.5}",45.95,1
+CP-WTR-1258,"Cinder Peak Granite Water Filter, Clay",water treatment,Cinder Peak,Water Filter from the Cinder Peak Granite series.,"{""type"": ""squeeze filter"", ""weight_oz"": 3.7}",99.95,42
+LK-LGT-1259,"Larkspur Summit Headlamp, Pine",lighting,Larkspur,Headlamp from the Larkspur Summit series.,"{""lumens"": 200, ""rechargeable"": false}",63.95,66
+TH-CLM-1260,"Trailhead Granite Climbing Rope, Rust",climbing,Trailhead,Climbing Rope from the Trailhead Granite series.,"{""length_m"": 60, ""diameter_mm"": 8.9, ""dry_treated"": true}",104.95,14
+CP-TNT-1261,"Cinder Peak Drift Tent, Pine",tents,Cinder Peak,Tent from the Cinder Peak Drift series.,"{""capacity_people"": 1, ""seasons"": 3, ""weight_lb"": 4.8}",139.95,74
+LK-PCK-1262,"Larkspur Granite Pack, Ochre",backpacks,Larkspur,Pack from the Larkspur Granite series.,"{""volume_l"": 24, ""torso"": ""M"", ""weight_lb"": 4.8}",339.95,6
+CP-BAG-1263,"Cinder Peak Juniper Sleeping Bag, Clay",sleeping bags,Cinder Peak,Sleeping Bag from the Cinder Peak Juniper series.,"{""comfort_f"": 30, ""fill"": ""synthetic"", ""length"": ""long""}",394.95,0
+TH-FTW-1264,"Trailhead Fathom Hiking Boot, Rust",footwear,Trailhead,Hiking Boot from the Trailhead Fathom series.,"{""size_us"": 9, ""width"": ""regular"", ""waterproof"": true}",259.95,51
+NB-JKT-1265,"Northbank Basecamp Rain Jacket, Moss",jackets,Northbank,Rain Jacket from the Northbank Basecamp series.,"{""size"": ""XL"", ""waterproof_mm"": 28000, ""weight_oz"": 13.1}",344.95,7
+CP-BSL-1266,"Cinder Peak Alder Merino Top, Moss",base layers,Cinder Peak,Merino Top from the Cinder Peak Alder series.,"{""size"": ""M"", ""weight_gsm"": 250}",74.95,73
+CP-STV-1267,"Cinder Peak Fathom Camp Stove, Pine",stoves,Cinder Peak,Camp Stove from the Cinder Peak Fathom series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 38.4}",135.95,32
+LK-WTR-1268,"Larkspur Basecamp Water Filter, Charcoal",water treatment,Larkspur,Water Filter from the Larkspur Basecamp series.,"{""type"": ""purifier"", ""weight_oz"": 4.6}",34.95,26
+QS-LGT-1269,"Quill & Stone Basecamp Headlamp, Ochre",lighting,Quill & Stone,Headlamp from the Quill & Stone Basecamp series.,"{""lumens"": 600, ""rechargeable"": false}",38.95,59
+TH-CLM-1270,"Trailhead Ridgeline Climbing Rope, Pine",climbing,Trailhead,Climbing Rope from the Trailhead Ridgeline series.,"{""length_m"": 70, ""diameter_mm"": 10.2, ""dry_treated"": false}",184.95,0
+TH-TNT-1271,"Trailhead Drift Tent, Slate",tents,Trailhead,Tent from the Trailhead Drift series.,"{""capacity_people"": 1, ""seasons"": 4, ""weight_lb"": 4.6}",459.95,0
+TH-PCK-1272,"Trailhead Sawtooth Pack, Charcoal",backpacks,Trailhead,Pack from the Trailhead Sawtooth series.,"{""volume_l"": 24, ""torso"": ""S"", ""weight_lb"": 3.7}",164.95,66
+CP-BAG-1273,"Cinder Peak Hollow Sleeping Bag, Clay",sleeping bags,Cinder Peak,Sleeping Bag from the Cinder Peak Hollow series.,"{""comfort_f"": 30, ""fill"": ""650 down"", ""length"": ""long""}",454.95,17
+CP-FTW-1274,"Cinder Peak Outpost Hiking Boot, Dusk Blue",footwear,Cinder Peak,Hiking Boot from the Cinder Peak Outpost series.,"{""size_us"": 9, ""width"": ""wide"", ""waterproof"": true}",174.95,59
+QS-JKT-1275,"Quill & Stone Summit Rain Jacket, Ochre",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Summit series.,"{""size"": ""S"", ""waterproof_mm"": 28000, ""weight_oz"": 15.4}",324.95,71
+CP-BSL-1276,"Cinder Peak Borah Merino Top, Clay",base layers,Cinder Peak,Merino Top from the Cinder Peak Borah series.,"{""size"": ""M"", ""weight_gsm"": 150}",114.95,29
+NB-STV-1277,"Northbank Granite Camp Stove, Moss",stoves,Northbank,Camp Stove from the Northbank Granite series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 37.2}",220.95,31
+CP-WTR-1278,"Cinder Peak Willow Water Filter, Charcoal",water treatment,Cinder Peak,Water Filter from the Cinder Peak Willow series.,"{""type"": ""pump filter"", ""weight_oz"": 6.0}",94.95,38
+TH-LGT-1279,"Trailhead Basecamp Headlamp, Rust",lighting,Trailhead,Headlamp from the Trailhead Basecamp series.,"{""lumens"": 200, ""rechargeable"": false}",103.95,8
+QS-CLM-1280,"Quill & Stone Fathom Climbing Rope, Clay",climbing,Quill & Stone,Climbing Rope from the Quill & Stone Fathom series.,"{""length_m"": 40, ""diameter_mm"": 10.2, ""dry_treated"": true}",209.95,20
+LK-TNT-1281,"Larkspur Alder Tent, Charcoal",tents,Larkspur,Tent from the Larkspur Alder series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 9.9}",214.95,61
+CP-PCK-1282,"Cinder Peak Meridian Pack, Moss",backpacks,Cinder Peak,Pack from the Cinder Peak Meridian series.,"{""volume_l"": 18, ""torso"": ""M"", ""weight_lb"": 4.4}",124.95,64
+LK-BAG-1283,"Larkspur Summit Sleeping Bag, Rust",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Summit series.,"{""comfort_f"": 50, ""fill"": ""800 down"", ""length"": ""regular""}",344.95,58
+LK-FTW-1284,"Larkspur Sawtooth Hiking Boot, Charcoal",footwear,Larkspur,Hiking Boot from the Larkspur Sawtooth series.,"{""size_us"": 10, ""width"": ""regular"", ""waterproof"": true}",179.95,42
+TH-JKT-1285,"Trailhead Marmot Rain Jacket, Moss",jackets,Trailhead,Rain Jacket from the Trailhead Marmot series.,"{""size"": ""M"", ""waterproof_mm"": 10000, ""weight_oz"": 13.2}",359.95,56
+QS-BSL-1286,"Quill & Stone Fathom Merino Top, Ochre",base layers,Quill & Stone,Merino Top from the Quill & Stone Fathom series.,"{""size"": ""M"", ""weight_gsm"": 200}",49.95,78
+NB-STV-1287,"Northbank Alder Camp Stove, Ochre",stoves,Northbank,Camp Stove from the Northbank Alder series.,"{""fuel"": ""isobutane"", ""burners"": 1, ""weight_oz"": 4.4}",170.95,64
+CP-WTR-1288,"Cinder Peak Willow Water Filter, Dusk Blue",water treatment,Cinder Peak,Water Filter from the Cinder Peak Willow series.,"{""type"": ""purifier"", ""weight_oz"": 16.0}",104.95,67
+LK-LGT-1289,"Larkspur Fathom Headlamp, Clay",lighting,Larkspur,Headlamp from the Larkspur Fathom series.,"{""lumens"": 200, ""rechargeable"": true}",73.95,2
+TH-CLM-1290,"Trailhead Granite Climbing Rope, Ochre",climbing,Trailhead,Climbing Rope from the Trailhead Granite series.,"{""length_m"": 80, ""diameter_mm"": 9.5, ""dry_treated"": false}",129.95,74
+NB-TNT-1291,"Northbank Talus Tent, Moss",tents,Northbank,Tent from the Northbank Talus series.,"{""capacity_people"": 4, ""seasons"": 4, ""weight_lb"": 9.4}",439.95,76
+CP-PCK-1292,"Cinder Peak Granite Pack, Slate",backpacks,Cinder Peak,Pack from the Cinder Peak Granite series.,"{""volume_l"": 55, ""torso"": ""M"", ""weight_lb"": 2.7}",164.95,0
+CP-BAG-1293,"Cinder Peak Granite Sleeping Bag, Rust",sleeping bags,Cinder Peak,Sleeping Bag from the Cinder Peak Granite series.,"{""comfort_f"": 40, ""fill"": ""800 down"", ""length"": ""long""}",149.95,66
+LK-FTW-1294,"Larkspur Switchback Hiking Boot, Dusk Blue",footwear,Larkspur,Hiking Boot from the Larkspur Switchback series.,"{""size_us"": 9, ""width"": ""wide"", ""waterproof"": false}",249.95,8
+QS-JKT-1295,"Quill & Stone Borah Rain Jacket, Slate",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Borah series.,"{""size"": ""XL"", ""waterproof_mm"": 28000, ""weight_oz"": 14.5}",304.95,0
+LK-BSL-1296,"Larkspur Basecamp Merino Top, Pine",base layers,Larkspur,Merino Top from the Larkspur Basecamp series.,"{""size"": ""XL"", ""weight_gsm"": 150}",84.95,51
+TH-STV-1297,"Trailhead Summit Camp Stove, Pine",stoves,Trailhead,Camp Stove from the Trailhead Summit series.,"{""fuel"": ""isobutane"", ""burners"": 1, ""weight_oz"": 21.2}",40.95,35
+QS-WTR-1298,"Quill & Stone Granite Water Filter, Rust",water treatment,Quill & Stone,Water Filter from the Quill & Stone Granite series.,"{""type"": ""squeeze filter"", ""weight_oz"": 7.8}",109.95,21
+QS-LGT-1299,"Quill & Stone Granite Headlamp, Slate",lighting,Quill & Stone,Headlamp from the Quill & Stone Granite series.,"{""lumens"": 200, ""rechargeable"": true}",18.95,63
+LK-CLM-1300,"Larkspur Borah Climbing Rope, Moss",climbing,Larkspur,Climbing Rope from the Larkspur Borah series.,"{""length_m"": 40, ""diameter_mm"": 10.2, ""dry_treated"": true}",114.95,46
+CP-TNT-1301,"Cinder Peak Switchback Tent, Pine",tents,Cinder Peak,Tent from the Cinder Peak Switchback series.,"{""capacity_people"": 1, ""seasons"": 3, ""weight_lb"": 5.6}",299.95,50
+TH-PCK-1302,"Trailhead Ridgeline Pack, Ochre",backpacks,Trailhead,Pack from the Trailhead Ridgeline series.,"{""volume_l"": 18, ""torso"": ""M"", ""weight_lb"": 1.3}",309.95,29
+TH-BAG-1303,"Trailhead Switchback Sleeping Bag, Rust",sleeping bags,Trailhead,Sleeping Bag from the Trailhead Switchback series.,"{""comfort_f"": 0, ""fill"": ""800 down"", ""length"": ""long""}",279.95,33
+LK-FTW-1304,"Larkspur Hollow Hiking Boot, Ochre",footwear,Larkspur,Hiking Boot from the Larkspur Hollow series.,"{""size_us"": 10.5, ""width"": ""wide"", ""waterproof"": false}",304.95,40
+LK-JKT-1305,"Larkspur Marmot Rain Jacket, Pine",jackets,Larkspur,Rain Jacket from the Larkspur Marmot series.,"{""size"": ""XS"", ""waterproof_mm"": 10000, ""weight_oz"": 8.6}",234.95,1
+CP-BSL-1306,"Cinder Peak Fathom Merino Top, Charcoal",base layers,Cinder Peak,Merino Top from the Cinder Peak Fathom series.,"{""size"": ""M"", ""weight_gsm"": 250}",54.95,43
+LK-STV-1307,"Larkspur Hollow Camp Stove, Slate",stoves,Larkspur,Camp Stove from the Larkspur Hollow series.,"{""fuel"": ""liquid fuel"", ""burners"": 2, ""weight_oz"": 11.8}",170.95,37
+CP-WTR-1308,"Cinder Peak Cirrus Water Filter, Moss",water treatment,Cinder Peak,Water Filter from the Cinder Peak Cirrus series.,"{""type"": ""pump filter"", ""weight_oz"": 11.3}",24.95,20
+NB-LGT-1309,"Northbank Meridian Headlamp, Slate",lighting,Northbank,Headlamp from the Northbank Meridian series.,"{""lumens"": 400, ""rechargeable"": true}",48.95,72
+LK-CLM-1310,"Larkspur Kestrel Climbing Rope, Ochre",climbing,Larkspur,Climbing Rope from the Larkspur Kestrel series.,"{""length_m"": 70, ""diameter_mm"": 9.5, ""dry_treated"": true}",149.95,75
+NB-TNT-1311,"Northbank Sawtooth Tent, Clay",tents,Northbank,Tent from the Northbank Sawtooth series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 10.2}",449.95,34
+QS-PCK-1312,"Quill & Stone Kestrel Pack, Charcoal",backpacks,Quill & Stone,Pack from the Quill & Stone Kestrel series.,"{""volume_l"": 65, ""torso"": ""L"", ""weight_lb"": 3.3}",214.95,16
+QS-BAG-1313,"Quill & Stone Hollow Sleeping Bag, Dusk Blue",sleeping bags,Quill & Stone,Sleeping Bag from the Quill & Stone Hollow series.,"{""comfort_f"": 0, ""fill"": ""synthetic"", ""length"": ""regular""}",324.95,50
+CP-FTW-1314,"Cinder Peak Talus Hiking Boot, Slate",footwear,Cinder Peak,Hiking Boot from the Cinder Peak Talus series.,"{""size_us"": 12, ""width"": ""regular"", ""waterproof"": false}",109.95,25
+TH-JKT-1315,"Trailhead Sawtooth Rain Jacket, Slate",jackets,Trailhead,Rain Jacket from the Trailhead Sawtooth series.,"{""size"": ""M"", ""waterproof_mm"": 10000, ""weight_oz"": 16.7}",219.95,46
+LK-BSL-1316,"Larkspur Kestrel Merino Top, Rust",base layers,Larkspur,Merino Top from the Larkspur Kestrel series.,"{""size"": ""S"", ""weight_gsm"": 150}",79.95,45
+LK-STV-1317,"Larkspur Basecamp Camp Stove, Clay",stoves,Larkspur,Camp Stove from the Larkspur Basecamp series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 36.5}",110.95,0
+CP-WTR-1318,"Cinder Peak Juniper Water Filter, Dusk Blue",water treatment,Cinder Peak,Water Filter from the Cinder Peak Juniper series.,"{""type"": ""purifier"", ""weight_oz"": 5.1}",114.95,52
+TH-LGT-1319,"Trailhead Borah Headlamp, Rust",lighting,Trailhead,Headlamp from the Trailhead Borah series.,"{""lumens"": 300, ""rechargeable"": false}",83.95,6
+QS-CLM-1320,"Quill & Stone Cirrus Climbing Rope, Clay",climbing,Quill & Stone,Climbing Rope from the Quill & Stone Cirrus series.,"{""length_m"": 70, ""diameter_mm"": 9.8, ""dry_treated"": false}",264.95,1
+TH-TNT-1321,"Trailhead Sawtooth Tent, Pine",tents,Trailhead,Tent from the Trailhead Sawtooth series.,"{""capacity_people"": 6, ""seasons"": 3, ""weight_lb"": 11.3}",499.95,5
+CP-PCK-1322,"Cinder Peak Talus Pack, Charcoal",backpacks,Cinder Peak,Pack from the Cinder Peak Talus series.,"{""volume_l"": 65, ""torso"": ""L"", ""weight_lb"": 4.3}",114.95,79
+NB-BAG-1323,"Northbank Drift Sleeping Bag, Slate",sleeping bags,Northbank,Sleeping Bag from the Northbank Drift series.,"{""comfort_f"": 20, ""fill"": ""800 down"", ""length"": ""long""}",299.95,58
+QS-FTW-1324,"Quill & Stone Ridgeline Hiking Boot, Ochre",footwear,Quill & Stone,Hiking Boot from the Quill & Stone Ridgeline series.,"{""size_us"": 12, ""width"": ""regular"", ""waterproof"": true}",224.95,72
+CP-JKT-1325,"Cinder Peak Switchback Rain Jacket, Rust",jackets,Cinder Peak,Rain Jacket from the Cinder Peak Switchback series.,"{""size"": ""XL"", ""waterproof_mm"": 20000, ""weight_oz"": 9.6}",229.95,0
+CP-BSL-1326,"Cinder Peak Lantern Merino Top, Moss",base layers,Cinder Peak,Merino Top from the Cinder Peak Lantern series.,"{""size"": ""S"", ""weight_gsm"": 250}",49.95,18
+LK-STV-1327,"Larkspur Marmot Camp Stove, Ochre",stoves,Larkspur,Camp Stove from the Larkspur Marmot series.,"{""fuel"": ""isobutane"", ""burners"": 2, ""weight_oz"": 28.5}",110.95,45
+CP-WTR-1328,"Cinder Peak Meridian Water Filter, Rust",water treatment,Cinder Peak,Water Filter from the Cinder Peak Meridian series.,"{""type"": ""purifier"", ""weight_oz"": 5.4}",109.95,16
+QS-LGT-1329,"Quill & Stone Outpost Headlamp, Rust",lighting,Quill & Stone,Headlamp from the Quill & Stone Outpost series.,"{""lumens"": 900, ""rechargeable"": false}",38.95,52
+NB-CLM-1330,"Northbank Juniper Climbing Rope, Dusk Blue",climbing,Northbank,Climbing Rope from the Northbank Juniper series.,"{""length_m"": 70, ""diameter_mm"": 9.8, ""dry_treated"": true}",99.95,0
+CP-TNT-1331,"Cinder Peak Sawtooth Tent, Ochre",tents,Cinder Peak,Tent from the Cinder Peak Sawtooth series.,"{""capacity_people"": 3, ""seasons"": 4, ""weight_lb"": 11.2}",199.95,57
+LK-PCK-1332,"Larkspur Summit Pack, Charcoal",backpacks,Larkspur,Pack from the Larkspur Summit series.,"{""volume_l"": 30, ""torso"": ""L"", ""weight_lb"": 1.4}",244.95,0
+LK-BAG-1333,"Larkspur Hollow Sleeping Bag, Charcoal",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Hollow series.,"{""comfort_f"": 15, ""fill"": ""650 down"", ""length"": ""long""}",439.95,63
+NB-FTW-1334,"Northbank Willow Hiking Boot, Charcoal",footwear,Northbank,Hiking Boot from the Northbank Willow series.,"{""size_us"": 10, ""width"": ""regular"", ""waterproof"": true}",89.95,33
+NB-JKT-1335,"Northbank Hollow Rain Jacket, Rust",jackets,Northbank,Rain Jacket from the Northbank Hollow series.,"{""size"": ""XS"", ""waterproof_mm"": 20000, ""weight_oz"": 17.0}",94.95,24
+QS-BSL-1336,"Quill & Stone Switchback Merino Top, Slate",base layers,Quill & Stone,Merino Top from the Quill & Stone Switchback series.,"{""size"": ""XL"", ""weight_gsm"": 200}",84.95,46
+CP-STV-1337,"Cinder Peak Cirrus Camp Stove, Charcoal",stoves,Cinder Peak,Camp Stove from the Cinder Peak Cirrus series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 33.9}",75.95,8
+TH-WTR-1338,"Trailhead Juniper Water Filter, Moss",water treatment,Trailhead,Water Filter from the Trailhead Juniper series.,"{""type"": ""squeeze filter"", ""weight_oz"": 8.9}",24.95,21
+CP-LGT-1339,"Cinder Peak Borah Headlamp, Slate",lighting,Cinder Peak,Headlamp from the Cinder Peak Borah series.,"{""lumens"": 300, ""rechargeable"": true}",38.95,52
+TH-CLM-1340,"Trailhead Ridgeline Climbing Rope, Clay",climbing,Trailhead,Climbing Rope from the Trailhead Ridgeline series.,"{""length_m"": 60, ""diameter_mm"": 9.2, ""dry_treated"": false}",249.95,0
+QS-TNT-1341,"Quill & Stone Granite Tent, Moss",tents,Quill & Stone,Tent from the Quill & Stone Granite series.,"{""capacity_people"": 3, ""seasons"": 3, ""weight_lb"": 8.4}",219.95,54
+CP-PCK-1342,"Cinder Peak Hollow Pack, Clay",backpacks,Cinder Peak,Pack from the Cinder Peak Hollow series.,"{""volume_l"": 30, ""torso"": ""L"", ""weight_lb"": 1.8}",64.95,57
+QS-BAG-1343,"Quill & Stone Lantern Sleeping Bag, Ochre",sleeping bags,Quill & Stone,Sleeping Bag from the Quill & Stone Lantern series.,"{""comfort_f"": 0, ""fill"": ""synthetic"", ""length"": ""long""}",379.95,55
+QS-FTW-1344,"Quill & Stone Meridian Hiking Boot, Moss",footwear,Quill & Stone,Hiking Boot from the Quill & Stone Meridian series.,"{""size_us"": 8, ""width"": ""regular"", ""waterproof"": false}",279.95,39
+QS-JKT-1345,"Quill & Stone Summit Rain Jacket, Moss",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Summit series.,"{""size"": ""L"", ""waterproof_mm"": 28000, ""weight_oz"": 14.6}",314.95,44
+QS-BSL-1346,"Quill & Stone Basecamp Merino Top, Ochre",base layers,Quill & Stone,Merino Top from the Quill & Stone Basecamp series.,"{""size"": ""L"", ""weight_gsm"": 250}",74.95,0
+QS-STV-1347,"Quill & Stone Lantern Camp Stove, Moss",stoves,Quill & Stone,Camp Stove from the Quill & Stone Lantern series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 23.7}",150.95,15
+NB-WTR-1348,"Northbank Switchback Water Filter, Ochre",water treatment,Northbank,Water Filter from the Northbank Switchback series.,"{""type"": ""purifier"", ""weight_oz"": 3.6}",104.95,33
+TH-LGT-1349,"Trailhead Talus Headlamp, Dusk Blue",lighting,Trailhead,Headlamp from the Trailhead Talus series.,"{""lumens"": 300, ""rechargeable"": true}",93.95,74
+TH-CLM-1350,"Trailhead Granite Climbing Rope, Slate",climbing,Trailhead,Climbing Rope from the Trailhead Granite series.,"{""length_m"": 40, ""diameter_mm"": 9.8, ""dry_treated"": true}",229.95,65
+TH-TNT-1351,"Trailhead Granite Tent, Slate",tents,Trailhead,Tent from the Trailhead Granite series.,"{""capacity_people"": 4, ""seasons"": 3, ""weight_lb"": 11.2}",419.95,61
+TH-PCK-1352,"Trailhead Meridian Pack, Charcoal",backpacks,Trailhead,Pack from the Trailhead Meridian series.,"{""volume_l"": 65, ""torso"": ""S"", ""weight_lb"": 1.3}",94.95,0
+QS-BAG-1353,"Quill & Stone Talus Sleeping Bag, Clay",sleeping bags,Quill & Stone,Sleeping Bag from the Quill & Stone Talus series.,"{""comfort_f"": 0, ""fill"": ""synthetic"", ""length"": ""regular""}",269.95,12
+QS-FTW-1354,"Quill & Stone Talus Hiking Boot, Slate",footwear,Quill & Stone,Hiking Boot from the Quill & Stone Talus series.,"{""size_us"": 8.5, ""width"": ""regular"", ""waterproof"": false}",199.95,2
+CP-JKT-1355,"Cinder Peak Juniper Rain Jacket, Ochre",jackets,Cinder Peak,Rain Jacket from the Cinder Peak Juniper series.,"{""size"": ""XL"", ""waterproof_mm"": 28000, ""weight_oz"": 13.1}",314.95,63
+TH-BSL-1356,"Trailhead Borah Merino Top, Charcoal",base layers,Trailhead,Merino Top from the Trailhead Borah series.,"{""size"": ""M"", ""weight_gsm"": 250}",54.95,78
+TH-STV-1357,"Trailhead Ridgeline Camp Stove, Ochre",stoves,Trailhead,Camp Stove from the Trailhead Ridgeline series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 28.6}",115.95,0
+QS-WTR-1358,"Quill & Stone Kestrel Water Filter, Slate",water treatment,Quill & Stone,Water Filter from the Quill & Stone Kestrel series.,"{""type"": ""squeeze filter"", ""weight_oz"": 8.8}",144.95,0
+CP-LGT-1359,"Cinder Peak Switchback Headlamp, Rust",lighting,Cinder Peak,Headlamp from the Cinder Peak Switchback series.,"{""lumens"": 400, ""rechargeable"": false}",103.95,19
+QS-CLM-1360,"Quill & Stone Drift Climbing Rope, Dusk Blue",climbing,Quill & Stone,Climbing Rope from the Quill & Stone Drift series.,"{""length_m"": 40, ""diameter_mm"": 8.9, ""dry_treated"": true}",239.95,65
+LK-TNT-1361,"Larkspur Ridgeline Tent, Pine",tents,Larkspur,Tent from the Larkspur Ridgeline series.,"{""capacity_people"": 2, ""seasons"": 4, ""weight_lb"": 10.1}",174.95,58
+LK-PCK-1362,"Larkspur Cirrus Pack, Slate",backpacks,Larkspur,Pack from the Larkspur Cirrus series.,"{""volume_l"": 55, ""torso"": ""L"", ""weight_lb"": 2.0}",289.95,76
+QS-BAG-1363,"Quill & Stone Ridgeline Sleeping Bag, Ochre",sleeping bags,Quill & Stone,Sleeping Bag from the Quill & Stone Ridgeline series.,"{""comfort_f"": 50, ""fill"": ""800 down"", ""length"": ""long""}",184.95,60
+TH-FTW-1364,"Trailhead Alder Hiking Boot, Clay",footwear,Trailhead,Hiking Boot from the Trailhead Alder series.,"{""size_us"": 9, ""width"": ""regular"", ""waterproof"": true}",194.95,78
+TH-JKT-1365,"Trailhead Meridian Rain Jacket, Rust",jackets,Trailhead,Rain Jacket from the Trailhead Meridian series.,"{""size"": ""L"", ""waterproof_mm"": 20000, ""weight_oz"": 7.3}",249.95,46
+QS-BSL-1366,"Quill & Stone Summit Merino Top, Rust",base layers,Quill & Stone,Merino Top from the Quill & Stone Summit series.,"{""size"": ""XL"", ""weight_gsm"": 150}",44.95,55
+QS-STV-1367,"Quill & Stone Juniper Camp Stove, Charcoal",stoves,Quill & Stone,Camp Stove from the Quill & Stone Juniper series.,"{""fuel"": ""isobutane"", ""burners"": 1, ""weight_oz"": 28.1}",125.95,44
+CP-WTR-1368,"Cinder Peak Granite Water Filter, Ochre",water treatment,Cinder Peak,Water Filter from the Cinder Peak Granite series.,"{""type"": ""purifier"", ""weight_oz"": 12.0}",74.95,44
+CP-LGT-1369,"Cinder Peak Marmot Headlamp, Charcoal",lighting,Cinder Peak,Headlamp from the Cinder Peak Marmot series.,"{""lumens"": 300, ""rechargeable"": false}",53.95,27
+TH-CLM-1370,"Trailhead Kestrel Climbing Rope, Moss",climbing,Trailhead,Climbing Rope from the Trailhead Kestrel series.,"{""length_m"": 80, ""diameter_mm"": 10.2, ""dry_treated"": false}",239.95,76
+TH-TNT-1371,"Trailhead Meridian Tent, Dusk Blue",tents,Trailhead,Tent from the Trailhead Meridian series.,"{""capacity_people"": 3, ""seasons"": 3, ""weight_lb"": 9.0}",589.95,44
+TH-PCK-1372,"Trailhead Talus Pack, Slate",backpacks,Trailhead,Pack from the Trailhead Talus series.,"{""volume_l"": 45, ""torso"": ""L"", ""weight_lb"": 2.6}",169.95,55
+TH-BAG-1373,"Trailhead Marmot Sleeping Bag, Charcoal",sleeping bags,Trailhead,Sleeping Bag from the Trailhead Marmot series.,"{""comfort_f"": 15, ""fill"": ""800 down"", ""length"": ""regular""}",189.95,35
+NB-FTW-1374,"Northbank Basecamp Hiking Boot, Ochre",footwear,Northbank,Hiking Boot from the Northbank Basecamp series.,"{""size_us"": 10.5, ""width"": ""regular"", ""waterproof"": true}",104.95,65
+TH-JKT-1375,"Trailhead Talus Rain Jacket, Ochre",jackets,Trailhead,Rain Jacket from the Trailhead Talus series.,"{""size"": ""S"", ""waterproof_mm"": 28000, ""weight_oz"": 7.1}",114.95,0
+QS-BSL-1376,"Quill & Stone Alder Merino Top, Rust",base layers,Quill & Stone,Merino Top from the Quill & Stone Alder series.,"{""size"": ""S"", ""weight_gsm"": 200}",39.95,2
+CP-STV-1377,"Cinder Peak Basecamp Camp Stove, Ochre",stoves,Cinder Peak,Camp Stove from the Cinder Peak Basecamp series.,"{""fuel"": ""liquid fuel"", ""burners"": 2, ""weight_oz"": 3.6}",135.95,79
+CP-WTR-1378,"Cinder Peak Switchback Water Filter, Pine",water treatment,Cinder Peak,Water Filter from the Cinder Peak Switchback series.,"{""type"": ""squeeze filter"", ""weight_oz"": 3.2}",84.95,64
+QS-LGT-1379,"Quill & Stone Fathom Headlamp, Dusk Blue",lighting,Quill & Stone,Headlamp from the Quill & Stone Fathom series.,"{""lumens"": 200, ""rechargeable"": true}",88.95,41
+TH-CLM-1380,"Trailhead Outpost Climbing Rope, Charcoal",climbing,Trailhead,Climbing Rope from the Trailhead Outpost series.,"{""length_m"": 40, ""diameter_mm"": 8.9, ""dry_treated"": true}",149.95,12
+CP-TNT-1381,"Cinder Peak Lantern Tent, Moss",tents,Cinder Peak,Tent from the Cinder Peak Lantern series.,"{""capacity_people"": 6, ""seasons"": 3, ""weight_lb"": 8.4}",349.95,43
+NB-PCK-1382,"Northbank Borah Pack, Dusk Blue",backpacks,Northbank,Pack from the Northbank Borah series.,"{""volume_l"": 18, ""torso"": ""L"", ""weight_lb"": 2.4}",364.95,59
+QS-BAG-1383,"Quill & Stone Drift Sleeping Bag, Charcoal",sleeping bags,Quill & Stone,Sleeping Bag from the Quill & Stone Drift series.,"{""comfort_f"": 30, ""fill"": ""800 down"", ""length"": ""regular""}",409.95,72
+LK-FTW-1384,"Larkspur Juniper Hiking Boot, Charcoal",footwear,Larkspur,Hiking Boot from the Larkspur Juniper series.,"{""size_us"": 9, ""width"": ""regular"", ""waterproof"": false}",134.95,0
+TH-JKT-1385,"Trailhead Borah Rain Jacket, Rust",jackets,Trailhead,Rain Jacket from the Trailhead Borah series.,"{""size"": ""XS"", ""waterproof_mm"": 28000, ""weight_oz"": 12.8}",154.95,24
+CP-BSL-1386,"Cinder Peak Borah Merino Top, Charcoal",base layers,Cinder Peak,Merino Top from the Cinder Peak Borah series.,"{""size"": ""S"", ""weight_gsm"": 250}",59.95,21
+QS-STV-1387,"Quill & Stone Basecamp Camp Stove, Charcoal",stoves,Quill & Stone,Camp Stove from the Quill & Stone Basecamp series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 10.6}",110.95,50
+LK-WTR-1388,"Larkspur Talus Water Filter, Charcoal",water treatment,Larkspur,Water Filter from the Larkspur Talus series.,"{""type"": ""squeeze filter"", ""weight_oz"": 3.5}",144.95,9
+LK-LGT-1389,"Larkspur Lantern Headlamp, Pine",lighting,Larkspur,Headlamp from the Larkspur Lantern series.,"{""lumens"": 900, ""rechargeable"": true}",53.95,49
+NB-CLM-1390,"Northbank Basecamp Climbing Rope, Dusk Blue",climbing,Northbank,Climbing Rope from the Northbank Basecamp series.,"{""length_m"": 70, ""diameter_mm"": 9.8, ""dry_treated"": true}",104.95,42
+LK-TNT-1391,"Larkspur Drift Tent, Dusk Blue",tents,Larkspur,Tent from the Larkspur Drift series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 6.7}",444.95,35
+NB-PCK-1392,"Northbank Sawtooth Pack, Dusk Blue",backpacks,Northbank,Pack from the Northbank Sawtooth series.,"{""volume_l"": 55, ""torso"": ""S"", ""weight_lb"": 3.2}",114.95,21
+CP-BAG-1393,"Cinder Peak Borah Sleeping Bag, Clay",sleeping bags,Cinder Peak,Sleeping Bag from the Cinder Peak Borah series.,"{""comfort_f"": 30, ""fill"": ""650 down"", ""length"": ""regular""}",214.95,47
+TH-FTW-1394,"Trailhead Kestrel Hiking Boot, Rust",footwear,Trailhead,Hiking Boot from the Trailhead Kestrel series.,"{""size_us"": 8.5, ""width"": ""regular"", ""waterproof"": false}",224.95,20
+TH-JKT-1395,"Trailhead Meridian Rain Jacket, Dusk Blue",jackets,Trailhead,Rain Jacket from the Trailhead Meridian series.,"{""size"": ""XL"", ""waterproof_mm"": 28000, ""weight_oz"": 10.9}",174.95,60
+LK-BSL-1396,"Larkspur Hollow Merino Top, Moss",base layers,Larkspur,Merino Top from the Larkspur Hollow series.,"{""size"": ""L"", ""weight_gsm"": 200}",89.95,5
+QS-STV-1397,"Quill & Stone Cirrus Camp Stove, Ochre",stoves,Quill & Stone,Camp Stove from the Quill & Stone Cirrus series.,"{""fuel"": ""isobutane"", ""burners"": 1, ""weight_oz"": 21.5}",35.95,56
+TH-WTR-1398,"Trailhead Basecamp Water Filter, Pine",water treatment,Trailhead,Water Filter from the Trailhead Basecamp series.,"{""type"": ""squeeze filter"", ""weight_oz"": 14.3}",69.95,63
+NB-LGT-1399,"Northbank Granite Headlamp, Moss",lighting,Northbank,Headlamp from the Northbank Granite series.,"{""lumens"": 300, ""rechargeable"": true}",18.95,70
+QS-CLM-1400,"Quill & Stone Juniper Climbing Rope, Charcoal",climbing,Quill & Stone,Climbing Rope from the Quill & Stone Juniper series.,"{""length_m"": 40, ""diameter_mm"": 9.5, ""dry_treated"": false}",254.95,29
+TH-TNT-1401,"Trailhead Drift Tent, Rust",tents,Trailhead,Tent from the Trailhead Drift series.,"{""capacity_people"": 3, ""seasons"": 3, ""weight_lb"": 3.0}",134.95,0
+QS-PCK-1402,"Quill & Stone Ridgeline Pack, Moss",backpacks,Quill & Stone,Pack from the Quill & Stone Ridgeline series.,"{""volume_l"": 45, ""torso"": ""S"", ""weight_lb"": 2.5}",289.95,0
+LK-BAG-1403,"Larkspur Willow Sleeping Bag, Dusk Blue",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Willow series.,"{""comfort_f"": 15, ""fill"": ""synthetic"", ""length"": ""long""}",429.95,35
+LK-FTW-1404,"Larkspur Outpost Hiking Boot, Charcoal",footwear,Larkspur,Hiking Boot from the Larkspur Outpost series.,"{""size_us"": 10.5, ""width"": ""regular"", ""waterproof"": false}",259.95,50
+LK-JKT-1405,"Larkspur Meridian Rain Jacket, Pine",jackets,Larkspur,Rain Jacket from the Larkspur Meridian series.,"{""size"": ""XL"", ""waterproof_mm"": 28000, ""weight_oz"": 18.1}",229.95,79
+LK-BSL-1406,"Larkspur Cirrus Merino Top, Ochre",base layers,Larkspur,Merino Top from the Larkspur Cirrus series.,"{""size"": ""XS"", ""weight_gsm"": 250}",54.95,7
+LK-STV-1407,"Larkspur Willow Camp Stove, Charcoal",stoves,Larkspur,Camp Stove from the Larkspur Willow series.,"{""fuel"": ""propane"", ""burners"": 2, ""weight_oz"": 14.4}",175.95,1
+LK-WTR-1408,"Larkspur Marmot Water Filter, Charcoal",water treatment,Larkspur,Water Filter from the Larkspur Marmot series.,"{""type"": ""purifier"", ""weight_oz"": 15.9}",109.95,49
+QS-LGT-1409,"Quill & Stone Drift Headlamp, Charcoal",lighting,Quill & Stone,Headlamp from the Quill & Stone Drift series.,"{""lumens"": 900, ""rechargeable"": false}",28.95,34
+CP-CLM-1410,"Cinder Peak Marmot Climbing Rope, Charcoal",climbing,Cinder Peak,Climbing Rope from the Cinder Peak Marmot series.,"{""length_m"": 80, ""diameter_mm"": 10.2, ""dry_treated"": true}",264.95,68
+CP-TNT-1411,"Cinder Peak Granite Tent, Ochre",tents,Cinder Peak,Tent from the Cinder Peak Granite series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 4.6}",464.95,59
+NB-PCK-1412,"Northbank Ridgeline Pack, Charcoal",backpacks,Northbank,Pack from the Northbank Ridgeline series.,"{""volume_l"": 55, ""torso"": ""M"", ""weight_lb"": 1.6}",299.95,33
+LK-BAG-1413,"Larkspur Juniper Sleeping Bag, Charcoal",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Juniper series.,"{""comfort_f"": 40, ""fill"": ""synthetic"", ""length"": ""long""}",304.95,12
+CP-FTW-1414,"Cinder Peak Fathom Hiking Boot, Dusk Blue",footwear,Cinder Peak,Hiking Boot from the Cinder Peak Fathom series.,"{""size_us"": 8, ""width"": ""regular"", ""waterproof"": true}",229.95,23
+QS-JKT-1415,"Quill & Stone Meridian Rain Jacket, Pine",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Meridian series.,"{""size"": ""M"", ""waterproof_mm"": 20000, ""weight_oz"": 13.0}",159.95,48
+QS-BSL-1416,"Quill & Stone Alder Merino Top, Moss",base layers,Quill & Stone,Merino Top from the Quill & Stone Alder series.,"{""size"": ""XS"", ""weight_gsm"": 250}",79.95,74
+CP-STV-1417,"Cinder Peak Ridgeline Camp Stove, Rust",stoves,Cinder Peak,Camp Stove from the Cinder Peak Ridgeline series.,"{""fuel"": ""propane"", ""burners"": 2, ""weight_oz"": 12.9}",130.95,31
+CP-WTR-1418,"Cinder Peak Kestrel Water Filter, Slate",water treatment,Cinder Peak,Water Filter from the Cinder Peak Kestrel series.,"{""type"": ""purifier"", ""weight_oz"": 8.9}",99.95,0
+NB-LGT-1419,"Northbank Outpost Headlamp, Dusk Blue",lighting,Northbank,Headlamp from the Northbank Outpost series.,"{""lumens"": 400, ""rechargeable"": false}",113.95,49
+LK-CLM-1420,"Larkspur Outpost Climbing Rope, Dusk Blue",climbing,Larkspur,Climbing Rope from the Larkspur Outpost series.,"{""length_m"": 60, ""diameter_mm"": 9.8, ""dry_treated"": false}",209.95,80
+NB-TNT-1421,"Northbank Summit Tent, Charcoal",tents,Northbank,Tent from the Northbank Summit series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 10.2}",169.95,0
+LK-PCK-1422,"Larkspur Fathom Pack, Moss",backpacks,Larkspur,Pack from the Larkspur Fathom series.,"{""volume_l"": 75, ""torso"": ""L"", ""weight_lb"": 4.4}",324.95,0
+QS-BAG-1423,"Quill & Stone Summit Sleeping Bag, Clay",sleeping bags,Quill & Stone,Sleeping Bag from the Quill & Stone Summit series.,"{""comfort_f"": 40, ""fill"": ""800 down"", ""length"": ""long""}",374.95,23
+TH-FTW-1424,"Trailhead Kestrel Hiking Boot, Moss",footwear,Trailhead,Hiking Boot from the Trailhead Kestrel series.,"{""size_us"": 8.5, ""width"": ""wide"", ""waterproof"": false}",244.95,0
+NB-JKT-1425,"Northbank Talus Rain Jacket, Moss",jackets,Northbank,Rain Jacket from the Northbank Talus series.,"{""size"": ""XS"", ""waterproof_mm"": 28000, ""weight_oz"": 10.2}",424.95,50
+LK-BSL-1426,"Larkspur Juniper Merino Top, Slate",base layers,Larkspur,Merino Top from the Larkspur Juniper series.,"{""size"": ""XS"", ""weight_gsm"": 250}",74.95,14
+LK-STV-1427,"Larkspur Hollow Camp Stove, Ochre",stoves,Larkspur,Camp Stove from the Larkspur Hollow series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 33.4}",215.95,43
+LK-WTR-1428,"Larkspur Ridgeline Water Filter, Moss",water treatment,Larkspur,Water Filter from the Larkspur Ridgeline series.,"{""type"": ""squeeze filter"", ""weight_oz"": 16.0}",109.95,19
+CP-LGT-1429,"Cinder Peak Alder Headlamp, Ochre",lighting,Cinder Peak,Headlamp from the Cinder Peak Alder series.,"{""lumens"": 200, ""rechargeable"": true}",98.95,67
+CP-CLM-1430,"Cinder Peak Hollow Climbing Rope, Charcoal",climbing,Cinder Peak,Climbing Rope from the Cinder Peak Hollow series.,"{""length_m"": 70, ""diameter_mm"": 9.5, ""dry_treated"": false}",219.95,54
+TH-TNT-1431,"Trailhead Sawtooth Tent, Dusk Blue",tents,Trailhead,Tent from the Trailhead Sawtooth series.,"{""capacity_people"": 4, ""seasons"": 4, ""weight_lb"": 10.2}",284.95,26
+NB-PCK-1432,"Northbank Ridgeline Pack, Ochre",backpacks,Northbank,Pack from the Northbank Ridgeline series.,"{""volume_l"": 75, ""torso"": ""L"", ""weight_lb"": 3.2}",294.95,47
+CP-BAG-1433,"Cinder Peak Talus Sleeping Bag, Clay",sleeping bags,Cinder Peak,Sleeping Bag from the Cinder Peak Talus series.,"{""comfort_f"": 30, ""fill"": ""synthetic"", ""length"": ""regular""}",529.95,2
+QS-FTW-1434,"Quill & Stone Hollow Hiking Boot, Moss",footwear,Quill & Stone,Hiking Boot from the Quill & Stone Hollow series.,"{""size_us"": 10, ""width"": ""regular"", ""waterproof"": true}",269.95,38
+NB-JKT-1435,"Northbank Talus Rain Jacket, Clay",jackets,Northbank,Rain Jacket from the Northbank Talus series.,"{""size"": ""XXL"", ""waterproof_mm"": 20000, ""weight_oz"": 9.0}",334.95,24
+LK-BSL-1436,"Larkspur Juniper Merino Top, Pine",base layers,Larkspur,Merino Top from the Larkspur Juniper series.,"{""size"": ""XS"", ""weight_gsm"": 250}",59.95,2
+QS-STV-1437,"Quill & Stone Switchback Camp Stove, Clay",stoves,Quill & Stone,Camp Stove from the Quill & Stone Switchback series.,"{""fuel"": ""propane"", ""burners"": 2, ""weight_oz"": 27.8}",105.95,28
+QS-WTR-1438,"Quill & Stone Switchback Water Filter, Rust",water treatment,Quill & Stone,Water Filter from the Quill & Stone Switchback series.,"{""type"": ""purifier"", ""weight_oz"": 4.9}",139.95,0
+TH-LGT-1439,"Trailhead Outpost Headlamp, Ochre",lighting,Trailhead,Headlamp from the Trailhead Outpost series.,"{""lumens"": 600, ""rechargeable"": false}",58.95,8
+NB-CLM-1440,"Northbank Ridgeline Climbing Rope, Rust",climbing,Northbank,Climbing Rope from the Northbank Ridgeline series.,"{""length_m"": 70, ""diameter_mm"": 9.2, ""dry_treated"": false}",239.95,72
+NB-TNT-1441,"Northbank Sawtooth Tent, Dusk Blue",tents,Northbank,Tent from the Northbank Sawtooth series.,"{""capacity_people"": 6, ""seasons"": 3, ""weight_lb"": 3.8}",334.95,30
+LK-PCK-1442,"Larkspur Ridgeline Pack, Charcoal",backpacks,Larkspur,Pack from the Larkspur Ridgeline series.,"{""volume_l"": 30, ""torso"": ""L"", ""weight_lb"": 2.4}",299.95,12
+NB-BAG-1443,"Northbank Kestrel Sleeping Bag, Rust",sleeping bags,Northbank,Sleeping Bag from the Northbank Kestrel series.,"{""comfort_f"": 10, ""fill"": ""800 down"", ""length"": ""long""}",544.95,15
+TH-FTW-1444,"Trailhead Lantern Hiking Boot, Slate",footwear,Trailhead,Hiking Boot from the Trailhead Lantern series.,"{""size_us"": 9, ""width"": ""wide"", ""waterproof"": false}",299.95,38
+LK-JKT-1445,"Larkspur Lantern Rain Jacket, Pine",jackets,Larkspur,Rain Jacket from the Larkspur Lantern series.,"{""size"": ""XS"", ""waterproof_mm"": 10000, ""weight_oz"": 12.6}",394.95,77
+QS-BSL-1446,"Quill & Stone Willow Merino Top, Slate",base layers,Quill & Stone,Merino Top from the Quill & Stone Willow series.,"{""size"": ""S"", ""weight_gsm"": 200}",69.95,30
+QS-STV-1447,"Quill & Stone Sawtooth Camp Stove, Pine",stoves,Quill & Stone,Camp Stove from the Quill & Stone Sawtooth series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 38.8}",220.95,20
+CP-WTR-1448,"Cinder Peak Lantern Water Filter, Clay",water treatment,Cinder Peak,Water Filter from the Cinder Peak Lantern series.,"{""type"": ""squeeze filter"", ""weight_oz"": 6.6}",94.95,15
+CP-LGT-1449,"Cinder Peak Hollow Headlamp, Clay",lighting,Cinder Peak,Headlamp from the Cinder Peak Hollow series.,"{""lumens"": 900, ""rechargeable"": true}",33.95,51
+LK-CLM-1450,"Larkspur Ridgeline Climbing Rope, Pine",climbing,Larkspur,Climbing Rope from the Larkspur Ridgeline series.,"{""length_m"": 40, ""diameter_mm"": 9.8, ""dry_treated"": false}",109.95,74
+CP-TNT-1451,"Cinder Peak Hollow Tent, Charcoal",tents,Cinder Peak,Tent from the Cinder Peak Hollow series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 3.9}",594.95,43
+TH-PCK-1452,"Trailhead Marmot Pack, Dusk Blue",backpacks,Trailhead,Pack from the Trailhead Marmot series.,"{""volume_l"": 45, ""torso"": ""S"", ""weight_lb"": 1.6}",154.95,20
+LK-BAG-1453,"Larkspur Drift Sleeping Bag, Slate",sleeping bags,Larkspur,Sleeping Bag from the Larkspur Drift series.,"{""comfort_f"": 20, ""fill"": ""650 down"", ""length"": ""regular""}",284.95,6
+QS-FTW-1454,"Quill & Stone Drift Hiking Boot, Charcoal",footwear,Quill & Stone,Hiking Boot from the Quill & Stone Drift series.,"{""size_us"": 9.5, ""width"": ""regular"", ""waterproof"": true}",149.95,31
+QS-JKT-1455,"Quill & Stone Granite Rain Jacket, Ochre",jackets,Quill & Stone,Rain Jacket from the Quill & Stone Granite series.,"{""size"": ""XS"", ""waterproof_mm"": 10000, ""weight_oz"": 18.3}",139.95,74
+NB-BSL-1456,"Northbank Cirrus Merino Top, Slate",base layers,Northbank,Merino Top from the Northbank Cirrus series.,"{""size"": ""S"", ""weight_gsm"": 200}",64.95,55
+LK-STV-1457,"Larkspur Borah Camp Stove, Slate",stoves,Larkspur,Camp Stove from the Larkspur Borah series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 5.8}",125.95,30
+NB-WTR-1458,"Northbank Borah Water Filter, Pine",water treatment,Northbank,Water Filter from the Northbank Borah series.,"{""type"": ""squeeze filter"", ""weight_oz"": 10.4}",54.95,6
+NB-LGT-1459,"Northbank Borah Headlamp, Rust",lighting,Northbank,Headlamp from the Northbank Borah series.,"{""lumens"": 400, ""rechargeable"": true}",63.95,76
+NB-CLM-1460,"Northbank Basecamp Climbing Rope, Charcoal",climbing,Northbank,Climbing Rope from the Northbank Basecamp series.,"{""length_m"": 80, ""diameter_mm"": 8.9, ""dry_treated"": true}",229.95,66
+NB-TNT-1461,"Northbank Meridian Tent, Charcoal",tents,Northbank,Tent from the Northbank Meridian series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 4.2}",619.95,43
+TH-PCK-1462,"Trailhead Basecamp Pack, Clay",backpacks,Trailhead,Pack from the Trailhead Basecamp series.,"{""volume_l"": 75, ""torso"": ""L"", ""weight_lb"": 4.5}",79.95,78
+TH-BAG-1463,"Trailhead Talus Sleeping Bag, Pine",sleeping bags,Trailhead,Sleeping Bag from the Trailhead Talus series.,"{""comfort_f"": 50, ""fill"": ""800 down"", ""length"": ""regular""}",309.95,45
+QS-FTW-1464,"Quill & Stone Switchback Hiking Boot, Clay",footwear,Quill & Stone,Hiking Boot from the Quill & Stone Switchback series.,"{""size_us"": 11, ""width"": ""regular"", ""waterproof"": true}",304.95,39
+TH-JKT-1465,"Trailhead Kestrel Rain Jacket, Rust",jackets,Trailhead,Rain Jacket from the Trailhead Kestrel series.,"{""size"": ""L"", ""waterproof_mm"": 28000, ""weight_oz"": 16.3}",354.95,39
+TH-BSL-1466,"Trailhead Drift Merino Top, Ochre",base layers,Trailhead,Merino Top from the Trailhead Drift series.,"{""size"": ""S"", ""weight_gsm"": 250}",74.95,31
+LK-STV-1467,"Larkspur Summit Camp Stove, Pine",stoves,Larkspur,Camp Stove from the Larkspur Summit series.,"{""fuel"": ""propane"", ""burners"": 1, ""weight_oz"": 32.3}",160.95,44
+LK-WTR-1468,"Larkspur Fathom Water Filter, Slate",water treatment,Larkspur,Water Filter from the Larkspur Fathom series.,"{""type"": ""purifier"", ""weight_oz"": 11.4}",54.95,77
+LK-LGT-1469,"Larkspur Sawtooth Headlamp, Pine",lighting,Larkspur,Headlamp from the Larkspur Sawtooth series.,"{""lumens"": 600, ""rechargeable"": false}",63.95,61
+LK-CLM-1470,"Larkspur Meridian Climbing Rope, Charcoal",climbing,Larkspur,Climbing Rope from the Larkspur Meridian series.,"{""length_m"": 60, ""diameter_mm"": 8.9, ""dry_treated"": true}",269.95,80
+TH-TNT-1471,"Trailhead Sawtooth Tent, Charcoal",tents,Trailhead,Tent from the Trailhead Sawtooth series.,"{""capacity_people"": 3, ""seasons"": 3, ""weight_lb"": 8.8}",184.95,69
+NB-PCK-1472,"Northbank Juniper Pack, Ochre",backpacks,Northbank,Pack from the Northbank Juniper series.,"{""volume_l"": 65, ""torso"": ""S"", ""weight_lb"": 2.8}",84.95,20
+CP-BAG-1473,"Cinder Peak Switchback Sleeping Bag, Ochre",sleeping bags,Cinder Peak,Sleeping Bag from the Cinder Peak Switchback series.,"{""comfort_f"": 50, ""fill"": ""synthetic"", ""length"": ""long""}",299.95,41
+QS-FTW-1474,"Quill & Stone Borah Hiking Boot, Ochre",footwear,Quill & Stone,Hiking Boot from the Quill & Stone Borah series.,"{""size_us"": 10.5, ""width"": ""wide"", ""waterproof"": true}",139.95,14
+NB-JKT-1475,"Northbank Kestrel Rain Jacket, Dusk Blue",jackets,Northbank,Rain Jacket from the Northbank Kestrel series.,"{""size"": ""XXL"", ""waterproof_mm"": 10000, ""weight_oz"": 18.8}",304.95,66
+LK-BSL-1476,"Larkspur Meridian Merino Top, Dusk Blue",base layers,Larkspur,Merino Top from the Larkspur Meridian series.,"{""size"": ""XS"", ""weight_gsm"": 250}",104.95,57
+CP-STV-1477,"Cinder Peak Sawtooth Camp Stove, Charcoal",stoves,Cinder Peak,Camp Stove from the Cinder Peak Sawtooth series.,"{""fuel"": ""propane"", ""burners"": 2, ""weight_oz"": 26.2}",130.95,67
+TH-WTR-1478,"Trailhead Marmot Water Filter, Clay",water treatment,Trailhead,Water Filter from the Trailhead Marmot series.,"{""type"": ""purifier"", ""weight_oz"": 15.7}",74.95,0
+TH-LGT-1479,"Trailhead Willow Headlamp, Moss",lighting,Trailhead,Headlamp from the Trailhead Willow series.,"{""lumens"": 400, ""rechargeable"": false}",88.95,78
+LK-CLM-1480,"Larkspur Ridgeline Climbing Rope, Charcoal",climbing,Larkspur,Climbing Rope from the Larkspur Ridgeline series.,"{""length_m"": 60, ""diameter_mm"": 8.9, ""dry_treated"": false}",249.95,19
+NB-TNT-1481,"Northbank Summit Tent, Pine",tents,Northbank,Tent from the Northbank Summit series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 8.1}",379.95,70
+TH-PCK-1482,"Trailhead Outpost Pack, Moss",backpacks,Trailhead,Pack from the Trailhead Outpost series.,"{""volume_l"": 65, ""torso"": ""M"", ""weight_lb"": 5.2}",109.95,36
+CP-BAG-1483,"Cinder Peak Switchback Sleeping Bag, Clay",sleeping bags,Cinder Peak,Sleeping Bag from the Cinder Peak Switchback series.,"{""comfort_f"": 50, ""fill"": ""synthetic"", ""length"": ""long""}",109.95,26
+QS-FTW-1484,"Quill & Stone Ridgeline Hiking Boot, Rust",footwear,Quill & Stone,Hiking Boot from the Quill & Stone Ridgeline series.,"{""size_us"": 12, ""width"": ""regular"", ""waterproof"": false}",184.95,76
+NB-JKT-1485,"Northbank Drift Rain Jacket, Dusk Blue",jackets,Northbank,Rain Jacket from the Northbank Drift series.,"{""size"": ""S"", ""waterproof_mm"": 28000, ""weight_oz"": 10.5}",379.95,14
+CP-BSL-1486,"Cinder Peak Fathom Merino Top, Clay",base layers,Cinder Peak,Merino Top from the Cinder Peak Fathom series.,"{""size"": ""XS"", ""weight_gsm"": 150}",79.95,80
+LK-STV-1487,"Larkspur Granite Camp Stove, Moss",stoves,Larkspur,Camp Stove from the Larkspur Granite series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 8.3}",85.95,61
+QS-WTR-1488,"Quill & Stone Outpost Water Filter, Slate",water treatment,Quill & Stone,Water Filter from the Quill & Stone Outpost series.,"{""type"": ""pump filter"", ""weight_oz"": 7.1}",59.95,68
+CP-LGT-1489,"Cinder Peak Juniper Headlamp, Dusk Blue",lighting,Cinder Peak,Headlamp from the Cinder Peak Juniper series.,"{""lumens"": 200, ""rechargeable"": true}",88.95,73
+CP-CLM-1490,"Cinder Peak Lantern Climbing Rope, Charcoal",climbing,Cinder Peak,Climbing Rope from the Cinder Peak Lantern series.,"{""length_m"": 60, ""diameter_mm"": 8.9, ""dry_treated"": false}",179.95,0
+QS-TNT-1491,"Quill & Stone Outpost Tent, Slate",tents,Quill & Stone,Tent from the Quill & Stone Outpost series.,"{""capacity_people"": 2, ""seasons"": 3, ""weight_lb"": 11.2}",324.95,16
+LK-PCK-1492,"Larkspur Fathom Pack, Charcoal",backpacks,Larkspur,Pack from the Larkspur Fathom series.,"{""volume_l"": 65, ""torso"": ""M"", ""weight_lb"": 4.6}",314.95,24
+NB-BAG-1493,"Northbank Willow Sleeping Bag, Moss",sleeping bags,Northbank,Sleeping Bag from the Northbank Willow series.,"{""comfort_f"": 15, ""fill"": ""650 down"", ""length"": ""regular""}",504.95,9
+LK-FTW-1494,"Larkspur Hollow Hiking Boot, Pine",footwear,Larkspur,Hiking Boot from the Larkspur Hollow series.,"{""size_us"": 9, ""width"": ""wide"", ""waterproof"": true}",269.95,36
+NB-JKT-1495,"Northbank Meridian Rain Jacket, Ochre",jackets,Northbank,Rain Jacket from the Northbank Meridian series.,"{""size"": ""XL"", ""waterproof_mm"": 10000, ""weight_oz"": 17.7}",229.95,49
+CP-BSL-1496,"Cinder Peak Meridian Merino Top, Moss",base layers,Cinder Peak,Merino Top from the Cinder Peak Meridian series.,"{""size"": ""XS"", ""weight_gsm"": 250}",79.95,66
+CP-STV-1497,"Cinder Peak Borah Camp Stove, Ochre",stoves,Cinder Peak,Camp Stove from the Cinder Peak Borah series.,"{""fuel"": ""liquid fuel"", ""burners"": 1, ""weight_oz"": 16.1}",105.95,11
+CP-WTR-1498,"Cinder Peak Basecamp Water Filter, Slate",water treatment,Cinder Peak,Water Filter from the Cinder Peak Basecamp series.,"{""type"": ""pump filter"", ""weight_oz"": 5.1}",34.95,18
+LK-LGT-1499,"Larkspur Drift Headlamp, Pine",lighting,Larkspur,Headlamp from the Larkspur Drift series.,"{""lumens"": 900, ""rechargeable"": true}",88.95,6
+QS-CLM-1500,"Quill & Stone Kestrel Climbing Rope, Slate",climbing,Quill & Stone,Climbing Rope from the Quill & Stone Kestrel series.,"{""length_m"": 60, ""diameter_mm"": 9.5, ""dry_treated"": false}",249.95,43
