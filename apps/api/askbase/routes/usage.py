@@ -33,6 +33,7 @@ async def usage(user: User, days: Annotated[int, Query(ge=1, le=90)] = 30) -> di
             conn,
             """
             SELECT d::date AS day, count(r.id) AS questions,
+                   count(r.id) FILTER (WHERE r.status IN ('not_found', 'unverified')) AS unknown,
                    coalesce(sum(r.cost_usd), 0)::float AS cost_usd,
                    coalesce(sum(r.input_tokens + r.output_tokens), 0) AS tokens,
                    percentile_cont(0.95) WITHIN GROUP (ORDER BY r.latency_ms)
