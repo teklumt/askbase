@@ -52,7 +52,7 @@ export function Evidence({ citation, open, onClose }: Props) {
   if (!citation) {
     return (
       <aside className="hidden items-center justify-center p-10 lg:flex">
-        <p className="max-w-[26ch] text-center text-muted">
+        <p className="max-w-[30ch] rounded-3xl border-2 border-dashed border-field/50 p-8 text-center text-muted">
           The source opens here, at the words the answer is based on.
         </p>
       </aside>
@@ -73,7 +73,7 @@ export function Evidence({ citation, open, onClose }: Props) {
       <aside
         id="source"
         aria-label="Source"
-        className={`${open ? "sheet-in flex" : "hidden"} fixed inset-x-0 bottom-0 z-30 max-h-[80dvh] flex-col overflow-hidden rounded-t-2xl bg-paper shadow-sheet lg:static lg:z-0 lg:my-6 lg:mr-6 lg:flex lg:max-h-none lg:min-h-0 lg:animate-none lg:rounded-[3px] ${citation.kind === "document" ? "" : "lg:self-start"}`}
+        className={`${open ? "sheet-in flex" : "hidden"} fixed inset-x-0 bottom-0 z-30 max-h-[80dvh] flex-col overflow-hidden rounded-t-[2rem] bg-paper shadow-sheet lg:static lg:z-0 lg:my-5 lg:mr-5 lg:flex lg:max-h-none lg:min-h-0 lg:animate-none lg:rounded-3xl ${citation.kind === "document" ? "" : "lg:self-start"}`}
       >
         <div className="flex items-center gap-3 border-b border-line py-2.5 pl-5 pr-2.5">
           <Icon size={19} className="shrink-0 text-action" aria-hidden />

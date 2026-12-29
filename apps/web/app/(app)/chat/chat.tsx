@@ -18,11 +18,11 @@ import type { ChatEvent, Citation, StoredMessage, Turn } from "@/lib/types";
 import { Evidence } from "./evidence";
 import { TurnView } from "./turn";
 
-const EXAMPLES: [LucideIcon, string, string][] = [
-  [FileText, "Who pays for return shipping if I live in Hawaii?", "Looks in the documents"],
-  [PackageSearch, "What's your cheapest 4-season tent in stock?", "Filters the catalog"],
-  [Truck, "Where is order TH-10190?", "Reads the order"],
-  [HelpCircle, "Are dogs allowed in your store?", "Isn't in the documents"],
+const EXAMPLES: [LucideIcon, string, string, string][] = [
+  [FileText, "Who pays for return shipping if I live in Hawaii?", "Looks in the documents", "pen-sky"],
+  [PackageSearch, "What's your cheapest 4-season tent in stock?", "Filters the catalog", "pen-peach"],
+  [Truck, "Where is order TH-10190?", "Reads the order", "pen-lilac"],
+  [HelpCircle, "Are dogs allowed in your store?", "Isn't in the documents", "pen-pink"],
 ];
 
 const newTurn = (question: string): Turn => ({
@@ -147,7 +147,7 @@ export function Chat() {
         void ask(question);
       }}
     >
-      <div className="flex items-end gap-2 rounded-2xl border border-field bg-paper p-2 shadow-sheet focus-within:border-action focus-within:ring-3 focus-within:ring-action/20">
+      <div className="flex items-end gap-2 rounded-[1.75rem] border border-field bg-paper p-2 shadow-sheet focus-within:border-action focus-within:ring-3 focus-within:ring-action/20">
         <textarea
           ref={input}
           aria-label="Your question"
@@ -166,7 +166,7 @@ export function Chat() {
         />
         <button
           aria-label="Ask"
-          className="button size-11 rounded-xl px-0"
+          className="button size-11 px-0"
           disabled={busy || !question.trim()}
         >
           <ArrowUp size={21} strokeWidth={2.5} aria-hidden />
@@ -177,8 +177,8 @@ export function Chat() {
 
   if (turns.length === 0) {
     return (
-      <main className="mx-auto flex min-h-full max-w-3xl flex-col justify-center px-5 py-10 sm:px-8">
-        <h1 className="text-4xl sm:text-5xl">What do you need to know?</h1>
+      <main className="mx-auto flex min-h-full max-w-4xl flex-col justify-center px-5 py-10 sm:px-8">
+        <h1 className="text-5xl sm:text-6xl">What do you need to know?</h1>
         <p className="mb-8 mt-4 text-lg text-muted">
           Answers come from your documents, catalog and orders, each with its source.
         </p>
@@ -186,19 +186,21 @@ export function Chat() {
         <p role="alert" className="mt-3 font-semibold text-bad empty:hidden">
           {error}
         </p>
-        <ul className="mt-9 grid gap-x-8 sm:grid-cols-2">
-          {EXAMPLES.map(([Icon, example, note]) => (
-            <li key={example} className="border-t border-line">
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4">
+          {EXAMPLES.map(([Icon, example, note, pen]) => (
+            <li key={example}>
               <button
-                className="group flex w-full gap-3.5 py-4 text-left"
+                className={`tile ${pen} flex h-full w-full items-start gap-4 p-4 text-left transition-transform motion-safe:hover:-translate-y-0.5 sm:min-h-36 sm:flex-col sm:justify-between sm:p-5`}
                 onClick={() => void ask(example)}
               >
-                <Icon size={21} className="mt-0.5 shrink-0 text-action" aria-hidden />
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/60">
+                  <Icon size={20} aria-hidden />
+                </span>
                 <span>
-                  <span className="block font-semibold leading-snug group-hover:text-action">
+                  <span className="block text-lg font-semibold leading-snug">
                     {example}
                   </span>
-                  <span className="mt-0.5 block text-muted">{note}</span>
+                  <span className="mt-0.5 block opacity-80">{note}</span>
                 </span>
               </button>
             </li>

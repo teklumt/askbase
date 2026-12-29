@@ -64,7 +64,7 @@ export function Trace({ steps, answer }: { steps: Step[]; answer: Answer }) {
   }));
   return (
     <details className="group mt-5" data-testid="trace">
-      <summary className="-mx-2 flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-muted transition-colors hover:text-ink">
+      <summary className="-mx-2 flex min-h-11 items-center gap-1.5 rounded-full px-2 text-muted transition-colors hover:text-ink">
         <ChevronRight
           size={18}
           className="shrink-0 transition-transform group-open:rotate-90"
@@ -75,11 +75,11 @@ export function Trace({ steps, answer }: { steps: Step[]; answer: Answer }) {
           {ms(answer.latency_ms)}, {usd(answer.cost_usd)}
         </span>
       </summary>
-      <div className="mt-2 rounded-xl bg-raised p-4 sm:p-5">
+      <div className="mt-2 rounded-3xl bg-paper p-5 sm:p-6">
         <ul className="mb-3 flex gap-5 text-sm text-muted">
           {[MODEL, LOOKUP, CHECK].map((kind) => (
             <li key={kind.name} className="flex items-center gap-1.5">
-              <span className="size-2.5 rounded-sm" style={{ background: kind.color }} />
+              <span className="size-2.5 rounded-full" style={{ background: kind.color }} />
               {kind.name}
             </li>
           ))}
@@ -97,11 +97,11 @@ export function Trace({ steps, answer }: { steps: Step[]; answer: Answer }) {
                     aria-hidden
                   />
                   <span className="min-w-0 flex-1 font-semibold">{stepLabel(step)}</span>
-                  <span className="">{ms(step.ms)}</span>
+                  <span>{ms(step.ms)}</span>
                 </div>
-                <div aria-hidden className="mt-2 h-2 rounded-sm bg-line/60">
+                <div aria-hidden className="mt-2 h-2.5 rounded-full bg-line/60">
                   <div
-                    className="grow-x h-full rounded-sm"
+                    className="grow-x h-full rounded-full"
                     style={{
                       background: kind.color,
                       marginLeft: `${(start / total) * 99}%`,
@@ -145,7 +145,7 @@ export function Progress({ steps, draft }: { steps: Step[]; draft: string }) {
         {STAGES.map((name, index) => (
           <li key={name} aria-current={index === stage ? "step" : undefined}>
             <span
-              className={`block h-1.5 rounded-sm ${index < stage ? "bg-action" : index === stage ? "bg-action motion-safe:animate-pulse" : "bg-line"}`}
+              className={`block h-1.5 rounded-full ${index < stage ? "bg-action" : index === stage ? "bg-action motion-safe:animate-pulse" : "bg-line"}`}
             />
             <span
               className={`mt-2 flex items-center gap-1.5 text-sm ${index === stage ? "font-semibold" : "text-muted"}`}

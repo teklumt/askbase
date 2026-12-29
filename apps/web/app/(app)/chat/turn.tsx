@@ -27,13 +27,13 @@ export function TurnView({ turn, selected, onSelect, onAsk }: Props) {
   const { answer, steps } = turn;
   return (
     <article>
-      <h2 className="text-2xl leading-snug text-balance">{turn.question}</h2>
+      <h2 className="text-3xl leading-[1.12] text-balance">{turn.question}</h2>
       {!answer && !turn.error && <Progress steps={steps} draft={turn.draft} />}
       <div className="mt-5 text-[1.1rem] leading-relaxed">
         {answer ? (
           <Passage text={answer.answer} />
         ) : turn.error ? (
-          <div role="alert" className="rounded-xl bg-bad-soft p-4">
+          <div role="alert" className="rounded-3xl bg-bad-soft p-4">
             <p className="font-semibold">{turn.error}</p>
             <button className="button-quiet mt-3" onClick={() => onAsk(turn.question)}>
               <RotateCcw size={17} aria-hidden />
@@ -62,9 +62,9 @@ export function TurnView({ turn, selected, onSelect, onAsk }: Props) {
                       aria-pressed={active}
                       data-selected={active || undefined}
                       onClick={() => onSelect(citation)}
-                      className="group flex w-full items-start gap-3.5 rounded-xl border border-line bg-paper p-3.5 text-left transition-colors hover:border-action aria-pressed:border-ink"
+                      className="group flex w-full items-start gap-3.5 rounded-3xl border-2 border-transparent bg-paper p-4 text-left transition-colors hover:border-action aria-pressed:border-action"
                     >
-                      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md bg-soft font-bold group-aria-pressed:bg-marker group-aria-pressed:text-[#10241d]">
+                      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-soft font-bold group-aria-pressed:bg-marker group-aria-pressed:text-[#15163a]">
                         {citation.number}
                       </span>
                       <span className="min-w-0">
@@ -182,15 +182,15 @@ function Ticket({ action }: { action: PendingAction }) {
   return (
     <section
       aria-label="Support ticket"
-      className="mt-6 grid overflow-hidden rounded-xl bg-paper shadow-sheet sm:grid-cols-[4.5rem_1fr]"
+      className="mt-6 grid overflow-hidden rounded-3xl bg-paper shadow-sheet sm:grid-cols-[4.5rem_1fr]"
     >
       <div
-        className={`flex items-center justify-center p-3 max-sm:justify-start max-sm:pl-5 sm:border-r-2 sm:border-dashed ${state === "confirmed" ? "border-line bg-action text-on-action" : "border-line bg-soft"}`}
+        className={`flex items-center justify-center p-3 max-sm:justify-start max-sm:pl-5 sm:border-r-2 sm:border-dashed ${state === "confirmed" ? "border-line bg-action text-on-action" : "border-white/70 bg-(--pink) text-(--pen-ink)"}`}
       >
         <Icon size={24} aria-hidden />
       </div>
       <div className="p-5">
-        <h3 className="text-lg font-bold">
+        <h3 className="font-display text-xl font-bold">
           {state === "confirmed"
             ? `Ticket ${number} created`
             : state === "dismissed"
