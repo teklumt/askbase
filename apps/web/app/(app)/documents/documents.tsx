@@ -1,17 +1,21 @@
 "use client";
 
+import {
+  CircleAlert,
+  CircleCheck,
+  FileText,
+  Globe,
+  LoaderCircle,
+  Search,
+  ShieldAlert,
+  Trash2,
+  Upload,
+} from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { api, message, postJson } from "@/lib/api";
 import { count, day } from "@/lib/format";
 import type { DocumentRow } from "@/lib/types";
-
-const STATUS = {
-  queued: "Waiting",
-  processing: "Reading",
-  ready: "Ready",
-  failed: "Failed",
-} as const;
 
 type Category = {
   category: string;
@@ -24,6 +28,7 @@ type Category = {
 export function Documents({ isOwner }: { isOwner: boolean }) {
   const [documents, setDocuments] = useState<DocumentRow[] | null>(null);
   const [catalog, setCatalog] = useState<Category[]>([]);
+  const [filter, setFilter] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -67,37 +72,48 @@ export function Documents({ isOwner }: { isOwner: boolean }) {
     setBusy(false);
   }
 
-  const upload = (path: string, input: HTMLInputElement, done: (result: unknown) => string) => {
-    const file = input.files?.[0];
-    if (!file) return;
+  const send = async <T,>(path: string, file: File) => {
     const form = new FormData();
     form.set("file", file);
-    input.value = "";
-    void run(async () => done(await api(path, { method: "POST", body: form })));
+    return api<T>(path, { method: "POST", body: form });
   };
 
+  const sections = documents?.reduce((sum, row) => sum + row.chunk_count, 0) ?? 0;
+  const products = catalog.reduce((sum, row) => sum + row.products, 0);
+  const visible = documents?.filter((row) =>
+    row.title.toLowerCase().includes(filter.trim().toLowerCase()),
+  );
+
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
+    <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 lg:py-11">
       <h1>Documents</h1>
-      <p className="mt-2 max-w-2xl text-lg text-muted">
-        Answers come from these documents and the product catalog, and from nothing else.
+      <p className="mt-3 max-w-2xl text-lg text-muted">
+        Answers come from these documents, the product catalog and orders, and from nothing else.
+        {documents && documents.length > 0 && (
+          <>
+            {" "}
+            Right now that is {count(documents.length)} documents in {count(sections)} sections, and{" "}
+            {count(products)} products.
+          </>
+        )}
       </p>
 
       {isOwner && (
-        <section aria-label="Add a document" className="sheet mt-7 grid gap-5 p-5 md:grid-cols-2">
-          <label className="block">
-            <span className="mb-1 block font-semibold">Upload a PDF, Markdown or text file</span>
-            <input
-              type="file"
-              accept=".pdf,.md,.markdown,.txt"
-              disabled={busy}
-              className="w-full file:mr-3 file:min-h-11 file:rounded-md file:border file:border-solid file:border-line file:bg-paper file:px-4 file:font-semibold"
-              onChange={(event) =>
-                upload("/documents/upload", event.target, () => "Uploaded. Reading it now.")
-              }
-            />
-          </label>
+        <section aria-label="Add a document" className="mt-8 grid gap-4 md:grid-cols-[3fr_2fr]">
+          <DropZone
+            label="Upload a PDF, Markdown or text file"
+            note="The same file name again replaces the old version."
+            accept=".pdf,.md,.markdown,.txt"
+            disabled={busy}
+            onFile={(file) =>
+              void run(async () => {
+                await send("/documents/upload", file);
+                return "Uploaded. Reading it now.";
+              })
+            }
+          />
           <form
+            className="flex flex-col justify-center rounded-xl bg-raised p-5"
             onSubmit={(event) => {
               event.preventDefault();
               const form = event.currentTarget;
@@ -109,7 +125,7 @@ export function Documents({ isOwner }: { isOwner: boolean }) {
               });
             }}
           >
-            <label className="mb-1 block font-semibold" htmlFor="url">
+            <label className="mb-2 block font-semibold" htmlFor="url">
               Add a web page
             </label>
             <div className="flex gap-2">
@@ -126,125 +142,209 @@ export function Documents({ isOwner }: { isOwner: boolean }) {
               </button>
             </div>
           </form>
-          <p className="text-muted md:col-span-2">
-            Uploading a file with the same name again replaces the old version.
-          </p>
         </section>
       )}
-      <p role="status" className="mt-3 min-h-6 font-semibold text-good">
+      <p role="status" className="mt-4 font-semibold text-good empty:hidden">
         {notice}
       </p>
-      <p role="alert" className="font-semibold text-bad">
+      <p role="alert" className="mt-4 font-semibold text-bad empty:hidden">
         {error}
       </p>
 
       {documents?.length === 0 && (
-        <p className="mt-6 text-lg">
+        <p className="mt-8 text-lg">
           No documents yet. {isOwner ? "Add the first one above." : "Ask an owner to add some."}
         </p>
       )}
-      {documents && documents.length > 0 && (
-        <table className="table mt-4 w-full">
-          <thead>
-            <tr>
-              <th>Title</th>
-              <th>Status</th>
-              <th className="hidden sm:table-cell">Sections</th>
-              <th className="hidden sm:table-cell">Updated</th>
-              {isOwner && (
-                <th>
-                  <span className="sr-only">Delete</span>
-                </th>
-              )}
-            </tr>
-          </thead>
-          <tbody>
-            {documents.map((row) => (
-              <tr key={row.id}>
-                <td className="max-w-0 w-1/2 [overflow-wrap:anywhere]">
-                  <Link className="font-semibold hover:text-pen" href={`/documents/${row.id}`}>
+      {visible && documents && documents.length > 0 && (
+        <section className="sheet mt-8">
+          <div className="flex items-center gap-3 border-b border-line px-5 sm:px-6">
+            <Search size={18} className="shrink-0 text-muted" aria-hidden />
+            <input
+              type="search"
+              aria-label="Find a document"
+              placeholder="Find a document"
+              value={filter}
+              onChange={(event) => setFilter(event.target.value)}
+              className="min-h-14 w-full bg-transparent outline-none placeholder:text-muted"
+            />
+          </div>
+          <ul className="divide-y divide-line">
+            {visible.map((row) => (
+              <li
+                key={row.id}
+                data-document={row.title}
+                className="flex items-start gap-2 px-5 py-3.5 sm:gap-4 transition-colors hover:bg-raised sm:items-center sm:px-6"
+              >
+                <span className="hidden size-10 shrink-0 items-center justify-center rounded-lg bg-soft sm:flex">
+                  {row.source_type === "url" ? (
+                    <Globe size={19} aria-hidden />
+                  ) : (
+                    <FileText size={19} aria-hidden />
+                  )}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <Link
+                    className="font-semibold [overflow-wrap:anywhere] hover:text-action"
+                    href={`/documents/${row.id}`}
+                  >
                     {row.title}
                   </Link>
+                  <p className="text-sm text-muted">
+                    {row.source_type === "pdf" ? "PDF, " : row.source_type === "url" ? "Web page, " : ""}
+                    {row.chunk_count} {row.chunk_count === 1 ? "section" : "sections"}, updated{" "}
+                    {day(row.updated_at)}
+                  </p>
                   {row.flagged && (
-                    <p className="text-sm text-bad">
+                    <p className="mt-1 flex items-start gap-1.5 text-sm text-bad">
+                      <ShieldAlert size={16} className="mt-0.5 shrink-0" aria-hidden />
                       Has text that tries to give the assistant instructions. That part is left out
                       of answers.
                     </p>
                   )}
-                  {row.error && <p className="text-sm text-bad">{row.error}</p>}
-                </td>
-                <td>{STATUS[row.status]}</td>
-                <td className="hidden tabular-nums sm:table-cell">{row.chunk_count}</td>
-                <td className="hidden sm:table-cell">{day(row.updated_at)}</td>
+                  {row.error && <p className="mt-1 text-sm text-bad">{row.error}</p>}
+                </div>
+                <Status status={row.status} />
                 {isOwner && (
-                  <td className="text-right">
-                    <DeleteButton
-                      disabled={busy}
-                      name={row.title}
-                      onDelete={() =>
-                        void run(async () => {
-                          await api(`/documents/${row.id}`, { method: "DELETE" });
-                          return `Deleted ${row.title}.`;
-                        })
-                      }
-                    />
-                  </td>
+                  <DeleteButton
+                    disabled={busy}
+                    name={row.title}
+                    onDelete={() =>
+                      void run(async () => {
+                        await api(`/documents/${row.id}`, { method: "DELETE" });
+                        return `Deleted ${row.title}.`;
+                      })
+                    }
+                  />
                 )}
-              </tr>
+              </li>
             ))}
-          </tbody>
-        </table>
+            {visible.length === 0 && (
+              <li className="px-6 py-8 text-center text-muted">No document has that in its title.</li>
+            )}
+          </ul>
+        </section>
       )}
 
-      <section className="mt-14">
-        <h2 className="text-2xl">Product catalog</h2>
-        {isOwner && (
-          <label className="sheet mt-4 block p-5">
-            <span className="mb-1 block font-semibold">
-              Replace the catalog with a CSV file (sku, name, category, brand, description, specs, price, stock)
-            </span>
-            <input
-              type="file"
-              accept=".csv"
-              disabled={busy}
-              className="w-full file:mr-3 file:min-h-11 file:rounded-md file:border file:border-solid file:border-line file:bg-paper file:px-4 file:font-semibold"
-              onChange={(event) =>
-                upload(
-                  "/catalog/import",
-                  event.target,
-                  (result) =>
-                    `Catalog replaced with ${count((result as { products: number }).products)} products.`,
-                )
-              }
-            />
-          </label>
-        )}
-        {catalog.length > 0 && (
-          <table className="table mt-4 w-full">
-            <thead>
-              <tr>
-                <th>Category</th>
-                <th>Products</th>
-                <th>In stock</th>
-                <th>Prices</th>
-              </tr>
-            </thead>
-            <tbody className="tabular-nums">
-              {catalog.map((row) => (
-                <tr key={row.category}>
-                  <td className="font-semibold">{row.category.replaceAll("_", " ")}</td>
-                  <td>{row.products}</td>
-                  <td>{row.in_stock}</td>
-                  <td>
+      {(catalog.length > 0 || isOwner) && (
+        <section className="mt-16">
+          <h2 className="wide text-2xl">Product catalog</h2>
+          {isOwner && (
+            <div className="mt-4">
+              <DropZone
+                label="Replace the catalog with a CSV file"
+                note="Columns: sku, name, category, brand, description, specs, price, stock"
+                accept=".csv"
+                disabled={busy}
+                onFile={(file) =>
+                  void run(async () => {
+                    const result = await send<{ products: number }>("/catalog/import", file);
+                    return `Catalog replaced with ${count(result.products)} products.`;
+                  })
+                }
+              />
+            </div>
+          )}
+          <ul className="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            {catalog.map((row) => (
+              <li key={row.category}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="font-semibold first-letter:uppercase">
+                    {row.category.replaceAll("_", " ")}
+                  </span>
+                  <span className="text-muted">
                     ${Math.round(row.min_price)} to ${Math.round(row.max_price)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </section>
+                  </span>
+                </div>
+                <div className="mt-2 h-2 overflow-hidden rounded-sm bg-line" aria-hidden>
+                  <div
+                    className="h-full rounded-r-sm bg-action"
+                    style={{ width: `${(row.in_stock / Math.max(1, row.products)) * 100}%` }}
+                  />
+                </div>
+                <p className="mt-1.5 text-sm text-muted">
+                  {row.in_stock} of {row.products} in stock
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
+  );
+}
+
+function Status({ status }: { status: DocumentRow["status"] }) {
+  const look = "flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-sm font-semibold";
+  if (status === "ready") {
+    return (
+      <span className={`${look} text-good`}>
+        <CircleCheck size={16} aria-hidden />
+        <span className="max-sm:sr-only">Ready</span>
+      </span>
+    );
+  }
+  if (status === "failed") {
+    return (
+      <span className={`${look} bg-bad-soft`}>
+        <CircleAlert size={16} aria-hidden />
+        Failed
+      </span>
+    );
+  }
+  return (
+    <span className={`${look} bg-wait-soft`}>
+      <LoaderCircle size={16} className="motion-safe:animate-spin" aria-hidden />
+      {status === "queued" ? "Waiting" : "Reading"}
+    </span>
+  );
+}
+
+type DropZoneProps = {
+  label: string;
+  note: string;
+  accept: string;
+  disabled: boolean;
+  onFile: (file: File) => void;
+};
+
+function DropZone({ label, note, accept, disabled, onFile }: DropZoneProps) {
+  const [over, setOver] = useState(false);
+  return (
+    <label
+      onDragOver={(event) => {
+        event.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={(event) => {
+        event.preventDefault();
+        setOver(false);
+        const file = event.dataTransfer.files[0];
+        if (file && !disabled) onFile(file);
+      }}
+      className={`flex cursor-pointer items-center gap-4 rounded-xl border-2 border-dashed p-5 transition-colors focus-within:border-action hover:border-action ${over ? "border-action bg-soft" : "border-field/60"}`}
+    >
+      <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-action text-on-action">
+        <Upload size={21} aria-hidden />
+      </span>
+      <span>
+        <span className="block font-semibold">{label}</span>
+        <span className="block text-muted">{note}</span>
+      </span>
+      <input
+        type="file"
+        aria-label={label}
+        accept={accept}
+        disabled={disabled}
+        className="sr-only"
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = "";
+          if (file) onFile(file);
+        }}
+      />
+    </label>
   );
 }
 
@@ -254,7 +354,7 @@ function DeleteButton(props: { name: string; disabled: boolean; onDelete: () => 
   return asking ? (
     <button
       autoFocus
-      className="font-semibold text-bad"
+      className="min-h-11 shrink-0 rounded-lg bg-bad-soft px-3 font-semibold"
       disabled={props.disabled}
       onBlur={() => setAsking(false)}
       onClick={props.onDelete}
@@ -263,11 +363,11 @@ function DeleteButton(props: { name: string; disabled: boolean; onDelete: () => 
     </button>
   ) : (
     <button
-      className="text-muted hover:text-bad"
+      className="icon-button hover:bg-bad-soft"
       aria-label={`Delete ${props.name}`}
       onClick={() => setAsking(true)}
     >
-      Delete
+      <Trash2 size={18} aria-hidden />
     </button>
   );
 }
