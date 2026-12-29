@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from askbase import records
 from askbase.agent.loop import AgentInput, run_agent
 from askbase.agent.schema import AgentAnswer
+from askbase.agent.tools import Toolbox
 from askbase.auth import User
 from askbase.db import Identity, fetch_all, fetch_one, tenant_tx
 from askbase.limits import LimitReached, check_budget, check_rate
@@ -91,16 +92,14 @@ async def _events(
 
     agent_input = AgentInput(identity=user, question=question, history=history)
 
-    async def on_done(
-        answer: AgentAnswer | None, calls: list[LlmCall], tools_used: list[str]
-    ) -> None:
+    async def on_done(answer: AgentAnswer | None, calls: list[LlmCall], toolbox: Toolbox) -> None:
         # Spend is recorded even when the run failed halfway.
         await records.save_calls(user, agent_input.request_id, calls)
         if answer is None:
             return
         await records.save_request(user, question, answer)
         await records.save_answer(user, conversation_id, answer, trace)
-        if key and records.can_cache(answer, tools_used):
+        if key and records.can_cache(answer, toolbox.used):
             await records.store_in_cache(user, key, answer)
 
     try:

@@ -315,8 +315,7 @@ async def run_agent(
     router: LlmRouter,
     request: AgentInput,
     before_call: Callable[[], Awaitable[None]] | None = None,
-    on_done: Callable[[AgentAnswer | None, list[LlmCall], list[str]], Awaitable[None]]
-    | None = None,
+    on_done: Callable[[AgentAnswer | None, list[LlmCall], Toolbox], Awaitable[None]] | None = None,
     on_step: Callable[[Event], None] | None = None,
 ) -> AsyncIterator[Event]:
     """Runs the agent and yields its events, ending with a `result`.
@@ -341,7 +340,7 @@ async def run_agent(
         finally:
             if on_done:
                 try:
-                    await on_done(answer, run.session.calls, run.toolbox.used)
+                    await on_done(answer, run.session.calls, run.toolbox)
                 except Exception as error:
                     log.exception("could not record request %s", request.request_id)
                     await queue.put(error)
