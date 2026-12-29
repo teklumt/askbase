@@ -47,18 +47,24 @@ export function LoginForm({ demoEmail, demoPassword, allowSignup }: Props) {
 
   const signup = mode === "signup";
   return (
-    <section aria-label={signup ? "Create an organization" : "Sign in"}>
+    <section
+      aria-label={signup ? "Create an organization" : "Sign in"}
+      className="w-full rounded-2xl bg-ground p-5 text-ink sm:p-7 lg:p-0"
+    >
+      <h2 className="wide text-2xl">Try the demo company</h2>
+      <p className="mt-2 text-muted">
+        You&apos;ll be a member of Trailhead Supply, an outdoor shop that doesn&apos;t exist. All of
+        its data is made up. Questions are saved, so leave out personal details.
+      </p>
       <button
-        className="button w-full py-3 text-lg"
+        className="button mt-5 min-h-14 w-full text-lg"
         disabled={busy}
         onClick={() => void run(() => enter(demoEmail, demoPassword))}
       >
         Open the demo
       </button>
-      <p className="mt-3 text-muted">
-        No account needed. You&apos;ll be a member of Trailhead Supply, an outdoor shop that
-        doesn&apos;t exist. All of its data is made up. Questions are saved, so leave out personal
-        details.
+      <p role="alert" className="mt-3 font-semibold text-bad empty:hidden">
+        {error}
       </p>
 
       <form onSubmit={submit} className="mt-8 space-y-4 border-t border-line pt-7">
@@ -81,11 +87,8 @@ export function LoginForm({ demoEmail, demoPassword, allowSignup }: Props) {
           {signup ? "Create organization" : "Sign in"}
         </button>
       </form>
-      <p role="alert" className="mt-3 min-h-6 font-semibold text-bad">
-        {error}
-      </p>
       {allowSignup && (
-        <button className="link" onClick={() => setMode(signup ? "signin" : "signup")}>
+        <button className="link mt-5" onClick={() => setMode(signup ? "signin" : "signup")}>
           {signup ? "Sign in instead" : "Create an organization"}
         </button>
       )}
