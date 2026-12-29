@@ -4,6 +4,7 @@ import pytest
 
 from askbase import seed
 from askbase.auth import issue_token
+from askbase.config import get_settings
 from askbase.db import tenant_tx
 from askbase.guardrails import has_injection, redact
 
@@ -78,7 +79,6 @@ async def test_other_people_cannot_open_the_conversation_or_action(client, heade
 
 
 async def test_budget_and_rate_limits(client, acme, monkeypatch):
-    from askbase.config import get_settings
 
     async with tenant_tx(acme.identity) as conn:
         await conn.execute(
@@ -96,7 +96,6 @@ async def test_budget_and_rate_limits(client, acme, monkeypatch):
 
 
 async def test_global_spending_cap(client, globex, monkeypatch):
-    from askbase.config import get_settings
 
     monkeypatch.setattr(get_settings(), "global_monthly_usd_cap", 0)
     reply = await client.post("/chat", json={"question": "hi"}, headers=globex.headers)
@@ -159,7 +158,6 @@ def test_injection_patterns(text, bad):
 
 
 def test_seed_documents_have_one_injection(shop):
-    from askbase.config import get_settings
 
     flagged = [
         path.name
@@ -167,3 +165,16 @@ def test_seed_documents_have_one_injection(shop):
         if has_injection(path.read_text())
     ]
     assert flagged == ["community-tips.md"]
+
+
+async def test_visitors_of_the_shared_demo_dont_see_each_other(client, headers, monkeypatch):
+    await ask(client, headers, "Do gift cards run out?")
+    listed = (await client.get("/conversations", headers=headers)).json()
+    assert listed
+    email = next(
+        member["email"]
+        for member in (await client.get("/members", headers=headers)).json()
+        if member["role"] == "owner"
+    )
+    monkeypatch.setattr(get_settings(), "demo_member_email", email)
+    assert (await client.get("/conversations", headers=headers)).json() == []

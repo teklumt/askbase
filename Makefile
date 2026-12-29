@@ -1,4 +1,4 @@
-.PHONY: setup models up down migrate seed seed-local data api worker web test test-web lint eval eval-retrieval
+.PHONY: setup models up down migrate seed seed-local data api worker web test test-web lint eval eval-retrieval screenshots
 
 API := cd apps/api && uv run
 
@@ -55,3 +55,6 @@ eval:             ## full eval: retrieval ablation plus LLM-judged answers (need
 
 eval-retrieval:   ## retrieval metrics only, no API key needed
 	$(API) python ../../evals/run.py
+
+screenshots:      ## retake the pictures in docs/ from the running stack (needs ffmpeg)
+	cd apps/web && node scripts/capture.mjs

@@ -57,7 +57,8 @@ export function LoginForm({ demoEmail, demoPassword, allowSignup }: Props) {
       </button>
       <p className="mt-3 text-muted">
         No account needed. You&apos;ll be a member of Trailhead Supply, an outdoor shop that
-        doesn&apos;t exist. All of its data is made up.
+        doesn&apos;t exist. All of its data is made up. Questions are saved, so leave out personal
+        details.
       </p>
 
       <form onSubmit={submit} className="mt-8 space-y-4 border-t border-line pt-7">

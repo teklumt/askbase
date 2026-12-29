@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     # Runs the ingestion worker inside the API process, for hosts with a single small service.
     embedded_worker: bool = False
 
+    demo_member_email: str = "demo@trailhead.example"
     demo_member_password: str = "trailhead-demo"  # noqa: S105 - public demo login
     demo_owner_password: str = "trailhead-owner"  # noqa: S105 - local default
     seed_dir: Path = REPO_ROOT / "data" / "seed"

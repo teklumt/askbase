@@ -14,7 +14,6 @@ from askbase.db import Identity, fetch_one, raw_tx, tenant_tx
 from askbase.ingestion.service import process, register
 
 OWNER = "owner@trailhead.example"
-MEMBER = "demo@trailhead.example"
 
 
 async def trailhead() -> Identity:
@@ -37,11 +36,12 @@ async def trailhead() -> Identity:
 
 
 async def add_demo_member(owner: Identity) -> None:
+    settings = get_settings()
     try:
         async with tenant_tx(owner) as conn:
             await conn.execute(
                 "SELECT auth_add_member(%s, 'Demo visitor', %s, 'member')",
-                (MEMBER, await hash_password(get_settings().demo_member_password)),
+                (settings.demo_member_email, await hash_password(settings.demo_member_password)),
             )
     except errors.UniqueViolation:
         pass

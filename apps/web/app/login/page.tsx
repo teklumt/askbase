@@ -39,7 +39,7 @@ export default async function LoginPage() {
         </figure>
       </section>
       <LoginForm
-        demoEmail={process.env.DEMO_EMAIL ?? "demo@trailhead.example"}
+        demoEmail={process.env.DEMO_MEMBER_EMAIL ?? "demo@trailhead.example"}
         demoPassword={process.env.DEMO_MEMBER_PASSWORD ?? "trailhead-demo"}
         allowSignup={process.env.ALLOW_SIGNUP !== "false"}
       />

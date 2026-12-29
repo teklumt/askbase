@@ -14,6 +14,7 @@ from askbase.agent.loop import AgentInput, run_agent
 from askbase.agent.schema import AgentAnswer
 from askbase.agent.tools import Toolbox
 from askbase.auth import User
+from askbase.config import get_settings
 from askbase.db import Identity, fetch_all, fetch_one, tenant_tx
 from askbase.limits import LimitReached, check_budget, check_rate
 from askbase.llm.base import ProviderError
@@ -120,12 +121,14 @@ async def _events(
 
 @router.get("/conversations")
 async def list_conversations(user: User) -> list[dict]:
+    # Everyone who opens the public demo is the same user, so for them there is no list.
+    # Otherwise each visitor could read what the others asked.
     async with tenant_tx(user) as conn:
         return await fetch_all(
             conn,
-            "SELECT id, title, updated_at FROM conversations WHERE user_id = %s "
-            "ORDER BY updated_at DESC LIMIT 30",
-            (user.user_id,),
+            "SELECT c.id, c.title, c.updated_at FROM conversations c "
+            "JOIN users u ON u.id = c.user_id WHERE c.user_id = %s AND u.email <> %s ORDER BY c.updated_at DESC LIMIT 30",
+            (user.user_id, get_settings().demo_member_email),
         )
 
 
