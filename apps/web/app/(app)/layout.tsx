@@ -1,14 +1,20 @@
 import { redirect } from "next/navigation";
-import { Nav } from "@/components/nav";
+import { Suspense } from "react";
+import { Shell } from "@/components/shell";
 import { getSession } from "@/lib/auth";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
   if (!session) redirect("/login");
   return (
-    <div className="flex min-h-dvh flex-col">
-      <Nav organization={session.organization} isOwner={session.role === "owner"} />
-      {children}
-    </div>
+    <Suspense>
+      <Shell
+        organization={session.organization}
+        name={session.user?.name ?? ""}
+        isOwner={session.role === "owner"}
+      >
+        {children}
+      </Shell>
+    </Suspense>
   );
 }
