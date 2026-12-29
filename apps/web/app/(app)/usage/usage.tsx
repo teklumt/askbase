@@ -1,6 +1,5 @@
 "use client";
 
-import { Coins, HelpCircle, type LucideIcon, MessageSquareText, Timer } from "lucide-react";
 import { useEffect, useState } from "react";
 import { api, message } from "@/lib/api";
 import { count, ms, tokens, usd } from "@/lib/format";
@@ -46,8 +45,11 @@ const PURPOSE: Record<string, string> = {
   rerank: "Rank passages",
 };
 
+/** The p95: how long all but the slowest 5% of answers took. */
+const under = (time: number) => `95% under ${ms(time)}`;
+
 export function Usage() {
-  const [days, setDays] = useState(30);
+  const [days, setDays] = useState(7);
   const [data, setData] = useState<UsageData | null>(null);
   const [error, setError] = useState("");
 
@@ -62,16 +64,16 @@ export function Usage() {
   }, [days]);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 lg:py-11">
+    <main className="mx-auto w-full max-w-7xl px-5 py-8 sm:px-8 lg:py-11">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1>Usage</h1>
-        <div role="group" aria-label="Period" className="flex rounded-xl bg-line/60 p-1">
+        <div role="group" aria-label="Period" className="flex rounded-full bg-line/70 p-1">
           {[7, 30, 90].map((option) => (
             <button
               key={option}
               aria-pressed={days === option}
               onClick={() => setDays(option)}
-              className="min-h-10 rounded-lg px-3.5 font-semibold text-muted transition-colors hover:text-ink aria-pressed:bg-paper aria-pressed:text-ink aria-pressed:shadow-sheet"
+              className="min-h-10 rounded-full px-4 font-semibold text-muted transition-colors hover:text-ink aria-pressed:bg-chosen aria-pressed:text-ink aria-pressed:shadow-sheet"
             >
               {option} days
             </button>
@@ -91,84 +93,90 @@ function Report({ data }: { data: UsageData }) {
   if (totals.questions === 0) {
     return <p className="mt-6 text-lg">No questions in this period yet. Ask one to see data.</p>;
   }
-  const used = Math.min(100, (budget.used / Math.max(1, budget.total)) * 100);
-  const stats: [LucideIcon, string, string, string][] = [
-    [
-      MessageSquareText,
-      "Questions",
-      count(totals.questions),
-      `${count(totals.cached)} reused from cache`,
-    ],
-    [Coins, "Total cost", usd(totals.cost_usd), `${usd(totals.cost_per_answer)} per new answer`],
-    [
-      Timer,
-      "Typical wait",
-      totals.p50_ms === null ? "No data" : ms(totals.p50_ms),
-      totals.p95_ms === null ? "" : `95% are faster than ${ms(totals.p95_ms)}`,
-    ],
-    [
-      HelpCircle,
-      "Didn't know",
-      `${Math.round((totals.unknown / totals.questions) * 100)}%`,
-      `${count(totals.unknown)} of ${count(totals.questions)} questions`,
-    ],
-  ];
   const mostAsked = Math.max(1, ...(data.top_questions ?? []).map((row) => row.times));
   return (
     <>
-      <dl className="sheet mt-7 grid grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-line">
-        {stats.map(([Icon, label, value, note]) => (
-          <div key={label} className="p-5 sm:p-6">
-            <dt className="flex items-center gap-2 font-semibold text-muted">
-              <Icon size={18} className="text-action" aria-hidden />
-              {label}
-            </dt>
-            <dd className="wide mt-2.5 text-3xl sm:text-4xl">{value}</dd>
-            <dd className="mt-1.5 text-muted">{note}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem]">
-        <QuestionsChart days={data.daily} />
-        <section className="on-lamp flex flex-col rounded-[3px] bg-lamp p-6 text-lamp-ink">
-          <h2>Token budget this month</h2>
-          <p className="wide mt-auto pt-8 text-5xl">{used < 1 && used > 0 ? "<1" : Math.round(used)}%</p>
-          <div
-            role="meter"
-            aria-label="Tokens used this month"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(used)}
-            className="mt-4 h-3 overflow-hidden rounded-sm bg-lamp-raised"
-          >
-            <div className="h-full bg-marker" style={{ width: `${used}%` }} />
-          </div>
-          <p className="mt-3 text-lamp-muted">
-            {tokens(budget.used)} of {tokens(budget.total)} tokens used. Questions stop when it runs
-            out.
-          </p>
-        </section>
+      <div className="mt-7 grid gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-5">
+        <QuestionsChart days={data.daily} total={totals.questions} cached={totals.cached} />
+        <Budget {...budget} />
       </div>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-3">
-        <DailyBars title="Cost per day" days={data.daily} value={(d) => d.cost_usd} format={usd} />
+      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:gap-5 xl:grid-cols-4">
         <DailyBars
-          title="Tokens per day"
+          pen="pen-sky"
+          title="Cost"
+          total={usd(totals.cost_usd)}
+          note={`${usd(totals.cost_per_answer)} per new answer`}
+          days={data.daily}
+          value={(d) => d.cost_usd}
+          format={usd}
+        />
+        <DailyBars
+          pen="pen-peach"
+          title="Answer time"
+          total={totals.p50_ms === null ? "No data" : ms(totals.p50_ms)}
+          note={totals.p95_ms === null ? "" : under(totals.p95_ms)}
+          days={data.daily}
+          value={(d) => d.p95_ms}
+          format={under}
+        />
+        <DailyBars
+          pen="pen-lilac"
+          title="Tokens"
+          total={tokens(data.daily.reduce((sum, d) => sum + d.tokens, 0))}
+          note="read and written"
           days={data.daily}
           value={(d) => d.tokens}
           format={tokens}
         />
         <DailyBars
-          title="p95 answer time"
+          pen="pen-pink"
+          title="Didn't know"
+          total={`${Math.round((totals.unknown / totals.questions) * 100)}%`}
+          note={`${count(totals.unknown)} of ${count(totals.questions)} questions`}
           days={data.daily}
-          value={(d) => d.p95_ms}
-          format={ms}
+          value={(d) => d.unknown}
+          format={count}
         />
       </div>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-2">
-        <section>
+      <div className="mt-4 grid items-start gap-4 lg:mt-5 lg:grid-cols-2 lg:gap-5">
+        <section className="sheet p-5 sm:p-7">
+          <h2>Top questions</h2>
+          {data.top_questions ? (
+            <ol className="mt-4 space-y-2">
+              {data.top_questions.map((row) => (
+                <li key={row.question} className="relative overflow-hidden rounded-2xl bg-raised">
+                  <div
+                    aria-hidden
+                    className="grow-x absolute inset-y-0 left-0 rounded-2xl bg-soft"
+                    style={{ width: `${(row.times / mostAsked) * 100}%` }}
+                  />
+                  <div className="relative flex items-center gap-3 px-4 py-2.5">
+                    <span className="min-w-0 flex-1 font-semibold leading-snug">
+                      {row.question}
+                    </span>
+                    {row.unknown && (
+                      <span
+                        title="A document about this would help"
+                        className="shrink-0 rounded-full bg-(--pink) px-2.5 py-0.5 text-sm font-semibold text-(--pen-ink)"
+                      >
+                        Not answered
+                      </span>
+                    )}
+                    <span className="wide text-lg">{count(row.times)}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <p className="mt-3 max-w-prose text-muted">
+              Only owners can read what people asked. Everything else on this page is the same for
+              members.
+            </p>
+          )}
+        </section>
+        <section className="sheet min-w-0 p-5 sm:p-7">
           <h2>Where the money goes</h2>
           <div className="overflow-x-auto">
             <table className="table mt-2 w-full">
@@ -180,7 +188,7 @@ function Report({ data }: { data: UsageData }) {
                   <th>Cost</th>
                 </tr>
               </thead>
-              <tbody className="">
+              <tbody>
                 {data.models.map((row) => (
                   <tr key={row.model + row.purpose}>
                     <td>
@@ -196,47 +204,55 @@ function Report({ data }: { data: UsageData }) {
                         </span>
                       )}
                     </td>
-                    <td>{usd(row.cost_usd)}</td>
+                    <td className="font-semibold">{usd(row.cost_usd)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         </section>
-        <section>
-          <h2>Top questions</h2>
-          {data.top_questions ? (
-            <ol className="mt-4 space-y-4">
-              {data.top_questions.map((row) => (
-                <li key={row.question}>
-                  <div className="flex justify-between gap-5">
-                    <span className="font-semibold">{row.question}</span>
-                    <span className=" text-muted">{count(row.times)}</span>
-                  </div>
-                  <div
-                    aria-hidden
-                    className="mt-1.5 h-2 rounded-r-sm"
-                    style={{
-                      width: `${(row.times / mostAsked) * 100}%`,
-                      background: row.unknown ? "var(--series-3)" : "var(--series-1)",
-                    }}
-                  />
-                  {row.unknown && (
-                    <p className="mt-1 text-sm text-muted">
-                      Not answered. A document about this would help.
-                    </p>
-                  )}
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="mt-3 max-w-prose text-muted">
-              Only owners can read what people asked. Everything else on this page is the same for
-              members.
-            </p>
-          )}
-        </section>
       </div>
     </>
+  );
+}
+
+/** How much of the month's tokens are gone, as a ring that fills up. */
+function Budget({ total, used }: { total: number; used: number }) {
+  const percent = Math.min(100, (used / Math.max(1, total)) * 100);
+  return (
+    <section className="flex min-h-80 flex-col items-center rounded-3xl bg-lamp p-6 text-center text-lamp-ink">
+      <h2>Token budget this month</h2>
+      <div
+        role="meter"
+        aria-label="Tokens used this month"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(percent)}
+        className="relative my-auto size-52"
+      >
+        <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="var(--lamp-raised)" strokeWidth="16" />
+          {percent > 0 && (
+            <circle
+              cx="60"
+              cy="60"
+              r="50"
+              fill="none"
+              stroke="var(--pink)"
+              strokeWidth="16"
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray={`${percent} 100`}
+            />
+          )}
+        </svg>
+        <span className="wide absolute inset-0 flex items-center justify-center text-5xl">
+          {percent > 0 && percent < 1 ? "<1" : Math.round(percent)}%
+        </span>
+      </div>
+      <p className="mt-5 text-lamp-muted">
+        {tokens(used)} of {tokens(total)} tokens used. Questions stop when it runs out.
+      </p>
+    </section>
   );
 }

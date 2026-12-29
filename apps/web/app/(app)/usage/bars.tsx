@@ -5,38 +5,35 @@ import { useState } from "react";
 import { count, day as formatDay } from "@/lib/format";
 import type { Day } from "./usage";
 
-function Frame(props: {
-  title: string;
-  asTable: boolean;
-  onToggle: () => void;
-  children: React.ReactNode;
-}) {
+function Toggle(props: { title: string; asTable: boolean; onToggle: () => void }) {
   const Icon = props.asTable ? ChartColumn : Table2;
   const label = props.asTable ? "Show chart" : "Show table";
   return (
-    <section className="sheet flex min-w-0 flex-col p-5 sm:p-6">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg">{props.title}</h2>
-        <button
-          className="icon-button -my-2 -mr-2"
-          aria-label={`${label}: ${props.title}`}
-          title={label}
-          onClick={props.onToggle}
-        >
-          <Icon size={18} aria-hidden />
-        </button>
-      </div>
-      {props.children}
-    </section>
+    <button
+      className="icon-button -my-2 -mr-2"
+      aria-label={`${label}: ${props.title}`}
+      title={label}
+      onClick={props.onToggle}
+    >
+      <Icon size={18} aria-hidden />
+    </button>
   );
 }
 
-const ends = (days: Day[]) => (
-  <div className="mt-2 flex justify-between text-sm text-muted">
-    <span>{formatDay(days[0]!.day)}</span>
-    <span>{formatDay(days.at(-1)!.day)}</span>
-  </div>
-);
+/** Every day of a week gets a label. A longer period only shows where it starts and ends. */
+function DayLabels({ days, all = false }: { days: Day[]; all?: boolean }) {
+  const everyDay = all && days.length <= 7;
+  const shown = everyDay ? days : [days[0]!, days.at(-1)!];
+  return (
+    <div className={`mt-2 flex text-sm opacity-75 ${everyDay ? "" : "justify-between"}`}>
+      {shown.map((item) => (
+        <span key={item.day} className={everyDay ? "flex-1 whitespace-nowrap text-center max-sm:text-xs max-sm:even:invisible" : ""}>
+          {formatDay(item.day)}
+        </span>
+      ))}
+    </div>
+  );
+}
 
 /** A round number at or above the highest day, so the grid lines are easy to read. */
 function ceiling(highest: number): number {
@@ -45,20 +42,29 @@ function ceiling(highest: number): number {
 }
 
 /** Questions per day, split into answered and not. */
-export function QuestionsChart({ days }: { days: Day[] }) {
+export function QuestionsChart(props: { days: Day[]; total: number; cached: number }) {
+  const { days, total, cached } = props;
   const [active, setActive] = useState<number | null>(null);
   const [asTable, setAsTable] = useState(false);
   const top = ceiling(Math.max(...days.map((day) => day.questions)));
   const shown = active === null ? null : days[active]!;
   return (
-    <Frame title="Questions per day" asTable={asTable} onToggle={() => setAsTable(!asTable)}>
-      <ul className="mt-1 flex flex-wrap gap-x-5 text-sm text-muted">
+    <section className="sheet flex min-w-0 flex-col p-5 sm:p-7">
+      <div className="flex items-center justify-between gap-3">
+        <h2>Questions</h2>
+        <Toggle title="Questions per day" asTable={asTable} onToggle={() => setAsTable(!asTable)} />
+      </div>
+      <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
+        <span className="wide text-6xl">{count(total)}</span>
+        <span className="text-muted">{count(cached)} reused from cache</span>
+      </p>
+      <ul className="mt-3 flex flex-wrap gap-x-5 text-sm text-muted">
         <li className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm bg-series-1" />
+          <span className="size-3 rounded-full bg-series-1" />
           Answered
         </li>
         <li className="flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm bg-series-3" />
+          <span className="size-3 rounded-full bg-series-3" />
           Didn&apos;t know
         </li>
         <li className="ml-auto text-ink" aria-live="polite">
@@ -76,7 +82,7 @@ export function QuestionsChart({ days }: { days: Day[] }) {
                 <th>Didn&apos;t know</th>
               </tr>
             </thead>
-            <tbody className="">
+            <tbody>
               {days.map((day) => (
                 <tr key={day.day}>
                   <td>{formatDay(day.day)}</td>
@@ -107,39 +113,47 @@ export function QuestionsChart({ days }: { days: Day[] }) {
                 key={day.day}
                 onPointerEnter={() => setActive(index)}
                 onPointerDown={() => setActive(index)}
-                className={`relative flex flex-1 flex-col items-center justify-end gap-0.5 px-px ${active === index ? "bg-soft" : ""}`}
+                className={`relative flex flex-1 flex-col items-center justify-end gap-0.5 px-px ${active === index ? "rounded-t-xl bg-soft" : ""}`}
               >
+                {day.questions === 0 && (
+                  <div className="h-1.5 w-full max-w-12 rounded-full bg-line" />
+                )}
                 {day.unknown > 0 && (
                   <div
-                    className="w-full max-w-7 rounded-t bg-series-3"
+                    className="grow-y w-full max-w-12 rounded-lg bg-series-3"
                     style={{ height: `${(day.unknown / top) * 100}%` }}
                   />
                 )}
                 {day.questions > day.unknown && (
                   <div
-                    className={`w-full max-w-7 bg-series-1 ${day.unknown ? "" : "rounded-t"}`}
+                    className="grow-y w-full max-w-12 rounded-lg bg-series-1"
                     style={{ height: `${((day.questions - day.unknown) / top) * 100}%` }}
                   />
                 )}
               </div>
             ))}
           </div>
-          <div className="col-start-2">{ends(days)}</div>
+          <div className="col-start-2">
+            <DayLabels days={days} all />
+          </div>
         </div>
       )}
-    </Frame>
+    </section>
   );
 }
 
 type Props = {
+  pen: string;
   title: string;
+  total: string;
+  note: string;
   days: Day[];
   value: (day: Day) => number | null;
   format: (value: number) => string;
 };
 
-/** One measure per chart, each on its own scale, with the same days underneath. */
-export function DailyBars({ title, days, value, format }: Props) {
+/** One number and its days on a colored tile. Each tile has its own scale. */
+export function DailyBars({ pen, title, total, note, days, value, format }: Props) {
   const [active, setActive] = useState<number | null>(null);
   const [asTable, setAsTable] = useState(false);
   const top = Math.max(...days.map((day) => value(day) ?? 0));
@@ -150,51 +164,57 @@ export function DailyBars({ title, days, value, format }: Props) {
   };
 
   return (
-    <Frame title={title} asTable={asTable} onToggle={() => setAsTable(!asTable)}>
+    <section className={`tile ${pen} flex min-w-0 flex-col p-5 sm:p-6`}>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-lg">{title}</h2>
+        <Toggle title={title} asTable={asTable} onToggle={() => setAsTable(!asTable)} />
+      </div>
+      <p className="wide mt-1 text-5xl">{total}</p>
+      <p className="mt-1.5 min-h-6 text-[0.95rem]" aria-live="polite">
+        {shown ? `${formatDay(shown.day)}: ${read(shown)}` : note}
+      </p>
       {asTable ? (
-        <div className="mt-3 h-40 overflow-y-auto">
-          <table className="table w-full text-sm">
-            <tbody className="">
+        <div className="mt-4 h-28 overflow-y-auto">
+          <table className="w-full text-sm">
+            <tbody>
               {days.map((day) => (
                 <tr key={day.day}>
-                  <td>{formatDay(day.day)}</td>
-                  <td className="text-right">{read(day)}</td>
+                  <td className="py-1">{formatDay(day.day)}</td>
+                  <td className="py-1 text-right font-semibold">{read(day)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       ) : (
-        <>
-          <p className="mt-0.5 text-sm text-muted" aria-live="polite">
-            {shown ? `${formatDay(shown.day)}: ${read(shown)}` : `Highest: ${format(top)}`}
-          </p>
+        <div className="mt-4">
           <div
-            className="mt-4 flex h-24 border-b border-field"
+            className="flex h-20"
             onPointerLeave={() => setActive(null)}
             role="img"
-            aria-label={`${title}, ${days.length} days, highest ${format(top)}`}
+            aria-label={`${title} per day, ${days.length} days, highest ${format(top)}`}
           >
             {days.map((day, index) => {
               const amount = value(day) ?? 0;
               return (
                 <div
                   key={day.day}
-                  className={`flex flex-1 items-end justify-center px-px ${active === index ? "bg-soft" : ""}`}
+                  className={`flex flex-1 items-end justify-center px-px ${active === index ? "rounded-lg bg-white/45" : ""}`}
                   onPointerEnter={() => setActive(index)}
                   onPointerDown={() => setActive(index)}
                 >
+                  {/* A day with nothing keeps a faint stub, so the row of days stays visible. */}
                   <div
-                    className="w-full max-w-6 rounded-t bg-series-1"
-                    style={{ height: amount && top ? `max(2px, ${(amount / top) * 100}%)` : 0 }}
+                    className={`grow-y w-full max-w-9 rounded-md bg-(--pen-deep) ${amount ? "" : "opacity-20"}`}
+                    style={{ height: amount && top ? `max(6px, ${(amount / top) * 100}%)` : 6 }}
                   />
                 </div>
               );
             })}
           </div>
-          {ends(days)}
-        </>
+          <DayLabels days={days} />
+        </div>
       )}
-    </Frame>
+    </section>
   );
 }
