@@ -127,7 +127,8 @@ async def list_conversations(user: User) -> list[dict]:
         return await fetch_all(
             conn,
             "SELECT c.id, c.title, c.updated_at FROM conversations c "
-            "JOIN users u ON u.id = c.user_id WHERE c.user_id = %s AND u.email <> %s ORDER BY c.updated_at DESC LIMIT 30",
+            "JOIN users u ON u.id = c.user_id WHERE c.user_id = %s AND u.email <> %s "
+            "ORDER BY c.updated_at DESC LIMIT 30",
             (user.user_id, get_settings().demo_member_email),
         )
 

@@ -10,10 +10,10 @@ Written by `evals/run.py`. Don't edit it by hand.
 
 | Setup | hit@5 | recall@5 | MRR | Median time |
 | --- | --- | --- | --- | --- |
-| Vector only | 88.0% | 88.0% | 0.841 | 11 ms |
-| Keyword only (BM25) | 82.0% | 82.0% | 0.715 | 4 ms |
-| Hybrid | 88.0% | 88.0% | 0.815 | 13 ms |
-| Hybrid + rerank | 90.0% | 90.0% | 0.886 | 99 ms |
+| Vector only | 88.0% | 88.0% | 0.841 | 10 ms |
+| Keyword only (BM25) | 82.0% | 82.0% | 0.715 | 3 ms |
+| Hybrid | 88.0% | 88.0% | 0.815 | 14 ms |
+| Hybrid + rerank | 90.0% | 90.0% | 0.886 | 98 ms |
 
 50 questions that need a document, searched over 127 sections, on 2026-12-29.
 
