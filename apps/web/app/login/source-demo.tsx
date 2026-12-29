@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Connector } from "@/components/connector";
 import { Passage } from "@/components/passage";
 
@@ -37,6 +37,18 @@ const QUESTIONS = [
 /** Shows what the product does before anyone signs in: pick a question, see the line. */
 export function SourceDemo() {
   const [picked, setPicked] = useState(0);
+  const sheet = useRef<HTMLElement>(null);
+  const touched = useRef(false);
+
+  // On a short screen the marked line can be below the edge, so bring it into view.
+  useEffect(() => {
+    if (!touched.current) return;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    sheet.current
+      ?.querySelector("mark")
+      ?.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+  }, [picked]);
+
   return (
     <section
       aria-label="Try it on a real document"
@@ -48,7 +60,10 @@ export function SourceDemo() {
             <button
               aria-pressed={picked === index}
               data-picked={picked === index || undefined}
-              onClick={() => setPicked(index)}
+              onClick={() => {
+                touched.current = true;
+                setPicked(index);
+              }}
               className="w-full rounded-3xl bg-lamp-raised px-5 py-3.5 text-left font-semibold leading-snug text-lamp-ink transition-colors hover:bg-white/50 aria-pressed:bg-action aria-pressed:text-on-action"
             >
               {question.ask}
@@ -56,7 +71,7 @@ export function SourceDemo() {
           </li>
         ))}
       </ul>
-      <article id="demo-sheet" className="sheet px-6 py-7 text-ink sm:px-9 sm:py-8">
+      <article ref={sheet} id="demo-sheet" className="sheet px-6 py-7 text-ink sm:px-9 sm:py-8">
         <h2>Returns Policy</h2>
         {SECTIONS.map((section) => (
           <section key={section.heading} className="mt-5 font-source leading-relaxed">
