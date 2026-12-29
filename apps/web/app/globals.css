@@ -1,38 +1,38 @@
 @import "tailwindcss";
 
 /*
- * A set of highlighter pens on a cobalt desk.
- * Cobalt carries the app and its actions. The four pen colors fill tiles, the same in both
+ * A set of highlighter pens on a plum desk.
+ * Plum carries the app and its actions. The four pen colors fill tiles, the same in both
  * themes. Yellow has one job: it marks words that were quoted from a source, and the line
  * that connects them to the answer.
  */
 :root {
   color-scheme: light;
-  --ground: #eff1ff;
-  --raised: #f7f8ff;
+  --ground: #fbf1f8;
+  --raised: #fdf8fc;
   --paper: #ffffff;
-  --ink: #15163a;
-  --muted: #565a82;
-  --line: #dde0f6;
+  --ink: #2b0f29;
+  --muted: #73566f;
+  --line: #f0dcec;
   --chosen: #ffffff;
-  --field: #8b8fb8;
-  --lamp: #2d2fe0;
-  --lamp-raised: #4a4df2;
+  --field: #a987a3;
+  --lamp: #6d1766;
+  --lamp-raised: #8c2f84;
   --lamp-ink: #ffffff;
-  --lamp-muted: #d5d8ff;
-  --action: #2d2fe0;
-  --action-strong: #1d1fb8;
+  --lamp-muted: #f3cfee;
+  --action: #8a1c7f;
+  --action-strong: #661160;
   --on-action: #ffffff;
-  --soft: #e0e3ff;
+  --soft: #f8dcf2;
   --marker: #ffe14d;
   --good: #0b7a55;
   --bad: #c0232c;
   --bad-soft: #ffe0e0;
   --wait-soft: #fff0bf;
-  --series-1: #3d46f0;
+  --series-1: #9c2289;
   --series-2: #0a93b8;
   --series-3: #e8590c;
-  --sheet-shadow: 0 1px 2px rgb(29 31 120 / 0.06), 0 18px 40px -20px rgb(29 31 120 / 0.3);
+  --sheet-shadow: 0 1px 2px rgb(96 20 88 / 0.06), 0 18px 40px -20px rgb(96 20 88 / 0.3);
 
   --sky: #a6dbff;
   --sky-deep: #0a5a9c;
@@ -42,32 +42,32 @@
   --lilac-deep: #5230c4;
   --pink: #ffb5d3;
   --pink-deep: #a8175b;
-  --pen-ink: #15163a;
+  --pen-ink: #2b0f29;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ground: #101128;
-  --raised: #23254c;
-  --paper: #1b1c3d;
-  --ink: #eef0ff;
-  --muted: #adb1da;
-  --line: #31345f;
-  --chosen: #4a4e9c;
-  --field: #767bad;
-  --lamp: #2325a8;
-  --lamp-raised: #3b3ed0;
-  --action: #a3a9ff;
-  --action-strong: #c1c5ff;
-  --on-action: #12133a;
-  --soft: #2f3270;
+  --ground: #1a0c19;
+  --raised: #38203a;
+  --paper: #2b1429;
+  --ink: #fdeefa;
+  --muted: #d0adc9;
+  --line: #4b2b48;
+  --chosen: #7b3a74;
+  --field: #98708f;
+  --lamp: #571152;
+  --lamp-raised: #7a2873;
+  --action: #f29be4;
+  --action-strong: #f8bdee;
+  --on-action: #360d32;
+  --soft: #55234f;
   --good: #5fd6a6;
   --bad: #ff9a96;
   --bad-soft: #51232e;
   --wait-soft: #46391a;
-  --series-1: #7079ff;
-  --series-2: #1f9dbd;
-  --series-3: #e0691e;
+  --series-1: #b944a6;
+  --series-2: #2fabcc;
+  --series-3: #d9601a;
   --sheet-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -18px rgb(0 0 0 / 0.6);
 }
 
@@ -189,7 +189,7 @@
   .tile .field,
   .tile .button-quiet {
     color: var(--pen-ink);
-    @apply border-transparent bg-white placeholder:text-[#565a82];
+    @apply border-transparent bg-white placeholder:text-[#73566f];
   }
   .tile .icon-button {
     color: inherit;
@@ -224,7 +224,7 @@
   }
 
   mark {
-    color: #15163a;
+    color: #2b0f29;
     background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 60% / 100% 90%;
     padding: 0.05em 0.18em;
     border-radius: 0.3em;

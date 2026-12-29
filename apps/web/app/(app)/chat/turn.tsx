@@ -64,7 +64,7 @@ export function TurnView({ turn, selected, onSelect, onAsk }: Props) {
                       onClick={() => onSelect(citation)}
                       className="group flex w-full items-start gap-3.5 rounded-3xl border-2 border-transparent bg-paper p-4 text-left transition-colors hover:border-action aria-pressed:border-action"
                     >
-                      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-soft font-bold group-aria-pressed:bg-marker group-aria-pressed:text-[#15163a]">
+                      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-soft font-bold group-aria-pressed:bg-marker group-aria-pressed:text-[#2b0f29]">
                         {citation.number}
                       </span>
                       <span className="min-w-0">

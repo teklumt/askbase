@@ -29,7 +29,7 @@ const LINKS: [string, string, LucideIcon][] = [
   ["/usage", "Usage", ChartColumn],
 ];
 
-/** A cobalt sidebar on a wide screen. On a phone, a top bar and tabs at the bottom. */
+/** A plum sidebar on a wide screen. On a phone, a top bar and tabs at the bottom. */
 export function Shell({ organization, name, isOwner, children }: Props) {
   const path = usePathname();
   const open = useSearchParams().get("c");
@@ -56,7 +56,7 @@ export function Shell({ organization, name, isOwner, children }: Props) {
         <Logo className="px-2 pt-2" />
         <Link
           href="/chat"
-          className="mt-7 flex min-h-11 items-center gap-2.5 rounded-full bg-white px-4 font-semibold text-[#1d1fb8] transition-colors hover:bg-[#e0e3ff]"
+          className="mt-7 flex min-h-11 items-center gap-2.5 rounded-full bg-white px-4 font-semibold text-[#661160] transition-colors hover:bg-[#f8dcf2]"
         >
           <Plus size={18} aria-hidden />
           New question
