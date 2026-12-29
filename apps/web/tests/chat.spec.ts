@@ -62,13 +62,15 @@ test("an unknown answer leads to a ticket, but only after a yes", async ({ page 
   await expect(ticket.getByRole("button")).toHaveCount(0);
 });
 
-test("an owner adds a document and can ask about it", async ({ page }, info) => {
+test("an owner adds a document and can ask about it", async ({ page }) => {
+  // A word of its own, so tests that run at the same time don't touch each other's document.
+  const word = `zanzibar${Math.random().toString(36).replace(/[^a-z]/g, "")}`;
   await signInAsOwner(page);
   await page.getByRole("link", { name: "Documents" }).click();
-  const title = `Kayak notes ${info.project.name}`;
-  const text = `# ${title}\n\n## Paddles\nOur ${info.project.name} zanzibar paddle weighs 31 ounces.\n`;
+  const title = `Kayak notes ${word}`;
+  const text = `# ${title}\n\n## Paddles\nOur ${word} paddle weighs 31 ounces.\n`;
   await page.getByLabel(/Upload a PDF/).setInputFiles({
-    name: `kayak-${info.project.name}.md`,
+    name: `kayak-${word}.md`,
     mimeType: "text/markdown",
     buffer: Buffer.from(text),
   });
@@ -76,7 +78,7 @@ test("an owner adds a document and can ask about it", async ({ page }, info) => 
   await expect(row).toContainText("Ready", { timeout: 15_000 });
 
   await page.getByRole("link", { name: "Ask", exact: true }).click();
-  await ask(page, `How much does the ${info.project.name} zanzibar paddle weigh?`);
+  await ask(page, `How much does the ${word} paddle weigh?`);
   await expect(page.getByRole("article")).toContainText("31 ounces");
 
   await page.getByRole("link", { name: "Documents" }).click();
