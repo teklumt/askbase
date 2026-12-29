@@ -29,7 +29,7 @@ const LINKS: [string, string, LucideIcon][] = [
   ["/usage", "Usage", ChartColumn],
 ];
 
-/** A lamp-green sidebar on a wide screen. On a phone, a top bar and tabs at the bottom. */
+/** A cobalt sidebar on a wide screen. On a phone, a top bar and tabs at the bottom. */
 export function Shell({ organization, name, isOwner, children }: Props) {
   const path = usePathname();
   const open = useSearchParams().get("c");
@@ -37,10 +37,10 @@ export function Shell({ organization, name, isOwner, children }: Props) {
   const links = isOwner ? [...LINKS, ["/admin", "Admin", Settings2] as const] : LINKS;
   const leave = () => void signOut({ callbackUrl: "/login" });
   const lampButton =
-    "inline-flex size-11 items-center justify-center rounded-lg text-lamp-muted transition-colors hover:bg-lamp-raised hover:text-lamp-ink";
+    "inline-flex size-11 items-center justify-center rounded-full text-lamp-muted transition-colors hover:bg-lamp-raised hover:text-lamp-ink";
 
   return (
-    <div className="flex h-dvh flex-col lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)]">
+    <div className="flex h-dvh flex-col lg:grid lg:bg-lamp lg:grid-cols-[16.5rem_minmax(0,1fr)]">
       <header className="on-lamp flex items-center bg-lamp py-1.5 pl-4 pr-2 text-lamp-ink lg:hidden">
         <Logo className="mr-auto text-lg" />
         <Link href="/chat" aria-label="New question" className={lampButton}>
@@ -56,7 +56,7 @@ export function Shell({ organization, name, isOwner, children }: Props) {
         <Logo className="px-2 pt-2" />
         <Link
           href="/chat"
-          className="mt-7 flex min-h-11 items-center gap-2.5 rounded-lg bg-lamp-ink px-3 font-semibold text-[#0d3a2e] transition-colors hover:bg-white"
+          className="mt-7 flex min-h-11 items-center gap-2.5 rounded-full bg-white px-4 font-semibold text-[#1d1fb8] transition-colors hover:bg-[#e0e3ff]"
         >
           <Plus size={18} aria-hidden />
           New question
@@ -67,7 +67,7 @@ export function Shell({ organization, name, isOwner, children }: Props) {
               key={href}
               href={href}
               aria-current={path.startsWith(href) ? "page" : undefined}
-              className="flex min-h-11 items-center gap-3 rounded-lg px-3 font-semibold text-lamp-muted transition-colors hover:text-lamp-ink aria-[current=page]:bg-lamp-raised aria-[current=page]:text-lamp-ink"
+              className="flex min-h-11 items-center gap-3 rounded-full px-4 font-semibold text-lamp-muted transition-colors hover:text-lamp-ink aria-[current=page]:bg-lamp-raised aria-[current=page]:text-lamp-ink"
             >
               <Icon size={18} aria-hidden />
               {label}
@@ -77,14 +77,14 @@ export function Shell({ organization, name, isOwner, children }: Props) {
         <div className="-mx-1 mt-7 min-h-0 flex-1 overflow-y-auto px-1">
           {conversations.length > 0 && (
             <>
-              <h2 className="px-3 pb-1.5 text-sm font-semibold text-lamp-muted">Earlier</h2>
+              <h2 className="px-4 pb-1.5 font-sans text-sm font-semibold text-lamp-muted">Earlier</h2>
               <ul>
                 {conversations.map((item) => (
                   <li key={item.id}>
                     <Link
                       href={`/chat?c=${item.id}`}
                       aria-current={item.id === open ? "true" : undefined}
-                      className="block truncate rounded-lg px-3 py-2 text-[0.95rem] text-lamp-muted transition-colors hover:text-lamp-ink aria-[current]:bg-lamp-raised aria-[current]:text-lamp-ink"
+                      className="block truncate rounded-full px-4 py-2 text-[0.95rem] text-lamp-muted transition-colors hover:text-lamp-ink aria-[current]:bg-lamp-raised aria-[current]:text-lamp-ink"
                     >
                       {item.title}
                     </Link>
@@ -106,7 +106,7 @@ export function Shell({ organization, name, isOwner, children }: Props) {
         </div>
       </div>
 
-      <div id="content" className="min-h-0 flex-1 overflow-y-auto lg:h-dvh">
+      <div id="content" className="min-h-0 flex-1 overflow-y-auto bg-ground lg:my-3 lg:mr-3 lg:rounded-[2rem]">
         {children}
       </div>
 
@@ -119,9 +119,11 @@ export function Shell({ organization, name, isOwner, children }: Props) {
             key={href}
             href={href}
             aria-current={path.startsWith(href) ? "page" : undefined}
-            className="flex flex-1 flex-col items-center gap-0.5 py-2 text-sm font-semibold text-muted aria-[current=page]:text-action"
+            className="flex flex-1 flex-col items-center group gap-0.5 py-2 text-sm font-semibold text-muted aria-[current=page]:text-action"
           >
-            <Icon size={20} aria-hidden />
+            <span className="rounded-full px-4 py-0.5 transition-colors group-aria-[current=page]:bg-soft">
+              <Icon size={20} aria-hidden />
+            </span>
             {label}
           </Link>
         ))}

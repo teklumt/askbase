@@ -1,61 +1,74 @@
 @import "tailwindcss";
 
 /*
- * A reading lamp, a sheet of paper and a highlighter.
- * Lamp green carries the app and its actions. Yellow has one job: it marks words that were
- * quoted from a source, and the line that connects them to the answer.
+ * A set of highlighter pens on a cobalt desk.
+ * Cobalt carries the app and its actions. The four pen colors fill tiles, the same in both
+ * themes. Yellow has one job: it marks words that were quoted from a source, and the line
+ * that connects them to the answer.
  */
 :root {
   color-scheme: light;
-  --ground: #e9f0ec;
-  --raised: #f5f9f7;
+  --ground: #eff1ff;
+  --raised: #f7f8ff;
   --paper: #ffffff;
-  --ink: #10241d;
-  --muted: #4c6057;
-  --line: #ccd8d1;
-  --field: #7d9489;
-  --lamp: #0d3a2e;
-  --lamp-raised: #164d3e;
-  --lamp-ink: #eaf5ef;
-  --lamp-muted: #a5c6b8;
-  --action: #0f6b4c;
-  --action-strong: #0a5038;
+  --ink: #15163a;
+  --muted: #565a82;
+  --line: #dde0f6;
+  --chosen: #ffffff;
+  --field: #8b8fb8;
+  --lamp: #2d2fe0;
+  --lamp-raised: #4a4df2;
+  --lamp-ink: #ffffff;
+  --lamp-muted: #d5d8ff;
+  --action: #2d2fe0;
+  --action-strong: #1d1fb8;
   --on-action: #ffffff;
-  --soft: #d6e9df;
+  --soft: #e0e3ff;
   --marker: #ffe14d;
-  --good: #0f6b4c;
-  --bad: #ad2c1b;
-  --bad-soft: #fbe3de;
-  --wait-soft: #fdf0c4;
-  --series-1: #0b8f61;
-  --series-2: #3a6fe0;
-  --series-3: #d07a00;
-  --sheet-shadow: 0 1px 2px rgb(13 58 46 / 0.1), 0 14px 34px -14px rgb(13 58 46 / 0.28);
+  --good: #0b7a55;
+  --bad: #c0232c;
+  --bad-soft: #ffe0e0;
+  --wait-soft: #fff0bf;
+  --series-1: #3d46f0;
+  --series-2: #0a93b8;
+  --series-3: #e8590c;
+  --sheet-shadow: 0 1px 2px rgb(29 31 120 / 0.06), 0 18px 40px -20px rgb(29 31 120 / 0.3);
+
+  --sky: #a6dbff;
+  --sky-deep: #0a5a9c;
+  --peach: #ffc79f;
+  --peach-deep: #a83c05;
+  --lilac: #cfc0ff;
+  --lilac-deep: #5230c4;
+  --pink: #ffb5d3;
+  --pink-deep: #a8175b;
+  --pen-ink: #15163a;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ground: #0f1915;
-  --raised: #1d2b26;
-  --paper: #17231f;
-  --ink: #e8f1ec;
-  --muted: #a3b8ae;
-  --line: #2d3f38;
-  --field: #6d857a;
-  --lamp: #0a2a21;
-  --lamp-raised: #133d31;
-  --action: #5cc79d;
-  --action-strong: #7ad8b3;
-  --on-action: #06241a;
-  --soft: #1c3b30;
-  --good: #6fd3aa;
-  --bad: #ff9583;
-  --bad-soft: #44231d;
-  --wait-soft: #3d3414;
-  --series-1: #2f9e78;
-  --series-2: #5b8bea;
-  --series-3: #c98500;
-  --sheet-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 36px -14px rgb(0 0 0 / 0.65);
+  --ground: #101128;
+  --raised: #23254c;
+  --paper: #1b1c3d;
+  --ink: #eef0ff;
+  --muted: #adb1da;
+  --line: #31345f;
+  --chosen: #4a4e9c;
+  --field: #767bad;
+  --lamp: #2325a8;
+  --lamp-raised: #3b3ed0;
+  --action: #a3a9ff;
+  --action-strong: #c1c5ff;
+  --on-action: #12133a;
+  --soft: #2f3270;
+  --good: #5fd6a6;
+  --bad: #ff9a96;
+  --bad-soft: #51232e;
+  --wait-soft: #46391a;
+  --series-1: #7079ff;
+  --series-2: #1f9dbd;
+  --series-3: #e0691e;
+  --sheet-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -18px rgb(0 0 0 / 0.6);
 }
 
 @theme inline {
@@ -65,6 +78,7 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-chosen: var(--chosen);
   --color-field: var(--field);
   --color-lamp: var(--lamp);
   --color-lamp-raised: var(--lamp-raised);
@@ -84,6 +98,7 @@
   --color-series-3: var(--series-3);
   --shadow-sheet: var(--sheet-shadow);
 
+  --font-display: "Gabarito Variable", "Mona Sans Variable", system-ui, sans-serif;
   --font-sans: "Mona Sans Variable", system-ui, sans-serif;
   /* Documents speak in a different voice from the app. */
   --font-source: "Literata Variable", Georgia, serif;
@@ -95,15 +110,17 @@
   }
   h1,
   .wide {
-    font-stretch: 116%;
-    @apply font-bold tracking-tight text-balance;
+    @apply font-display font-bold tracking-[-0.02em] text-balance;
   }
   h1 {
-    @apply text-3xl leading-tight sm:text-4xl;
+    @apply text-4xl leading-[1.05] sm:text-5xl;
   }
   h2 {
-    font-stretch: 108%;
-    @apply text-xl font-bold tracking-tight;
+    @apply font-display text-[1.35rem] font-bold leading-snug tracking-[-0.01em];
+  }
+  #content {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
   }
   button:not(:disabled),
   summary,
@@ -130,13 +147,13 @@
 
 @layer components {
   .button {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-action px-4 font-semibold text-on-action transition-colors;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-action px-5 font-semibold text-on-action transition-colors;
   }
   .button:hover:not(:disabled) {
     @apply bg-action-strong;
   }
   .button-quiet {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-paper px-4 font-semibold transition-colors;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line bg-paper px-5 font-semibold transition-colors;
   }
   .button-quiet:hover:not(:disabled) {
     @apply border-action text-action;
@@ -146,19 +163,55 @@
     @apply cursor-not-allowed opacity-45;
   }
   .icon-button {
-    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors;
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted transition-colors;
   }
   .icon-button:hover {
     @apply bg-soft text-ink;
   }
   .field {
-    @apply min-h-11 w-full rounded-lg border border-field bg-paper px-3 placeholder:text-muted;
+    @apply min-h-11 w-full rounded-2xl border border-field bg-paper px-4 placeholder:text-muted;
   }
   .link {
     @apply font-semibold text-action underline decoration-1 underline-offset-4;
   }
   .sheet {
-    @apply rounded-[3px] bg-paper shadow-sheet;
+    @apply overflow-hidden rounded-3xl bg-paper shadow-sheet;
+  }
+  /* A block in one of the pen colors. Marks on it use the darker step of the same color. */
+  .tile {
+    background: var(--pen);
+    color: var(--pen-ink);
+    @apply rounded-3xl;
+  }
+  .tile :focus-visible {
+    outline-color: var(--pen-ink);
+  }
+  .tile .field,
+  .tile .button-quiet {
+    color: var(--pen-ink);
+    @apply border-transparent bg-white placeholder:text-[#565a82];
+  }
+  .tile .icon-button {
+    color: inherit;
+  }
+  .tile .icon-button:hover {
+    background: rgb(255 255 255 / 0.45);
+  }
+  .pen-sky {
+    --pen: var(--sky);
+    --pen-deep: var(--sky-deep);
+  }
+  .pen-peach {
+    --pen: var(--peach);
+    --pen-deep: var(--peach-deep);
+  }
+  .pen-lilac {
+    --pen: var(--lilac);
+    --pen-deep: var(--lilac-deep);
+  }
+  .pen-pink {
+    --pen: var(--pink);
+    --pen-deep: var(--pink-deep);
   }
   .table th {
     @apply border-b border-line py-2.5 pr-4 text-left text-sm font-semibold text-muted;
@@ -171,9 +224,10 @@
   }
 
   mark {
-    color: #10241d;
+    color: #15163a;
     background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 60% / 100% 90%;
-    padding: 0.05em 0.12em;
+    padding: 0.05em 0.18em;
+    border-radius: 0.3em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
@@ -190,6 +244,10 @@
   .grow-x {
     animation: grow-x 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     transform-origin: left;
+  }
+  .grow-y {
+    animation: grow-y 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    transform-origin: bottom;
   }
   .sheet-in {
     animation: sheet-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -211,6 +269,11 @@
   @keyframes grow-x {
     from {
       transform: scaleX(0);
+    }
+  }
+  @keyframes grow-y {
+    from {
+      transform: scaleY(0);
     }
   }
   @keyframes sheet-in {
