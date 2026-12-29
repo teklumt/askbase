@@ -1,6 +1,6 @@
 // Takes the README pictures from a running, seeded stack: `make screenshots`.
 import { execFileSync } from "node:child_process";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "@playwright/test";
@@ -12,12 +12,15 @@ const frames = mkdtempSync(join(tmpdir(), "askbase-"));
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
 const page = await browser.newPage({ viewport: { width: 1360, height: 850 }, colorScheme: "light" });
 
+await page.goto(`${base}/login`);
 let frame = 0;
 let recording = true;
 const record = (async () => {
   while (recording) {
-    const name = String(frame++).padStart(4, "0");
-    await page.screenshot({ path: join(frames, `${name}.png`) }).catch(() => undefined);
+    // A picture can fail while a page changes. Its number is used again, because ffmpeg
+    // stops at the first gap.
+    const image = await page.screenshot().catch(() => null);
+    if (image) writeFileSync(join(frames, `${String(frame++).padStart(4, "0")}.png`), image);
     await page.waitForTimeout(110).catch(() => undefined);
   }
 })();
@@ -30,7 +33,6 @@ async function ask(question) {
   await page.waitForTimeout(1800);
 }
 
-await page.goto(`${base}/login`);
 await page.waitForTimeout(1800);
 await page.screenshot({ path: join(out, "home.png") });
 await page.getByRole("button", { name: /I live in Hawaii/ }).click();
@@ -61,6 +63,6 @@ await browser.close();
 execFileSync("ffmpeg", [
   ...["-y", "-loglevel", "error", "-framerate", "6", "-i", join(frames, "%04d.png")],
   "-vf",
-  "scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=none",
+  "scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=200[p];[b][p]paletteuse=dither=none",
   join(out, "demo.gif"),
 ]);
