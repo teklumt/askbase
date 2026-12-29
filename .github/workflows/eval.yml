@@ -1,0 +1,87 @@
+name: Eval
+
+# Runs when a change can affect answers: prompts, the agent, retrieval, models, the documents
+# or the evals themselves. Fails when quality drops below the limits.
+on:
+  pull_request:
+    paths:
+      - "apps/api/askbase/agent/**"
+      - "apps/api/askbase/retrieval/**"
+      - "apps/api/askbase/ingestion/**"
+      - "apps/api/askbase/llm/**"
+      - "apps/api/askbase/guardrails.py"
+      - "apps/api/askbase/catalog.py"
+      - "data/seed/**"
+      - "evals/**"
+      - ".github/workflows/eval.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MIN_HIT: "0.85"
+  MIN_FAITHFULNESS: "0.9"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: apps/api
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: askbase, POSTGRES_PASSWORD: askbase, POSTGRES_DB: askbase }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U askbase" --health-interval 2s --health-retries 30
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - uses: actions/cache@v6.1.0
+        with:
+          path: apps/api/models
+          key: models-${{ hashFiles('apps/api/askbase/fetch_models.py') }}
+      - run: uv run python -m askbase.fetch_models
+      - run: uv run alembic upgrade head
+      - name: Retrieval only
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LLM_PROVIDER: offline
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then exit 0; fi
+          echo "::warning::ANTHROPIC_API_KEY isn't available, so answers were NOT scored. Only retrieval was checked."
+          uv run python ../../evals/run.py --min-hit "$MIN_HIT"
+
+      - name: Retrieval and answers
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LLM_PROVIDER: anthropic
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then exit 0; fi
+          uv run python ../../evals/run.py --answers --min-hit "$MIN_HIT" --min-faithfulness "$MIN_FAITHFULNESS"
+
+      - name: Show the report
+        if: always()
+        run: cat ../../evals/report.md >> "$GITHUB_STEP_SUMMARY"
+      # Holds the README with its table filled in, ready to commit.
+      - if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: eval-report
+          path: |
+            README.md
+            evals/report.md
+            evals/results.json
+            evals/runs/

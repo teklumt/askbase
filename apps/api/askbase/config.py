@@ -1,8 +1,9 @@
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Literal, Self
+from urllib.parse import quote, urlsplit
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[3] if len(Path(__file__).parents) > 3 else Path("/")
@@ -22,7 +23,8 @@ class Settings(BaseSettings):
     reranker: Literal["none", "cross_encoder", "llm"] = "cross_encoder"
     models_dir: Path = Path(__file__).resolve().parents[1] / "models"
 
-    database_url: str = "postgresql://askbase_app:askbase_app@localhost:5432/askbase"
+    # Left empty, this is the admin URL with the app role's name and password in it.
+    database_url: str = ""
     database_admin_url: str = "postgresql://askbase:askbase@localhost:5432/askbase"
     app_db_password: str = "askbase_app"  # noqa: S105 - local default, overridden by env
     redis_url: str = "redis://localhost:6379/0"
@@ -31,6 +33,8 @@ class Settings(BaseSettings):
     jwt_ttl_hours: int = 12
     allow_signup: bool = True
     environment: Literal["development", "production"] = "development"
+    # Runs the ingestion worker inside the API process, for hosts with a single small service.
+    embedded_worker: bool = False
 
     demo_member_password: str = "trailhead-demo"  # noqa: S105 - public demo login
     demo_owner_password: str = "trailhead-owner"  # noqa: S105 - local default
@@ -44,6 +48,15 @@ class Settings(BaseSettings):
     chunk_overlap_tokens: int = 60
     max_upload_bytes: int = 10 * 1024 * 1024
 
+    @model_validator(mode="after")
+    def fill_database_url(self) -> Self:
+        if not self.database_url:
+            admin = urlsplit(self.database_admin_url)
+            host = admin.netloc.rpartition("@")[2]
+            login = f"askbase_app:{quote(self.app_db_password, safe='')}"
+            self.database_url = admin._replace(netloc=f"{login}@{host}").geturl()
+        return self
+
     def check_production(self) -> None:
         """Refuse to start in production with the published defaults."""
         if self.environment != "production":
@@ -52,6 +65,8 @@ class Settings(BaseSettings):
             raise RuntimeError("JWT_SECRET still has its default value")
         if self.demo_owner_password == "trailhead-owner":  # noqa: S105
             raise RuntimeError("DEMO_OWNER_PASSWORD still has its default value")
+        if self.app_db_password == "askbase_app":  # noqa: S105
+            raise RuntimeError("APP_DB_PASSWORD still has its default value")
 
 
 @lru_cache

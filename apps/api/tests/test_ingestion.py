@@ -1,3 +1,4 @@
+import asyncio
 import io
 
 import httpx
@@ -147,3 +148,24 @@ async def test_catalog_import(client, acme):
     assert reply.status_code == 422 and "Line 2" in reply.json()["detail"]
     summary = (await client.get("/catalog", headers=acme.headers)).json()
     assert summary[0]["category"] == "tents"
+
+
+async def test_embedded_worker_runs_queued_documents(acme):
+    from askbase.ingestion import worker
+
+    async with tenant_tx(acme.identity) as conn:
+        document_id = await register(
+            conn, acme.identity, "markdown", "embedded.md", "embedded", b"# Embedded\n\nIt ran."
+        )
+    async with worker.embedded_worker():
+        await worker.enqueue(acme.identity, document_id)
+        for _ in range(100):
+            async with tenant_tx(acme.identity) as conn:
+                row = await fetch_one(
+                    conn, "SELECT status FROM documents WHERE id = %s", (document_id,)
+                )
+            if row and row["status"] == "ready":
+                break
+            await asyncio.sleep(0.1)
+    await worker.close_queue()
+    assert row and row["status"] == "ready"

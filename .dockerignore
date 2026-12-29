@@ -1,0 +1,14 @@
+# For the API image, which is built from the repository root.
+*
+!apps/api
+!data/seed
+**/.venv
+**/.env
+**/.env.*
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+apps/api/tests
+apps/api/Dockerfile
+data/seed/generate.py

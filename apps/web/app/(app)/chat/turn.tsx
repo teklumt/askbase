@@ -7,8 +7,6 @@ import { ms, usd } from "@/lib/format";
 import type { Answer, Citation, PendingAction, Turn } from "@/lib/types";
 import { stepLabel, Trace } from "./trace";
 
-const TICKET_REQUEST = "Please open a support ticket for my last question.";
-
 type Props = {
   turn: Turn;
   selected: Citation | null;
@@ -49,7 +47,7 @@ export function TurnView({ turn, selected, onSelect, onAsk }: Props) {
 
       {answer && (
         <>
-          <Status answer={answer} onAsk={onAsk} />
+          <Status answer={answer} question={turn.question} onAsk={onAsk} />
           {answer.citations.length > 0 && (
             <ol aria-label="Sources" className="mt-5 border-t border-line">
               {answer.citations.map((citation) => (
@@ -88,7 +86,8 @@ export function TurnView({ turn, selected, onSelect, onAsk }: Props) {
   );
 }
 
-function Status({ answer, onAsk }: { answer: Answer; onAsk: (question: string) => void }) {
+function Status(props: { answer: Answer; question: string; onAsk: Props["onAsk"] }) {
+  const { answer, question, onAsk } = props;
   if (answer.status === "greeting" || answer.status === "off_topic") return null;
   if (answer.model === "offline" && answer.status === "answered") {
     return (
@@ -113,7 +112,7 @@ function Status({ answer, onAsk }: { answer: Answer; onAsk: (question: string) =
   }
   if (answer.pending_action) return null;
   return (
-    <button className="button-quiet mt-4" onClick={() => onAsk(TICKET_REQUEST)}>
+    <button className="button-quiet mt-4" onClick={() => onAsk(`Please open a support ticket about this: ${question.slice(0, 1800)}`)}>
       Open a ticket for the team
     </button>
   );

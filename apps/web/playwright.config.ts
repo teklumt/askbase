@@ -1,7 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 // Expects the API, the worker and a seeded database to be running, with LLM_PROVIDER=offline
-// so no test costs money. Starts the web app itself.
+// so no test costs money. Starts the web app itself, unless STACK_IS_RUNNING is set.
 export default defineConfig({
   testDir: "tests",
   timeout: 30_000,
@@ -17,7 +17,7 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
-  webServer: {
+  webServer: process.env.STACK_IS_RUNNING ? undefined : {
     command: "npm run build && npm run start",
     url: "http://localhost:3000/login",
     timeout: 120_000,

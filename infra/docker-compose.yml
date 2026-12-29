@@ -1,18 +1,16 @@
 name: askbase
 
 x-api: &api
-  build: ../apps/api
+  build:
+    context: ..
+    dockerfile: apps/api/Dockerfile
   image: askbase-api
   env_file:
     - path: ../.env
       required: false
   environment: &api-env
     DATABASE_ADMIN_URL: postgresql://askbase:askbase@db:5432/askbase
-    DATABASE_URL: postgresql://askbase_app:askbase_app@db:5432/askbase
     REDIS_URL: redis://redis:6379/0
-    SEED_DIR: /seed
-  volumes:
-    - ../data/seed:/seed:ro
 
 services:
   db:

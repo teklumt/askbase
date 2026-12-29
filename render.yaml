@@ -1,0 +1,27 @@
+# API and worker on Render's free plan. The web app goes to Vercel. See docs/deploy.md.
+services:
+  - type: web
+    runtime: docker
+    name: askbase-api
+    plan: free
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - { key: ENVIRONMENT, value: production }
+      - { key: PREPARE_DATABASE, value: "1" }
+      - { key: EMBEDDED_WORKER, value: "true" }
+      - { key: ALLOW_SIGNUP, value: "false" }
+      - { key: GLOBAL_MONTHLY_USD_CAP, value: "10" }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: APP_DB_PASSWORD, generateValue: true }
+      - { key: DEMO_OWNER_PASSWORD, generateValue: true }
+      - { key: DATABASE_ADMIN_URL, sync: false }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - key: REDIS_URL
+        fromService: { type: keyvalue, name: askbase-redis, property: connectionString }
+
+  - type: keyvalue
+    name: askbase-redis
+    plan: free
+    ipAllowList: []

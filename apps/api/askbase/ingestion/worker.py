@@ -1,9 +1,12 @@
 """Background worker. Run with `arq askbase.ingestion.worker.WorkerSettings`."""
 
+import asyncio
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from typing import Any
 from uuid import UUID
 
-from arq import create_pool
+from arq import Worker, create_pool
 from arq.connections import ArqRedis, RedisSettings
 
 from askbase import db
@@ -52,3 +55,22 @@ class WorkerSettings:
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)
     max_jobs = 4
     job_timeout = 300
+
+
+@asynccontextmanager
+async def embedded_worker() -> AsyncIterator[None]:
+    """The same worker, sharing the API's process, connection pool and models."""
+    worker = Worker(
+        functions=[ingest_document],
+        redis_settings=RedisSettings.from_dsn(get_settings().redis_url),
+        max_jobs=1,
+        job_timeout=300,
+        handle_signals=False,
+    )
+    task = asyncio.create_task(worker.async_run())
+    try:
+        yield
+    finally:
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+        await worker.close()

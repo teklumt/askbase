@@ -56,6 +56,7 @@ ignore = ["B008", "S101", "S603", "S607"]
 "tests/*" = ["S105", "S106", "S608"]
 
 [tool.mypy]
+files = ["askbase"]
 python_version = "3.12"
 disallow_untyped_defs = true
 warn_unused_ignores = true
