@@ -1,44 +1,46 @@
 "use client";
 
+import { ExternalLink, FileText, Package, Truck, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Passage } from "@/components/passage";
 import { api } from "@/lib/api";
 import type { Citation, DocumentDetail } from "@/lib/types";
 
-type Section = { chunkId: string; heading: string; content: string };
+type Props = { citation: Citation | null; open: boolean; onClose: () => void };
 
 /**
- * The passage behind a citation, with the quoted words marked. It sits beside the answer on a
+ * The document behind a citation, opened at the quoted words. It sits beside the answer on a
  * wide screen and slides over it on a phone.
  */
-export function Evidence({
-  citation,
-  open,
-  onClose,
-}: {
-  citation: Citation | null;
-  open: boolean;
-  onClose: () => void;
-}) {
-  const [section, setSection] = useState<Section | null>(null);
+export function Evidence({ citation, open, onClose }: Props) {
+  const [loaded, setLoaded] = useState<DocumentDetail | null>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   const documentId = citation?.document_id;
-  const chunkId = citation?.chunk_id;
 
   useEffect(() => {
-    if (!documentId || !chunkId) return;
+    if (!documentId) return;
     let current = true;
     api<DocumentDetail>(`/documents/${documentId}`)
-      .then((document) => {
-        const chunk = document.chunks.find((item) => item.id === chunkId);
-        if (current && chunk) setSection({ chunkId, ...chunk });
-      })
+      .then((found) => current && setLoaded(found))
       // The document may be gone since. The quote itself is still shown.
       .catch(() => undefined);
     return () => {
       current = false;
     };
-  }, [documentId, chunkId]);
+  }, [documentId]);
+
+  const source = loaded?.id === documentId ? loaded : null;
+  const found = source?.chunks.some((chunk) => chunk.id === citation?.chunk_id) ?? false;
+
+  // Scrolls only the sheet. scrollIntoView would also move the conversation.
+  useEffect(() => {
+    const box = scroller.current;
+    const mark = box?.querySelector("mark");
+    if (!box || !mark) return;
+    const offset = mark.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    box.scrollTop += offset - box.clientHeight / 3;
+  }, [citation, source, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -47,41 +49,74 @@ export function Evidence({
     return () => window.removeEventListener("keydown", close);
   }, [open, onClose]);
 
-  if (!citation) return <aside className="hidden lg:block" />;
-  const loaded = section?.chunkId === chunkId ? section : null;
+  if (!citation) {
+    return (
+      <aside className="hidden items-center justify-center p-10 lg:flex">
+        <p className="max-w-[26ch] text-center text-muted">
+          The source opens here, at the words the answer is based on.
+        </p>
+      </aside>
+    );
+  }
+  const Icon = { document: FileText, product: Package, order: Truck }[citation.kind];
+  const origin = {
+    document: "From your documents",
+    product: "From the product catalog",
+    order: "From the order system",
+  }[citation.kind];
+
   return (
-    <aside
-      aria-label="Source"
-      className={`${open ? "block" : "hidden"} fixed inset-x-0 bottom-0 z-10 max-h-[75dvh] overflow-y-auto border-t-3 border-ink bg-paper p-5 lg:sticky lg:top-0 lg:z-0 lg:block lg:max-h-dvh lg:self-start lg:border-0 lg:bg-transparent lg:px-6 lg:py-8`}
-    >
-      <div className="lg:rounded-sm lg:border lg:border-line lg:bg-paper lg:p-6" key={`${citation.number}-${citation.quote}`}>
-        <div className="flex items-start justify-between gap-4">
-          <h2>{citation.title}</h2>
-          <button className="link shrink-0 lg:hidden" onClick={onClose}>
-            Close
+    <>
+      {open && (
+        <div className="fixed inset-0 z-20 bg-black/45 lg:hidden" onClick={onClose} aria-hidden />
+      )}
+      <aside
+        id="source"
+        aria-label="Source"
+        className={`${open ? "sheet-in flex" : "hidden"} fixed inset-x-0 bottom-0 z-30 max-h-[80dvh] flex-col overflow-hidden rounded-t-2xl bg-paper shadow-sheet lg:static lg:z-0 lg:my-6 lg:mr-6 lg:flex lg:max-h-none lg:min-h-0 lg:animate-none lg:rounded-[3px] ${citation.kind === "document" ? "" : "lg:self-start"}`}
+      >
+        <div className="flex items-center gap-3 border-b border-line py-2.5 pl-5 pr-2.5">
+          <Icon size={19} className="shrink-0 text-action" aria-hidden />
+          <p className="min-w-0 flex-1 truncate font-semibold">{origin}</p>
+          {documentId && (
+            <Link
+              className="icon-button"
+              aria-label="Read the whole document"
+              title="Read the whole document"
+              href={`/documents/${documentId}?quote=${encodeURIComponent(citation.quote)}#${citation.chunk_id}`}
+            >
+              <ExternalLink size={18} aria-hidden />
+            </Link>
+          )}
+          <button className="icon-button lg:hidden" aria-label="Close" onClick={onClose}>
+            <X size={20} aria-hidden />
           </button>
         </div>
-        <div className="mt-4 font-source leading-relaxed">
-          {loaded ? (
-            <Passage text={loaded.content} quote={citation.quote} />
+        <div
+          ref={scroller}
+          key={`${citation.number} ${citation.quote}`}
+          className="min-h-0 overflow-y-auto px-6 py-7 lg:px-10 lg:py-9"
+        >
+          <h2 className="text-2xl">{source?.title ?? citation.title}</h2>
+          {found ? (
+            source!.chunks.map((chunk) => (
+              <section key={chunk.id} className="mt-6">
+                {chunk.heading && <h3 className="mb-1.5 font-semibold">{chunk.heading}</h3>}
+                <div className="font-source text-[1.03rem] leading-relaxed">
+                  <Passage
+                    text={chunk.content}
+                    quote={chunk.id === citation.chunk_id ? citation.quote : undefined}
+                  />
+                </div>
+              </section>
+            ))
           ) : (
-            <Passage text={citation.quote} quote={citation.quote} />
+            <div className="mt-5 font-source text-[1.03rem] leading-relaxed">
+              <Passage text={citation.quote} quote={citation.quote} />
+            </div>
           )}
         </div>
-        {documentId && (
-          <Link
-            className="link mt-5 inline-block"
-            href={`/documents/${documentId}?quote=${encodeURIComponent(citation.quote)}#${chunkId}`}
-          >
-            Read the whole document
-          </Link>
-        )}
-        {!documentId && (
-          <p className="mt-5 text-muted">
-            {citation.kind === "order" ? "From the order system." : "From the product catalog."}
-          </p>
-        )}
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 }

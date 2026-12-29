@@ -1,16 +1,28 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ArrowUp,
+  FileText,
+  HelpCircle,
+  PackageSearch,
+  Truck,
+  type LucideIcon,
+} from "lucide-react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { Connector } from "@/components/connector";
 import { api, message, streamChat } from "@/lib/api";
-import type { ChatEvent, Citation, Conversation, StoredMessage, Turn } from "@/lib/types";
+import { conversationsChanged, useConversations } from "@/lib/conversations";
+import type { ChatEvent, Citation, StoredMessage, Turn } from "@/lib/types";
 import { Evidence } from "./evidence";
 import { TurnView } from "./turn";
 
-const EXAMPLES = [
-  "Who pays for return shipping if I live in Hawaii?",
-  "What's your cheapest 4-season tent in stock?",
-  "Where is order TH-10190?",
-  "Are dogs allowed in your store?",
+const EXAMPLES: [LucideIcon, string, string][] = [
+  [FileText, "Who pays for return shipping if I live in Hawaii?", "Looks in the documents"],
+  [PackageSearch, "What's your cheapest 4-season tent in stock?", "Filters the catalog"],
+  [Truck, "Where is order TH-10190?", "Reads the order"],
+  [HelpCircle, "Are dogs allowed in your store?", "Isn't in the documents"],
 ];
 
 const newTurn = (question: string): Turn => ({
@@ -54,201 +66,200 @@ function toTurns(messages: StoredMessage[]): Turn[] {
 }
 
 export function Chat() {
+  const wanted = useSearchParams().get("c");
   const [turns, setTurns] = useState<Turn[]>([]);
-  const [conversationId, setConversationId] = useState<string | null>(null);
-  const [conversations, setConversations] = useState<Conversation[]>([]);
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<Citation | null>(null);
   // On a phone the source opens as a sheet, so it only opens when asked for.
   const [sheetOpen, setSheetOpen] = useState(false);
+  const shown = useRef<string | null>(null);
+  // Counts up when another conversation opens, so a late answer isn't added to it.
+  const run = useRef(0);
   const bottom = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
 
-  const loadConversations = useCallback(
-    () =>
-      api<Conversation[]>("/conversations")
-        .then(setConversations)
-        .catch(() => undefined),
-    [],
-  );
+  // The address holds the conversation. The sidebar changes it, and so does a first question.
   useEffect(() => {
-    void loadConversations();
-  }, [loadConversations]);
+    if (wanted === shown.current) return;
+    shown.current = wanted;
+    const mine = ++run.current;
+    const show = (loaded: Turn[], problem = "") => {
+      if (mine !== run.current) return;
+      setTurns(loaded);
+      setSelected(loaded.at(-1)?.answer?.citations[0] ?? null);
+      setSheetOpen(false);
+      setBusy(false);
+      setError(problem);
+    };
+    if (!wanted) {
+      show([]);
+      return;
+    }
+    api<StoredMessage[]>(`/conversations/${wanted}`)
+      .then((messages) => show(toTurns(messages)))
+      .catch((problem) => show([], message(problem)));
+  }, [wanted]);
 
   useEffect(() => {
-    if (turns.length) bottom.current?.scrollIntoView({ block: "nearest" });
+    if (turns.length) bottom.current?.scrollIntoView({ block: "end" });
   }, [turns]);
 
   async function ask(text: string) {
     const asked = text.trim();
     if (!asked || busy) return;
+    const mine = run.current;
     setBusy(true);
     setError("");
     setQuestion("");
     setSelected(null);
+    setSheetOpen(false);
     setTurns((all) => [...all, newTurn(asked)]);
     const update = (event: ChatEvent) =>
       setTurns((all) => [...all.slice(0, -1), apply(all.at(-1)!, event)]);
     let finished = false;
     try {
-      for await (const event of streamChat(asked, conversationId)) {
-        if (event.type === "start") setConversationId(event.conversation_id);
+      for await (const event of streamChat(asked, shown.current)) {
+        if (mine !== run.current) return;
+        if (event.type === "start" && shown.current !== event.conversation_id) {
+          shown.current = event.conversation_id;
+          window.history.replaceState(null, "", `/chat?c=${event.conversation_id}`);
+        }
         if (event.type === "result") setSelected(event.result.citations[0] ?? null);
         if (event.type === "result" || event.type === "error") finished = true;
         update(event);
       }
       if (!finished) throw new Error("The connection dropped. Ask again.");
     } catch (problem) {
+      if (mine !== run.current) return;
       update({ type: "error", message: message(problem) });
     }
     setBusy(false);
     input.current?.focus({ preventScroll: true });
-    void loadConversations();
+    conversationsChanged();
   }
 
-  async function open(id: string) {
-    setError("");
-    try {
-      const loaded = toTurns(await api<StoredMessage[]>(`/conversations/${id}`));
-      setTurns(loaded);
-      setConversationId(id);
-      setSelected(loaded.at(-1)?.answer?.citations[0] ?? null);
-      setSheetOpen(false);
-    } catch (problem) {
-      setError(message(problem));
-    }
-  }
-
-  function startOver() {
-    setTurns([]);
-    setConversationId(null);
-    setSelected(null);
-    setSheetOpen(false);
-    setError("");
-    input.current?.focus();
-  }
-
-  function choose(citation: Citation) {
-    setSelected(citation);
-    setSheetOpen(true);
-  }
-
-  const history = (
-    <ul>
-      {conversations.map((item) => (
-        <li key={item.id}>
-          <button
-            disabled={busy}
-            aria-current={item.id === conversationId ? "true" : undefined}
-            onClick={() => void open(item.id)}
-            className="w-full truncate border-l-3 border-transparent px-3 py-2 text-left text-muted hover:text-ink aria-[current]:border-pen aria-[current]:font-semibold aria-[current]:text-ink"
-          >
-            {item.title}
-          </button>
-        </li>
-      ))}
-    </ul>
+  const composer = (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        void ask(question);
+      }}
+    >
+      <div className="flex items-end gap-2 rounded-2xl border border-field bg-paper p-2 shadow-sheet focus-within:border-action focus-within:ring-3 focus-within:ring-action/20">
+        <textarea
+          ref={input}
+          aria-label="Your question"
+          placeholder={turns.length ? "Ask a follow-up" : "Ask about a policy, a product or an order"}
+          className="field-sizing-content max-h-44 min-h-11 flex-1 resize-none bg-transparent px-3 py-2.5 text-[1.05rem] outline-none placeholder:text-muted"
+          rows={1}
+          maxLength={2000}
+          value={question}
+          onChange={(event) => setQuestion(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              void ask(question);
+            }
+          }}
+        />
+        <button
+          aria-label="Ask"
+          className="button size-11 rounded-xl px-0"
+          disabled={busy || !question.trim()}
+        >
+          <ArrowUp size={21} strokeWidth={2.5} aria-hidden />
+        </button>
+      </div>
+    </form>
   );
 
-  return (
-    <div className="mx-auto grid w-full max-w-7xl flex-1 lg:grid-cols-[13rem_minmax(0,1fr)_24rem]">
-      <aside className="hidden py-6 pl-3 lg:block">
-        <button className="button-quiet mx-3 mb-5" onClick={startOver} disabled={busy}>
-          New question
-        </button>
-        {conversations.length > 0 && <h2 className="px-3 pb-1 text-base">Earlier</h2>}
-        {history}
-      </aside>
-
-      <main className="flex min-w-0 flex-col px-4 sm:px-8">
-        <div className="flex-1 py-6 sm:py-8">
-          {turns.length > 0 || conversations.length > 0 ? (
-            <div className="mb-6 flex items-start gap-3 lg:hidden">
-              {turns.length > 0 && (
-                <button className="button-quiet" onClick={startOver} disabled={busy}>
-                  New question
-                </button>
-              )}
-              {conversations.length > 0 && (
-                <details className="min-w-0 flex-1">
-                  <summary className="py-2.5 font-semibold">Earlier</summary>
-                  {history}
-                </details>
-              )}
-            </div>
-          ) : null}
-          {turns.length === 0 ? (
-            <div className="max-w-2xl lg:pt-10">
-              <h1>What do you need to know?</h1>
-              <p className="mt-3 text-lg text-muted">
-                Ask about policies, products or an order. Each answer comes with its sources.
-              </p>
-              <ul className="mt-8 border-t border-line">
-                {EXAMPLES.map((example) => (
-                  <li key={example} className="border-b border-line">
-                    <button
-                      className="w-full py-3.5 text-left text-lg hover:text-pen"
-                      onClick={() => void ask(example)}
-                    >
-                      {example}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : (
-            <div className="max-w-2xl space-y-12">
-              {turns.map((turn, index) => (
-                <TurnView
-                  key={index}
-                  turn={turn}
-                  selected={selected}
-                  onSelect={choose}
-                  onAsk={(text) => void ask(text)}
-                />
-              ))}
-            </div>
-          )}
-          <div ref={bottom} />
-        </div>
-
-        <form
-          className="sticky bottom-0 bg-ground pb-4 pt-2"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void ask(question);
-          }}
-        >
-          <p role="alert" className="font-semibold text-bad">
-            {error}
-          </p>
-          <div className="flex max-w-2xl items-end gap-2 rounded-lg border border-[#8290aa] bg-paper p-1.5 focus-within:border-pen">
-            <textarea
-              ref={input}
-              aria-label="Your question"
-              placeholder="Ask a question"
-              className="field-sizing-content max-h-40 min-h-11 flex-1 resize-none bg-transparent px-2.5 py-2.5 outline-none"
-              rows={1}
-              maxLength={2000}
-              value={question}
-              onChange={(event) => setQuestion(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-                  event.preventDefault();
-                  void ask(question);
-                }
-              }}
-            />
-            <button className="button" disabled={busy || !question.trim()}>
-              Ask
-            </button>
-          </div>
-        </form>
+  if (turns.length === 0) {
+    return (
+      <main className="mx-auto flex min-h-full max-w-3xl flex-col justify-center px-5 py-10 sm:px-8">
+        <h1 className="text-4xl sm:text-5xl">What do you need to know?</h1>
+        <p className="mb-8 mt-4 text-lg text-muted">
+          Answers come from your documents, catalog and orders, each with its source.
+        </p>
+        {composer}
+        <p role="alert" className="mt-3 font-semibold text-bad empty:hidden">
+          {error}
+        </p>
+        <ul className="mt-9 grid gap-x-8 sm:grid-cols-2">
+          {EXAMPLES.map(([Icon, example, note]) => (
+            <li key={example} className="border-t border-line">
+              <button
+                className="group flex w-full gap-3.5 py-4 text-left"
+                onClick={() => void ask(example)}
+              >
+                <Icon size={21} className="mt-0.5 shrink-0 text-action" aria-hidden />
+                <span>
+                  <span className="block font-semibold leading-snug group-hover:text-action">
+                    {example}
+                  </span>
+                  <span className="mt-0.5 block text-muted">{note}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <Earlier />
       </main>
+    );
+  }
 
+  return (
+    <div className="grid h-full lg:grid-cols-[minmax(0,1fr)_minmax(20rem,42%)]">
+      <main className="relative flex min-h-0 min-w-0 flex-col overflow-y-auto">
+        <div className="mx-auto w-full max-w-2xl flex-1 space-y-14 px-5 pb-8 pt-7 sm:px-8 lg:pt-11">
+          {turns.map((turn, index) => (
+            <TurnView
+              key={index}
+              turn={turn}
+              selected={selected}
+              onSelect={(citation) => {
+                setSelected(citation);
+                setSheetOpen(true);
+              }}
+              onAsk={(text) => void ask(text)}
+            />
+          ))}
+        </div>
+        <div className="sticky bottom-0 bg-linear-to-t from-ground from-70% to-transparent pb-4 pt-6">
+          <div className="mx-auto max-w-2xl px-4 sm:px-8">{composer}</div>
+        </div>
+        <div ref={bottom} />
+      </main>
       <Evidence citation={selected} open={sheetOpen} onClose={() => setSheetOpen(false)} />
+      {selected && (
+        <Connector
+          key={`${selected.number} ${selected.quote}`}
+          from="[data-selected]"
+          to="#source mark"
+          within="#source"
+        />
+      )}
     </div>
+  );
+}
+
+/** On a wide screen these are in the sidebar. */
+function Earlier() {
+  const conversations = useConversations();
+  if (conversations.length === 0) return null;
+  return (
+    <section className="mt-8 lg:hidden">
+      <h2>Earlier</h2>
+      <ul className="mt-2">
+        {conversations.slice(0, 10).map((item) => (
+          <li key={item.id} className="border-t border-line">
+            <Link href={`/chat?c=${item.id}`} className="block truncate py-3 text-muted">
+              {item.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

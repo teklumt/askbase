@@ -35,7 +35,7 @@ test("an answer shows its source with the quoted words marked", async ({ page, i
   await expect(source.locator("mark")).toContainText("flat fee of $9.50");
 
   await source.getByRole("link", { name: "Read the whole document" }).click();
-  await expect(page.getByRole("heading", { name: "Returns Policy" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Returns Policy", level: 1 })).toBeVisible();
   await expect(page.locator("mark")).toBeInViewport();
 });
 
@@ -74,7 +74,7 @@ test("an owner adds a document and can ask about it", async ({ page }) => {
     mimeType: "text/markdown",
     buffer: Buffer.from(text),
   });
-  const row = page.getByRole("row").filter({ hasText: title });
+  const row = page.getByRole("listitem").filter({ hasText: title });
   await expect(row).toContainText("Ready", { timeout: 15_000 });
 
   await page.getByRole("link", { name: "Ask", exact: true }).click();
@@ -96,9 +96,10 @@ test("a member can't open admin, and every page fits the screen", async ({ page 
   for (const path of ["/chat", "/documents", "/usage"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    const extra = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    );
+    const extra = await page.evaluate(() => {
+      const content = document.getElementById("content")!;
+      return content.scrollWidth - content.clientWidth;
+    });
     expect(extra, `${path} scrolls sideways`).toBeLessThanOrEqual(0);
   }
 });
