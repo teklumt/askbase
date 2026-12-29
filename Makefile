@@ -1,4 +1,4 @@
-.PHONY: setup models up down migrate seed data api worker web test test-web lint eval eval-retrieval
+.PHONY: setup models up down migrate seed seed-local data api worker web test test-web lint eval eval-retrieval
 
 API := cd apps/api && uv run
 
@@ -19,7 +19,10 @@ down:
 migrate:
 	$(API) alembic upgrade head
 
-seed:             ## load the synthetic Trailhead Supply tenant
+seed:             ## load the synthetic Trailhead Supply tenant (stack running in Docker)
+	docker compose exec api python -m askbase.seed
+
+seed-local:       ## the same, for a database you run yourself
 	$(API) python -m askbase.seed
 
 data:             ## regenerate the synthetic catalog, orders and PDF

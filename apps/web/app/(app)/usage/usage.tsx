@@ -143,7 +143,7 @@ function Report({ data }: { data: UsageData }) {
           format={tokens}
         />
         <DailyBars
-          title="Slowest 5% start at"
+          title="p95 answer time"
           days={data.daily}
           value={(d) => d.p95_ms}
           format={ms}

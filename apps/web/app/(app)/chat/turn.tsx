@@ -90,6 +90,14 @@ export function TurnView({ turn, selected, onSelect, onAsk }: Props) {
 
 function Status({ answer, onAsk }: { answer: Answer; onAsk: (question: string) => void }) {
   if (answer.status === "greeting" || answer.status === "off_topic") return null;
+  if (answer.model === "offline" && answer.status === "answered") {
+    return (
+      <p className="mt-4 text-muted">
+        No AI model is connected, so this is the best matching line from the sources, not a written
+        answer.
+      </p>
+    );
+  }
   if (answer.status === "answered") {
     return (
       <p className="mt-4 text-muted">

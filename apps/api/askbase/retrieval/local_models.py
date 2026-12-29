@@ -15,6 +15,9 @@ BATCH = 16
 # The bge models were trained with this prefix on queries, and none on passages.
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
+# Newer ONNX Runtime builds have usage telemetry. This turns it off.
+ort.disable_telemetry_events()
+
 
 class OnnxModel:
     def __init__(self, folder: Path) -> None:
