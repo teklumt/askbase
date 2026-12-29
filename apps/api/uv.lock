@@ -200,7 +200,7 @@ requires-dist = [
     { name = "python-multipart", specifier = ">=0.0.20" },
     { name = "redis", specifier = ">=5.2,<6" },
     { name = "sqlalchemy", specifier = ">=2.1" },
-    { name = "tokenizers", specifier = ">=0.21" },
+    { name = "tokenizers", specifier = ">=1.0.1" },
     { name = "uvicorn", specifier = ">=0.34" },
 ]
 
