@@ -103,7 +103,7 @@ function Report({ data }: { data: UsageData }) {
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-5 lg:gap-5 xl:grid-cols-4">
         <DailyBars
-          pen="pen-sky"
+          pen="pen-sage"
           title="Cost"
           total={usd(totals.cost_usd)}
           note={`${usd(totals.cost_per_answer)} per new answer`}
@@ -238,7 +238,7 @@ function Budget({ total, used }: { total: number; used: number }) {
               cy="60"
               r="50"
               fill="none"
-              stroke="var(--pink)"
+              stroke="var(--lamp-ink)"
               strokeWidth="16"
               strokeLinecap="round"
               pathLength={100}

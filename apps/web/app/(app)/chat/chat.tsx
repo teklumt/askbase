@@ -19,7 +19,7 @@ import { Evidence } from "./evidence";
 import { TurnView } from "./turn";
 
 const EXAMPLES: [LucideIcon, string, string, string][] = [
-  [FileText, "Who pays for return shipping if I live in Hawaii?", "Looks in the documents", "pen-sky"],
+  [FileText, "Who pays for return shipping if I live in Hawaii?", "Looks in the documents", "pen-sage"],
   [PackageSearch, "What's your cheapest 4-season tent in stock?", "Filters the catalog", "pen-peach"],
   [Truck, "Where is order TH-10190?", "Reads the order", "pen-lilac"],
   [HelpCircle, "Are dogs allowed in your store?", "Isn't in the documents", "pen-pink"],

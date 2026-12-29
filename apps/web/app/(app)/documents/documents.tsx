@@ -176,7 +176,7 @@ export function Documents({ isOwner }: { isOwner: boolean }) {
                 data-document={row.title}
                 className="flex items-start gap-2 px-5 py-3.5 sm:gap-4 transition-colors hover:bg-raised sm:items-center sm:px-6"
               >
-                <span className="hidden size-11 shrink-0 items-center justify-center rounded-full bg-(--sky) text-(--pen-ink) sm:flex">
+                <span className="hidden size-11 shrink-0 items-center justify-center rounded-full bg-(--sage) text-(--pen-ink) sm:flex">
                   {row.source_type === "url" ? (
                     <Globe size={19} aria-hidden />
                   ) : (

@@ -49,7 +49,7 @@ export function SourceDemo() {
               aria-pressed={picked === index}
               data-picked={picked === index || undefined}
               onClick={() => setPicked(index)}
-              className="w-full rounded-3xl bg-lamp-raised px-5 py-3.5 text-left font-semibold leading-snug text-white transition-colors hover:bg-white/30 aria-pressed:bg-white aria-pressed:text-[#661160]"
+              className="w-full rounded-3xl bg-lamp-raised px-5 py-3.5 text-left font-semibold leading-snug text-lamp-ink transition-colors hover:bg-white/50 aria-pressed:bg-action aria-pressed:text-on-action"
             >
               {question.ask}
             </button>

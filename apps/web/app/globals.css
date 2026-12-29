@@ -1,73 +1,75 @@
 @import "tailwindcss";
 
 /*
- * A set of highlighter pens on a plum desk.
- * Plum carries the app and its actions. The four pen colors fill tiles, the same in both
+ * A set of highlighter pens on a sage desk (#a9cdb8).
+ * Sage frames the app, and near-black carries its text and actions. The four pen colors fill tiles, the same in both
  * themes. Yellow has one job: it marks words that were quoted from a source, and the line
  * that connects them to the answer.
  */
 :root {
   color-scheme: light;
-  --ground: #fbf1f8;
-  --raised: #fdf8fc;
+  --ground: #f1f7f3;
+  --raised: #f8fbf9;
   --paper: #ffffff;
-  --ink: #2b0f29;
-  --muted: #73566f;
-  --line: #f0dcec;
+  --ink: #1c2420;
+  --muted: #56645c;
+  --line: #dbe7e0;
   --chosen: #ffffff;
-  --field: #a987a3;
-  --lamp: #6d1766;
-  --lamp-raised: #8c2f84;
-  --lamp-ink: #ffffff;
-  --lamp-muted: #f3cfee;
-  --action: #8a1c7f;
-  --action-strong: #661160;
+  --field: #87998f;
+  --lamp: #a9cdb8;
+  --lamp-raised: #cbe2d5;
+  --lamp-ink: #1c2420;
+  --lamp-muted: #33463c;
+  --action: #1c2420;
+  --action-strong: #3b4a42;
   --on-action: #ffffff;
-  --soft: #f8dcf2;
+  --soft: #d9ebe1;
   --marker: #ffe14d;
   --good: #0b7a55;
   --bad: #c0232c;
   --bad-soft: #ffe0e0;
   --wait-soft: #fff0bf;
-  --series-1: #9c2289;
-  --series-2: #0a93b8;
+  --series-1: #2f8a63;
+  --series-2: #6b4bd8;
   --series-3: #e8590c;
-  --sheet-shadow: 0 1px 2px rgb(96 20 88 / 0.06), 0 18px 40px -20px rgb(96 20 88 / 0.3);
+  --sheet-shadow: 0 1px 2px rgb(28 60 44 / 0.06), 0 18px 40px -20px rgb(28 60 44 / 0.3);
 
-  --sky: #a6dbff;
-  --sky-deep: #0a5a9c;
+  --sage: #a9cdb8;
+  --sage-deep: #2c6a4c;
   --peach: #ffc79f;
   --peach-deep: #a83c05;
   --lilac: #cfc0ff;
   --lilac-deep: #5230c4;
   --pink: #ffb5d3;
   --pink-deep: #a8175b;
-  --pen-ink: #2b0f29;
+  --pen-ink: #1c2420;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ground: #1a0c19;
-  --raised: #38203a;
-  --paper: #2b1429;
-  --ink: #fdeefa;
-  --muted: #d0adc9;
-  --line: #4b2b48;
-  --chosen: #7b3a74;
-  --field: #98708f;
-  --lamp: #571152;
-  --lamp-raised: #7a2873;
-  --action: #f29be4;
-  --action-strong: #f8bdee;
-  --on-action: #360d32;
-  --soft: #55234f;
+  --ground: #121714;
+  --raised: #2a342e;
+  --paper: #1d2420;
+  --ink: #edf5f0;
+  --muted: #a9bab0;
+  --line: #35423b;
+  --chosen: #4b6256;
+  --field: #75887d;
+  --lamp: #2b3a32;
+  --lamp-ink: #f2f8f4;
+  --lamp-muted: #bfd3c7;
+  --lamp-raised: #40564a;
+  --action: #a9cdb8;
+  --action-strong: #c6e0d1;
+  --on-action: #16201a;
+  --soft: #33473c;
   --good: #5fd6a6;
   --bad: #ff9a96;
   --bad-soft: #51232e;
   --wait-soft: #46391a;
-  --series-1: #b944a6;
-  --series-2: #2fabcc;
-  --series-3: #d9601a;
+  --series-1: #45a277;
+  --series-2: #8b74f0;
+  --series-3: #e0691e;
   --sheet-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -18px rgb(0 0 0 / 0.6);
 }
 
@@ -138,7 +140,7 @@
     outline-offset: 2px;
   }
   .on-lamp :focus-visible {
-    outline-color: var(--marker);
+    outline-color: var(--lamp-ink);
   }
   ::selection {
     background: color-mix(in srgb, var(--action) 28%, transparent);
@@ -189,7 +191,7 @@
   .tile .field,
   .tile .button-quiet {
     color: var(--pen-ink);
-    @apply border-transparent bg-white placeholder:text-[#73566f];
+    @apply border-transparent bg-white placeholder:text-[#56645c];
   }
   .tile .icon-button {
     color: inherit;
@@ -197,9 +199,9 @@
   .tile .icon-button:hover {
     background: rgb(255 255 255 / 0.45);
   }
-  .pen-sky {
-    --pen: var(--sky);
-    --pen-deep: var(--sky-deep);
+  .pen-sage {
+    --pen: var(--sage);
+    --pen-deep: var(--sage-deep);
   }
   .pen-peach {
     --pen: var(--peach);
@@ -223,8 +225,13 @@
     @apply border-b-0;
   }
 
+  /* A thin dark edge, so the yellow line also stands out on sage and on paper. */
+  .connector path {
+    filter: drop-shadow(0 0 0.8px #1c2420);
+  }
+
   mark {
-    color: #2b0f29;
+    color: #1c2420;
     background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 60% / 100% 90%;
     padding: 0.05em 0.18em;
     border-radius: 0.3em;

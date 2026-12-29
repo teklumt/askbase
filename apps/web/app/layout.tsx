@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: { default: "Askbase", template: "%s | Askbase" },
   description: "Answers from your company's documents, with the passage each one came from.",
 };
-export const viewport: Viewport = { themeColor: "#6d1766" };
+export const viewport: Viewport = { themeColor: "#a9cdb8" };
 
 // Runs before the first paint, so a dark page never flashes white.
 const THEME = `try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}`;
