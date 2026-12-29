@@ -32,6 +32,8 @@ A free Render service sleeps after 15 minutes without visitors, and the next vis
 | `NEXTAUTH_SECRET` | the output of `openssl rand -hex 32` |
 | `ALLOW_SIGNUP` | `false` |
 
+If the web app reaches the API at a private address, also set `PUBLIC_API_URL` to the public one. The Admin page shows it in the MCP settings.
+
 ## 4. Before you share the link
 
 - [ ] Set a monthly spend limit in the [Claude Console](https://platform.claude.com). `GLOBAL_MONTHLY_USD_CAP` is the limit in the code, and this is the one behind it.

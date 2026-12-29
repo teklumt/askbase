@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, Copy, KeyRound, Ticket, Users, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { api, message, postJson } from "@/lib/api";
 import { day } from "@/lib/format";
@@ -21,7 +22,30 @@ type TicketRow = {
   created_by: string;
 };
 
-export function Admin() {
+type Tab = "tickets" | "keys" | "members";
+const TABS: [Tab, string, LucideIcon][] = [
+  ["tickets", "Tickets", Ticket],
+  ["keys", "API keys", KeyRound],
+  ["members", "Members", Users],
+];
+
+const mcpConfig = (apiUrl: string, key: string) =>
+  JSON.stringify(
+    {
+      mcpServers: {
+        askbase: {
+          command: "node",
+          args: ["/path/to/askbase/packages/mcp/dist/index.js"],
+          env: { ASKBASE_API_URL: apiUrl, ASKBASE_API_KEY: key },
+        },
+      },
+    },
+    null,
+    2,
+  );
+
+export function Admin({ apiUrl }: { apiUrl: string }) {
+  const [tab, setTab] = useState<Tab>("tickets");
   const [members, setMembers] = useState<Member[]>([]);
   const [keys, setKeys] = useState<ApiKey[]>([]);
   const [tickets, setTickets] = useState<TicketRow[]>([]);
@@ -68,167 +92,216 @@ export function Admin() {
       });
     };
 
+  const amounts = { tickets: tickets.length, keys: keys.length, members: members.length };
   return (
-    <main className="mx-auto w-full max-w-5xl space-y-14 px-4 py-8 sm:px-6">
-      <div>
-        <h1>Admin</h1>
-        <p role="alert" className="mt-2 font-semibold text-bad">
-          {error}
-        </p>
+    <main className="mx-auto w-full max-w-5xl px-5 py-8 sm:px-8 lg:py-11">
+      <h1>Admin</h1>
+      <div role="tablist" aria-label="Admin" className="mt-6 flex gap-1 border-b border-line">
+        {TABS.map(([id, label, Icon]) => (
+          <button
+            key={id}
+            role="tab"
+            id={`tab-${id}`}
+            aria-selected={tab === id}
+            aria-controls="panel"
+            onClick={() => setTab(id)}
+            className="-mb-px flex min-h-12 items-center gap-2 whitespace-nowrap border-b-3 border-transparent px-2 font-semibold sm:px-3 text-muted transition-colors hover:text-ink aria-selected:border-action aria-selected:text-ink"
+          >
+            <Icon size={18} className="max-sm:hidden" aria-hidden />
+            {label}
+            <span className="rounded-md bg-soft px-1.5 text-sm text-ink">
+              {amounts[id]}
+            </span>
+          </button>
+        ))}
       </div>
+      <p role="alert" className="mt-4 font-semibold text-bad empty:hidden">
+        {error}
+      </p>
+      <div role="tabpanel" id="panel" aria-labelledby={`tab-${tab}`} className="mt-7">
+        {tab === "tickets" && <Tickets tickets={tickets} />}
 
-      <section>
-        <h2 className="text-2xl">Tickets</h2>
-        {tickets.length === 0 ? (
-          <p className="mt-3 text-muted">
-            No tickets yet. They appear here when someone confirms one in a conversation.
-          </p>
-        ) : (
-          <table className="table mt-3 w-full">
-            <thead>
-              <tr>
-                <th>No.</th>
-                <th>Summary</th>
-                <th>Priority</th>
-                <th className="hidden sm:table-cell">From</th>
-                <th className="hidden sm:table-cell">Created</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tickets.map((ticket) => (
-                <tr key={ticket.number}>
-                  <td className="font-semibold">{ticket.number}</td>
-                  <td>{ticket.summary}</td>
-                  <td>{ticket.priority}</td>
-                  <td className="hidden sm:table-cell">{ticket.created_by}</td>
-                  <td className="hidden sm:table-cell">{day(ticket.created_at)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </section>
-
-      <section>
-        <h2 className="text-2xl">API keys</h2>
-        <p className="mt-2 max-w-2xl text-muted">
-          A key lets the MCP server or your own scripts search documents, products and orders. It
-          can&apos;t change anything.
-        </p>
-        <form
-          className="mt-4 flex max-w-lg gap-2"
-          onSubmit={submit(async (values) => {
-            setNewKey((await postJson<{ key: string }>("/api-keys", values)).key);
-          })}
-        >
-          <input
-            name="name"
-            required
-            maxLength={60}
-            aria-label="Key name"
-            placeholder="Name, such as Claude Desktop"
-            className="field"
-          />
-          <button className="button-quiet shrink-0">Create key</button>
-        </form>
-        {newKey && (
-          <div role="status" className="sheet mt-4 p-4">
-            <p className="font-semibold">Copy this key now. It won&apos;t be shown again.</p>
-            <code className="mt-2 block break-all">{newKey}</code>
+        {tab === "keys" && (
+          <div className="grid gap-8 lg:grid-cols-2">
+            <section>
+              <p className="text-muted">
+                A key lets the MCP server or your own scripts search documents, products and orders.
+                It can&apos;t change anything.
+              </p>
+              <form
+                className="mt-5 flex gap-2"
+                onSubmit={submit(async (values) => {
+                  setNewKey((await postJson<{ key: string }>("/api-keys", values)).key);
+                })}
+              >
+                <input
+                  name="name"
+                  required
+                  maxLength={60}
+                  aria-label="Key name"
+                  placeholder="Name, such as Claude Desktop"
+                  className="field"
+                />
+                <button className="button shrink-0">Create key</button>
+              </form>
+              {newKey && (
+                <div role="status" className="mt-5 rounded-xl bg-wait-soft p-4">
+                  <p className="font-semibold">Copy this key now. It won&apos;t be shown again.</p>
+                  <div className="mt-2 flex items-center gap-2">
+                    <code className="min-w-0 flex-1 break-all">{newKey}</code>
+                    <CopyButton text={newKey} label="Copy key" />
+                  </div>
+                </div>
+              )}
+              {keys.length > 0 && (
+                <ul className="sheet mt-6 divide-y divide-line">
+                  {keys.map((key) => (
+                    <li key={key.id} className="flex items-center gap-4 px-5 py-3.5">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-semibold">{key.name}</p>
+                        <p className="text-sm text-muted">
+                          {key.prefix}…,{" "}
+                          {key.last_used_at ? `last used ${day(key.last_used_at)}` : "never used"}
+                        </p>
+                      </div>
+                      <button
+                        className="min-h-11 rounded-lg px-3 font-semibold text-bad hover:bg-bad-soft"
+                        aria-label={`Revoke ${key.name}`}
+                        onClick={() =>
+                          void run(() => api(`/api-keys/${key.id}`, { method: "DELETE" }))
+                        }
+                      >
+                        Revoke
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+            <section className="on-lamp self-start rounded-xl bg-lamp p-5 text-lamp-ink sm:p-6">
+              <div className="flex items-start justify-between gap-3">
+                <h2>Connect Claude Desktop or Cursor</h2>
+                <CopyButton text={mcpConfig(apiUrl, newKey || "ask_...")} label="Copy settings" />
+              </div>
+              <p className="mt-1.5 text-lamp-muted">
+                Add this to the app&apos;s MCP settings.
+                {newKey ? " It has your new key in it." : " Create a key to have it filled in."}
+              </p>
+              <pre className="mt-4 overflow-x-auto text-sm leading-relaxed">
+                {mcpConfig(apiUrl, newKey || "ask_...")}
+              </pre>
+            </section>
           </div>
         )}
-        {keys.length > 0 && (
-          <table className="table mt-4 w-full">
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th>Starts with</th>
-                <th>Last used</th>
-                <th>
-                  <span className="sr-only">Revoke</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {keys.map((key) => (
-                <tr key={key.id}>
-                  <td className="font-semibold">{key.name}</td>
-                  <td>{key.prefix}</td>
-                  <td>{key.last_used_at ? day(key.last_used_at) : "Never"}</td>
-                  <td className="text-right">
-                    <button
-                      className="text-muted hover:text-bad"
-                      aria-label={`Revoke ${key.name}`}
-                      onClick={() =>
-                        void run(() => api(`/api-keys/${key.id}`, { method: "DELETE" }))
-                      }
-                    >
-                      Revoke
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </section>
 
-      <section>
-        <h2 className="text-2xl">Members</h2>
-        <table className="table mt-3 w-full">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Role</th>
-            </tr>
-          </thead>
-          <tbody>
-            {members.map((member) => (
-              <tr key={member.id}>
-                <td className="font-semibold">{member.name}</td>
-                <td className="[overflow-wrap:anywhere]">{member.email}</td>
-                <td>{member.role === "owner" ? "Owner" : "Member"}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <form
-          className="sheet mt-5 grid gap-4 p-5 sm:grid-cols-2"
-          onSubmit={submit(async (values) => {
-            await postJson("/members", values);
-          })}
-        >
-          <h3 className="font-bold sm:col-span-2">Add a member</h3>
-          <label>
-            <span className="mb-1 block font-semibold">Name</span>
-            <input name="name" required maxLength={80} className="field" />
-          </label>
-          <label>
-            <span className="mb-1 block font-semibold">Email</span>
-            <input name="email" type="email" required className="field" />
-          </label>
-          <label>
-            <span className="mb-1 block font-semibold">First password</span>
-            <input
-              name="password"
-              type="password"
-              minLength={10}
-              required
-              autoComplete="new-password"
-              className="field"
-            />
-          </label>
-          <label>
-            <span className="mb-1 block font-semibold">Role</span>
-            <select name="role" className="field">
-              <option value="member">Member: ask questions</option>
-              <option value="owner">Owner: also manage documents and people</option>
-            </select>
-          </label>
-          <button className="button-quiet sm:col-span-2 sm:justify-self-start">Add member</button>
-        </form>
-      </section>
+        {tab === "members" && (
+          <div className="grid gap-8 lg:grid-cols-[3fr_2fr]">
+            <ul className="sheet self-start divide-y divide-line">
+              {members.map((member) => (
+                <li key={member.id} className="flex items-center gap-4 px-5 py-3.5">
+                  <span
+                    aria-hidden
+                    className="flex size-10 shrink-0 items-center justify-center rounded-full bg-soft font-bold"
+                  >
+                    {member.name.slice(0, 1).toUpperCase()}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-semibold">{member.name}</p>
+                    <p className="truncate text-sm text-muted">{member.email}</p>
+                  </div>
+                  <span className="text-muted">{member.role === "owner" ? "Owner" : "Member"}</span>
+                </li>
+              ))}
+            </ul>
+            <form
+              className="space-y-4 rounded-xl bg-raised p-5 sm:p-6"
+              onSubmit={submit(async (values) => {
+                await postJson("/members", values);
+              })}
+            >
+              <h2>Add a member</h2>
+              <label className="block">
+                <span className="mb-1 block font-semibold">Name</span>
+                <input name="name" required maxLength={80} className="field" />
+              </label>
+              <label className="block">
+                <span className="mb-1 block font-semibold">Email</span>
+                <input name="email" type="email" required className="field" />
+              </label>
+              <label className="block">
+                <span className="mb-1 block font-semibold">First password</span>
+                <input
+                  name="password"
+                  type="password"
+                  minLength={10}
+                  required
+                  autoComplete="new-password"
+                  className="field"
+                />
+              </label>
+              <label className="block">
+                <span className="mb-1 block font-semibold">Role</span>
+                <select name="role" className="field">
+                  <option value="member">Member: ask questions</option>
+                  <option value="owner">Owner: also manage everything</option>
+                </select>
+              </label>
+              <button className="button w-full">Add member</button>
+            </form>
+          </div>
+        )}
+      </div>
     </main>
+  );
+}
+
+function Tickets({ tickets }: { tickets: TicketRow[] }) {
+  if (tickets.length === 0) {
+    return (
+      <p className="text-lg text-muted">
+        No tickets yet. They appear here when someone confirms one in a conversation.
+      </p>
+    );
+  }
+  return (
+    <ul className="sheet divide-y divide-line">
+      {tickets.map((ticket) => (
+        <li key={ticket.number} className="flex gap-5 px-5 py-4 sm:px-6">
+          <span className="wide min-w-8 text-xl text-action">{ticket.number}</span>
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold [overflow-wrap:anywhere]">{ticket.summary}</p>
+            <p className="mt-0.5 text-sm text-muted">
+              {ticket.created_by}, {day(ticket.created_at)}
+            </p>
+          </div>
+          <span
+            className={`self-start rounded-md px-2 py-1 text-sm font-semibold ${ticket.priority === "high" ? "bg-bad-soft" : "bg-soft"}`}
+          >
+            {ticket.priority === "high" ? "High" : ticket.priority === "low" ? "Low" : "Normal"}{" "}
+            priority
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CopyButton({ text, label }: { text: string; label: string }) {
+  const [copied, setCopied] = useState(false);
+  const Icon = copied ? Check : Copy;
+  return (
+    <button
+      aria-label={label}
+      title={label}
+      className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg opacity-80 hover:opacity-100"
+      onClick={() =>
+        void navigator.clipboard.writeText(text).then(() => {
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1500);
+        })
+      }
+    >
+      <Icon size={18} aria-hidden />
+    </button>
   );
 }
